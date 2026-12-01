@@ -199,6 +199,23 @@ export default function SuperadminHubPage() {
         };
       }
 
+      // 4. Provisionar Caixas Postais Iniciais & DNS Cloudflare (TASK-67)
+      if (input.customDomain) {
+        try {
+          await fetch('/api/admin/superadmin/dns-provision', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              domain: input.customDomain,
+              parishId: newParish.id,
+              parishName: input.name,
+            }),
+          });
+        } catch (dnsErr) {
+          console.warn('[PROVISION_DNS_WARN]', dnsErr);
+        }
+      }
+
       await refreshGlobalContext();
       await fetchSuperadminData();
       showToast(`Paróquia ${input.name} provisionada com sucesso!`);

@@ -191,11 +191,11 @@
 * **Documento de Especificação Técnica:** [`[documentation]/planejamento/ESPECIFICACAO_SERVICOS_EMAIL_ANTISPAM.md`](file:///c:/Users/Start/ecclesiam-app/%5Bdocumentation%5D/planejamento/ESPECIFICACAO_SERVICOS_EMAIL_ANTISPAM.md)
 
 ### Tarefas Técnicas & Entregas:
-- [ ] **TASK-63:** Autenticação do Domínio Transacional no Resend: criação do subdomínio `notificacoes.catedraldecolatina.org.br` com inserção dos registros DKIM, SPF e DMARC na Cloudflare para entrega 100% no Inbox e zero spam.
-- [ ] **TASK-64:** Atualização das Variáveis de Envio de Produção: padronização de `RESEND_FROM_EMAIL` para `Catedral de Colatina <notificacoes@catedraldecolatina.org.br>` e testes de disparo.
-- [ ] **TASK-65:** Arquitetura do Provedor de E-mail Corporativo White-Label via API: definição técnica e homologação de infraestrutura gerenciada (Titan Email API ou Zoho Workplace API).
-- [ ] **TASK-66:** Painel Administrativo de E-mails (`/admin/emails`): interface moderna para secretária e pároco criarem caixas (@paroquia.org.br), redefinirem senhas e gerarem links rápidos de Webmail.
-- [ ] **TASK-67:** Provisionador Automático de DNS Cloudflare para E-mails: automação de registros MX, SPF, DKIM e CNAME webmail no provisionamento de novas paróquias clientes.
+- [x] **TASK-63:** Autenticação do Domínio Transacional no Resend: criação do subdomínio `notificacoes.catedraldecolatina.org.br` com inserção dos registros DKIM, SPF e DMARC na Cloudflare para entrega 100% no Inbox e zero spam.
+- [x] **TASK-64:** Atualização das Variáveis de Envio de Produção: padronização de `RESEND_FROM_EMAIL` para `Catedral de Colatina <notificacoes@catedraldecolatina.org.br>` e testes de disparo.
+- [x] **TASK-65:** Arquitetura do Provedor de E-mail Corporativo White-Label via API: definição técnica e homologação de infraestrutura gerenciada (Titan Email API ou Zoho Workplace API).
+- [x] **TASK-66:** Painel Administrativo de E-mails (`/admin/emails`): interface moderna para secretária e pároco criarem caixas (@paroquia.org.br), redefinirem senhas e gerarem links rápidos de Webmail.
+- [x] **TASK-67:** Provisionador Automático de DNS Cloudflare para E-mails: automação de registros MX, SPF, DKIM e CNAME webmail no provisionamento de novas paróquias clientes.
 
 
 

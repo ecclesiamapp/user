@@ -4,9 +4,9 @@ import { Resend } from 'resend';
 const resendApiKey = process.env.RESEND_API_KEY;
 export const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
-// E-mail remetente padrão (no onboarding da Resend ou domínio próprio verificado)
+// E-mail remetente padrão (subdomínio autenticado no Resend com DKIM/SPF)
 export const DEFAULT_FROM_EMAIL = 
-  process.env.RESEND_FROM_EMAIL || 'Catedral de Colatina <onboarding@resend.dev>';
+  process.env.RESEND_FROM_EMAIL || 'Catedral de Colatina <notificacoes@catedraldecolatina.org.br>';
 
 // E-mail da Secretaria Paroquial para recebimento de alertas internos
 export const SECRETARY_EMAIL = 

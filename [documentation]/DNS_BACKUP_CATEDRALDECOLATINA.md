@@ -61,3 +61,25 @@ Ao cadastrar o domínio na Cloudflare:
 3. Para o site novo:
    * Criar `portal.catedraldecolatina.org.br` (`CNAME` -> `cname.vercel-dns.com`) com **Nuvem Laranja (Proxy)**.
    * Manter `@` e `www` apontando para `191.252.51.206` até o momento oficial da virada.
+
+---
+
+## 7. Subdomínio Dedicado para E-mails Transacionais Resend (TASK-63 & TASK-64)
+Para garantir 100% de entrega no Inbox (sem spam) e isolar totalmente os e-mails transacionais do Ecclesiam App da infraestrutura legada da Locaweb, os seguintes registros devem ser inseridos na Cloudflare:
+
+* **Subdomínio:** `notificacoes.catedraldecolatina.org.br`
+* **Status do Proxy Cloudflare:** **DNS Only (Nuvem Cinza)** obrigatório para todos.
+
+| Tipo | Nome | Valor / Destino | TTL | Finalidade |
+| :--- | :--- | :--- | :--- | :--- |
+| **TXT** | `notificacoes` | `v=spf1 include:resend.com ~all` | Auto | SPF Exclusivo Resend (Isolado da Locaweb) |
+| **MX** | `notificacoes` | `feedback-smtp.resend.com` (Prioridade `10`) | Auto | Captura de Bounces & Feedback Resend |
+| **TXT** | `resend._domainkey.notificacoes` | `k=rsa; p=...` *(gerado pelo Resend ao adicionar o domínio)* | Auto | Assinatura Criptográfica DKIM Anti-Spam |
+| **TXT** | `_dmarc.notificacoes` | `v=DMARC1; p=none; rua=mailto:secretaria@catedraldecolatina.org.br` | Auto | Política Canônica DMARC |
+
+### Como Ativar no Resend:
+1. Acesse o painel Resend (`Domains` -> `Add Domain`).
+2. Digite: `notificacoes.catedraldecolatina.org.br` e selecione a região (ex: `sa-east-1` ou `us-east-1`).
+3. Copie o valor da chave pública DKIM gerada e crie o registro TXT `resend._domainkey.notificacoes` na Cloudflare.
+4. Clique em **Verify Domain** no Resend até o status mudar para **Verified**.
+5. No `.env.local` e Vercel, defina: `RESEND_FROM_EMAIL=Catedral de Colatina <notificacoes@catedraldecolatina.org.br>`.

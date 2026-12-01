@@ -23,6 +23,7 @@ import {
   CalendarDays,
   Building2,
   Users,
+  Mail,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAdminAppearance } from '@/components/admin/context/AdminAppearanceContext';
@@ -81,6 +82,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     category: 'Identidade & Administração',
     items: [
+      { href: '/admin/emails', label: 'E-mails & Caixas Postais', icon: Mail, badge: 'SaaS' },
       { href: '/admin/usuarios', label: 'Gestão de Usuários', icon: ShieldCheck, badge: 'RBAC' },
       { href: '/admin/marca', label: 'Hub de Marca & Moodboard', icon: Palette, badge: 'Novo' },
       { href: '/admin/configuracoes', label: 'Dados da Paróquia', icon: Settings },
