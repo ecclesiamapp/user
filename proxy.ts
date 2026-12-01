@@ -1,7 +1,22 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createMiddlewareSupabaseClient } from '@/lib/security/serverAuth';
+import {
+  PILOT_GATE_COOKIE_NAME,
+  isStagingGateHost,
+  verifyPilotGateToken,
+} from '@/lib/security/pilotGate';
 
 const SAAS_LOGIN_DOMAIN = 'https://ecclesiamapp.com.br';
+
+function isPilotGateExemptPath(pathname: string): boolean {
+  return (
+    pathname === '/acesso-piloto' ||
+    pathname.startsWith('/api/pilot-access') ||
+    pathname === '/api/healthz' ||
+    pathname === '/manifest.webmanifest' ||
+    pathname === '/sw.js'
+  );
+}
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -10,6 +25,35 @@ export async function proxy(request: NextRequest) {
   const isEcclesiamSaasDomain =
     host.includes('ecclesiamapp.com.br') || host.startsWith('admin.');
   const isParishPublicDomain = host.includes('catedraldecolatina.org.br');
+
+  // 0. Trava de Pré-Lançamento (Staging Gate) em portal.catedraldecolatina.org.br e *.vercel.app
+  // Ativada automaticamente quando STAGING_GATE_PASSWORD está definida na Vercel.
+  const stagingGateSecret = process.env.STAGING_GATE_PASSWORD || '';
+  const requiresPilotGate = Boolean(stagingGateSecret) && isStagingGateHost(host);
+
+  if (requiresPilotGate && !isPilotGateExemptPath(pathname)) {
+    const gateCookie = request.cookies.get(PILOT_GATE_COOKIE_NAME)?.value;
+    const isAuthorized = await verifyPilotGateToken(gateCookie, stagingGateSecret);
+
+    if (!isAuthorized) {
+      if (pathname.startsWith('/api/')) {
+        const apiRes = NextResponse.json(
+          { error: 'Acesso restrito ao ambiente de homologação.' },
+          { status: 401 }
+        );
+        apiRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+        return apiRes;
+      }
+
+      const gateUrl = new URL('/acesso-piloto', request.url);
+      if (pathname !== '/') {
+        gateUrl.searchParams.set('next', pathname);
+      }
+      const redirectRes = NextResponse.redirect(gateUrl);
+      redirectRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return redirectRes;
+    }
+  }
 
   // 1. No domínio público da Paróquia (ex: catedraldecolatina.org.br):
   // Bloquear qualquer acesso a /admin ou /login e enviar para o domínio SaaS ecclesiamapp.com.br
@@ -74,6 +118,10 @@ export async function proxy(request: NextRequest) {
       loginUrl.searchParams.set('next', pathname);
     }
     return NextResponse.redirect(loginUrl);
+  }
+
+  if (requiresPilotGate) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
 
   return response;

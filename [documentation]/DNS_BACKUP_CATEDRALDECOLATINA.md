@@ -8,16 +8,19 @@
 ---
 
 ## 1. Servidores DNS Autoritativos Atuais (Registro.br)
-* **DNS 1:** `ns1.locaweb.com.br`
-* **DNS 2:** `ns2.locaweb.com.br`
+* **Conta Cloudflare Mestre:** `ecclesiam.app@gmail.com` (`6cc6c564a0e20dec7cac91bdc30754f5`) — Migrado em 30/11/2026
+* **DNS 1 (Atual):** `alina.ns.cloudflare.com`
+* **DNS 2 (Atual):** `benedict.ns.cloudflare.com`
+* *(Histórico anterior: `ns1/ns2.locaweb.com.br` ➔ `mallory/mike.ns.cloudflare.com`)*
 
 ---
 
-## 2. Apontamentos do Site Antigo / Domínio Raiz
-| Tipo | Nome | Valor / Destino | TTL | Status / Observação |
-| :--- | :--- | :--- | :--- | :--- |
-| **A** | `@` (`catedraldecolatina.org.br`) | `191.252.51.206` | 3600 | IP Hospedagem Atual Locaweb (Site Antigo) |
-| **CNAME** | `www` | `catedraldecolatina.org.br.` | 3600 | Aponta para o domínio raiz |
+## 2. Apontamentos de Site & Portal (Zona Cloudflare Ecclesiam App)
+| Tipo | Nome | Valor / Destino | Proxy | Status / Observação |
+| :--- | :--- | :--- | :---: | :--- |
+| **A** | `@` (`catedraldecolatina.org.br`) | `191.252.51.206` | Proxied | IP Hospedagem Locaweb (Site Antigo preservado até virada) |
+| **A** | `www` | `191.252.51.206` | Proxied | Aponta para o site antigo até virada |
+| **CNAME** | `portal` | `cname.vercel-dns.com` | DNS Only | Portal Oficial Ecclesiam App na Vercel (`portal.catedraldecolatina.org.br`) |
 
 ---
 
