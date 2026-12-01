@@ -185,6 +185,8 @@ Extraia estruturadamente todas as cores primárias, secundárias, fundos, tipogr
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    // [BLINDAGEM VERCEL HOBBY]: Timeout estrito de 8s para evitar erro 504 no limite de 10s da Vercel
+    signal: AbortSignal.timeout(8000),
     body: JSON.stringify(requestBody),
   });
 

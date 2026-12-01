@@ -31,7 +31,8 @@ const BRAND_ALLOWED_ROLES: UserRole[] = [
   'pascom',
 ];
 
-const MAX_REMOTE_ASSET_BYTES = 25 * 1024 * 1024; // 25 MB
+// [BLINDAGEM VERCEL HOBBY]: Teto de 4.2 MB para evitar estouro de payload/RAM em Base64 e limite de 4.5 MB da Vercel
+const MAX_REMOTE_ASSET_BYTES = 4.2 * 1024 * 1024; // 4.2 MB
 
 function isPrivateIpAddress(ip: string): boolean {
   const lower = ip.toLowerCase().replace(/^\[|\]$/g, '');
@@ -178,7 +179,7 @@ export async function POST(req: NextRequest) {
       buffer = Buffer.from(arrayBuffer);
       if (buffer.byteLength > MAX_REMOTE_ASSET_BYTES) {
         return NextResponse.json(
-          { error: 'O arquivo enviado excede o limite de 25 MB.' },
+          { error: 'O arquivo enviado excede o limite de 4.2 MB para análise com IA.' },
           { status: 413 }
         );
       }
@@ -258,6 +259,8 @@ export async function POST(req: NextRequest) {
         uploadedFileUrl = safeUrl.toString();
         const response = await fetch(safeUrl.toString(), {
           redirect: 'error',
+          // [BLINDAGEM VERCEL HOBBY]: Timeout rápido de 4s no download remoto (deixando folga para o Gemini)
+          signal: AbortSignal.timeout(4000),
         });
         if (!response.ok) {
           return NextResponse.json(
@@ -268,14 +271,14 @@ export async function POST(req: NextRequest) {
         const contentLen = Number(response.headers.get('content-length') || 0);
         if (contentLen > MAX_REMOTE_ASSET_BYTES) {
           return NextResponse.json(
-            { error: 'O arquivo remoto excede o limite de 25 MB.' },
+            { error: 'O arquivo remoto excede o limite de 4.2 MB para análise com IA.' },
             { status: 413 }
           );
         }
         const arrayBuf = await response.arrayBuffer();
         if (arrayBuf.byteLength > MAX_REMOTE_ASSET_BYTES) {
           return NextResponse.json(
-            { error: 'O arquivo remoto excede o limite de 25 MB.' },
+            { error: 'O arquivo remoto excede o limite de 4.2 MB para análise com IA.' },
             { status: 413 }
           );
         }
@@ -286,7 +289,7 @@ export async function POST(req: NextRequest) {
         buffer = Buffer.from(String(body.fileBase64), 'base64');
         if (buffer.byteLength > MAX_REMOTE_ASSET_BYTES) {
           return NextResponse.json(
-            { error: 'O arquivo Base64 excede o limite de 25 MB.' },
+            { error: 'O arquivo Base64 excede o limite de 4.2 MB.' },
             { status: 413 }
           );
         }

@@ -47,6 +47,8 @@ Na Vercel Hobby, os limites são restritos e impõem encerramentos abruptos:
 * [x] **P1.2: Blindagem da Cota de Imagens (`next.config.ts`):** Configurado `minimumCacheTTL: 2592000` (30 dias), `deviceSizes` enxuto e `Cache-Control` de 30 dias em `/images/(.*)`.
 * [x] **P1.3: Upload Direto via Presigned URLs (Supabase Storage):** Criado endpoint `POST /api/upload/presign` (protegido pelo `proxy.ts` + RBAC) e helper cliente `lib/upload/directUpload.ts` integrados ao `ImageCropCompressModal` e `BookletFormModal`, permitindo envio direto de imagens (até 10 MB) e PDFs (até 25 MB) sem trafegar binário pela Vercel, validado por `tests/presigned-upload.test.ts`.
 
-### 🟢 Nível P2 (Monitoramento & Governança)
-* [ ] **P2.1: Endpoint de Saúde Operacional (`/api/healthz`):** Verificação contínua de latência de banco, IA e status das cotas.
-* [ ] **P2.2: Alertas de Cota Vercel:** Notificação aos 75% e 90% do plano Hobby para agendamento do upgrade para o plano Pro ($20/mês) no momento oportuno.
+### 🟢 Nível P2 (Monitoramento & Governança) — [CHECKLIST DE PRODUÇÃO]
+* [ ] **P2.1: Monitoramento Contínuo (`/api/healthz`):** Configurar monitor gratuito (ex: **UptimeRobot** a cada 5 min) apontando para `https://catedraldecolatina.org.br/api/healthz`. Isso garante alertas imediatos em caso de queda e impede a pausa automática de 7 dias do Supabase Free.
+* [ ] **P2.2: Chaves de Produção na Vercel:** Cadastrar `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY` e `GEMINI_API_KEY` no painel *Settings > Environment Variables* do projeto `ecclesiamapp` na Vercel.
+* [ ] **P2.3: Rate Limiting na Borda (Cloudflare):** Ativar regra gratuita de Rate Limit na Cloudflare para `/api/auth/login` e `/api/secretaria/*`, complementando o rate limiter em memória da Vercel.
+* [x] **P2.4: Blindagem do Extrator de Marca IA:** Aplicado `AbortSignal.timeout(8000)` em `lib/ai/brand-extractor.ts` e `timeout(4000)` + teto de 4.2 MB em `app/api/admin/brand/extract/route.ts`.
