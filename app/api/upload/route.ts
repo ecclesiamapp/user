@@ -3,38 +3,24 @@ import { cookies } from 'next/headers';
 import { createClient } from '@/utils/supabase/server';
 import { createAdminClient, hasServiceRoleKey } from '@/utils/supabase/admin';
 import { requireAuthenticatedAdmin } from '@/lib/security/serverAuth';
-import { validateUploadBuffer } from '@/lib/security/uploadValidation';
+import {
+  ALLOWED_UPLOAD_BUCKETS,
+  VERCEL_HOBBY_MAX_PAYLOAD_BYTES,
+  buildSafeStoragePath,
+  validateUploadBuffer,
+} from '@/lib/security/uploadValidation';
 
 export const dynamic = 'force-dynamic';
-
-const ALLOWED_BUCKETS = new Set([
-  'parish-media',
-  'booklets',
-  'galleries',
-  'brand_assets',
-  'event_assets',
-  'movement_assets',
-]);
-
-function sanitizeFolder(rawFolder: string | null): string {
-  if (!rawFolder) return 'geral';
-  const cleaned = rawFolder
-    .replace(/\.\.+/g, '')
-    .replace(/[^a-zA-Z0-9/_-]/g, '-')
-    .replace(/^\/+|\/+$/g, '')
-    .replace(/\/+/g, '/');
-  return cleaned || 'geral';
-}
 
 export async function POST(req: NextRequest) {
   try {
     // [BLINDAGEM VERCEL HOBBY]: Verificação antecipada de Content-Length antes de alocar memória
     const contentLength = Number(req.headers.get('content-length') || 0);
-    if (contentLength > 4.2 * 1024 * 1024) {
+    if (contentLength > VERCEL_HOBBY_MAX_PAYLOAD_BYTES) {
       return NextResponse.json(
         {
           error:
-            'O arquivo excede o limite de 4.2 MB da infraestrutura serverless. Por favor, comprima o arquivo antes de enviar.',
+            'O arquivo excede o limite de 4.2 MB da rota serverless. Utilize o fluxo de envio direto (/api/upload/presign).',
         },
         { status: 413 }
       );
@@ -45,10 +31,10 @@ export async function POST(req: NextRequest) {
 
     const formData = await req.formData();
     const file = formData.get('file') as File | null;
-    const folder = sanitizeFolder(formData.get('folder') as string | null);
+    const rawFolder = formData.get('folder') as string | null;
     const bucket = ((formData.get('bucket') as string) || 'parish-media').trim();
 
-    if (!ALLOWED_BUCKETS.has(bucket)) {
+    if (!ALLOWED_UPLOAD_BUCKETS.has(bucket)) {
       return NextResponse.json(
         { error: 'Bucket de armazenamento não permitido.' },
         { status: 400 }
@@ -59,13 +45,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Nenhum arquivo enviado.' }, { status: 400 });
     }
 
-    const timestamp = Date.now();
-    const cleanFileName = file.name
-      .toLowerCase()
-      .replace(/[^a-z0-9.]/g, '-')
-      .replace(/-+/g, '-');
-    const fileName = `${timestamp}-${cleanFileName}`;
-    const storagePath = `${folder}/${fileName}`;
+    const storagePath = buildSafeStoragePath(rawFolder, file.name);
 
     const cookieStore = await cookies();
     const supabase = hasServiceRoleKey()

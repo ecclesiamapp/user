@@ -6,6 +6,8 @@ import { Modal, Input, Select, Button } from '@/components/ui';
 import { createClient } from '@/utils/supabase/client';
 import { LiturgicalBooklet } from '@/types';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
+import { uploadFileToStorage } from '@/lib/upload/directUpload';
+import { MAX_DIRECT_PDF_UPLOAD_BYTES } from '@/lib/security/uploadValidation';
 
 interface BookletFormModalProps {
   isOpen: boolean;
@@ -14,11 +16,6 @@ interface BookletFormModalProps {
 }
 
 const CATEDRAL_PARISH_ID = 'c0000000-0000-0000-0000-000000000001';
-
-function buildBookletStoragePath(parishId: string, originalName: string): string {
-  const sanitizedFileName = originalName.replace(/[^a-zA-Z0-9.-]/g, '_');
-  return `${parishId}/${Date.now()}_${sanitizedFileName}`;
-}
 
 export function BookletFormModal({ isOpen, onClose, onSuccess }: BookletFormModalProps) {
   const [title, setTitle] = useState('');
@@ -34,6 +31,11 @@ export function BookletFormModal({ isOpen, onClose, onSuccess }: BookletFormModa
       const selected = e.target.files[0];
       if (selected.type !== 'application/pdf') {
         setErrorMsg('Apenas arquivos no formato PDF são permitidos.');
+        setFile(null);
+        return;
+      }
+      if (selected.size > MAX_DIRECT_PDF_UPLOAD_BYTES) {
+        setErrorMsg('O arquivo PDF excede o limite máximo de 25 MB.');
         setFile(null);
         return;
       }
@@ -60,27 +62,15 @@ export function BookletFormModal({ isOpen, onClose, onSuccess }: BookletFormModa
 
     try {
       const supabase = createClient();
-      const storagePath = buildBookletStoragePath(CATEDRAL_PARISH_ID, file.name);
 
-      // 1. Upload do PDF para o Supabase Storage (bucket booklets)
-      const { error: uploadError } = await supabase.storage
-        .from('booklets')
-        .upload(storagePath, file, {
-          cacheControl: '3600',
-          upsert: true,
-        });
+      // 1. Upload direto do PDF via Presigned URL (Cliente -> Supabase Storage, suporta até 25 MB)
+      const uploaded = await uploadFileToStorage({
+        file,
+        bucket: 'booklets',
+        folder: CATEDRAL_PARISH_ID,
+      });
 
-      if (uploadError) {
-        console.error('Erro no upload para o storage:', uploadError);
-        throw new Error(`Falha no upload do arquivo: ${uploadError.message}`);
-      }
-
-      // 2. Obter URL pública do PDF
-      const { data: urlData } = supabase.storage
-        .from('booklets')
-        .getPublicUrl(storagePath);
-
-      const publicPdfUrl = urlData.publicUrl;
+      const publicPdfUrl = uploaded.publicUrl;
 
       // 3. Inserir registro na tabela liturgical_booklets
       const { data: insertedData, error: insertError } = await supabase

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { getCroppedImg, compressImage, CompressionResult } from '@/lib/image-utils';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
+import { uploadFileToStorage } from '@/lib/upload/directUpload';
 
 function buildCompressedImageName(): string {
   return `foto-${Date.now()}.webp`;
@@ -90,23 +91,14 @@ export function ImageCropCompressModal({
       const result = await compressImage(croppedBlob, fileName, 0.5, 1200);
       setCompressionStats(result);
 
-      // 3. Enviar para a API de Upload
-      const formData = new FormData();
-      formData.append('file', result.file);
-      formData.append('folder', folder);
-      formData.append('bucket', bucket);
-
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
+      // 3. Enviar via Presigned URL direto ao Supabase Storage (com fallback automático <= 4.2 MB)
+      const uploaded = await uploadFileToStorage({
+        file: result.file,
+        bucket,
+        folder,
       });
 
-      const data = await response.json();
-      if (!response.ok || data.error || !data.publicUrl) {
-        throw new Error(data.error || 'Erro ao enviar a imagem.');
-      }
-
-      onUploadSuccess(data.publicUrl);
+      onUploadSuccess(uploaded.publicUrl);
       resetAndClose();
     } catch (err: unknown) {
       console.error('Erro no upload e compressão:', err);

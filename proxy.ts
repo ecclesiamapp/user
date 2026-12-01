@@ -25,7 +25,9 @@ export async function proxy(request: NextRequest) {
 
   const isProtectedAdminPage = pathname.startsWith('/admin');
   const isProtectedApi =
-    pathname.startsWith('/api/admin') || pathname === '/api/upload';
+    pathname.startsWith('/api/admin') ||
+    pathname === '/api/upload' ||
+    pathname.startsWith('/api/upload/');
   const needsAuthCheck =
     isProtectedAdminPage ||
     isProtectedApi ||
@@ -81,6 +83,7 @@ export const config = {
   matcher: [
     '/api/admin/:path*',
     '/api/upload',
+    '/api/upload/:path*',
     '/((?!api|_next/static|_next/image|favicon.ico|manifest.json|sw.js|images|icons|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 };

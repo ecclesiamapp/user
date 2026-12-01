@@ -4,7 +4,7 @@
 > **Data da Auditoria:** 30 de Novembro de 2026  
 > **Motivação:** Análise preventiva contra riscos análogos ao incidente do projeto Render (esgotamento de cota, gargalos de memória e desvios de fuso horário).  
 > **Ambiente Alvo:** Vercel (Plano Hobby / Gratuito) + Supabase Free + Next.js 16  
-> **Status:** Diagnóstico Completo & Blindagens P0 + P1 (Timezone & Cache 30d) Implementadas
+> **Status:** Diagnóstico Completo & Blindagens P0 + P1 (100% Concluídas: Payload, Timeouts, Timezone, Cache 30d & Presigned URLs)
 
 ---
 
@@ -42,10 +42,10 @@ Na Vercel Hobby, os limites são restritos e impõem encerramentos abruptos:
 * [x] **P0.2: Blindagem de Payload 4.5 MB no Upload:** Restrição rígida em 4.2 MB e bloqueio antecipado no cabeçalho antes de alocar memória serverless.
 * [x] **P0.3: Timeouts Estritos nas APIs Externas:** Inserção de `AbortSignal.timeout(8000)` em IA e 3s-4s no YouTube para impedir o erro 504 fatal da Vercel.
 
-### 🟡 Nível P1 (Médio Prazo — Otimização de Cotas e Fuso Horário) — [P1.1 e P1.2 CONCLUÍDOS]
+### 🟡 Nível P1 (Médio Prazo — Otimização de Cotas e Fuso Horário) — [100% CONCLUÍDO]
 * [x] **P1.1: Fix de Fuso Horário Canônico:** Criado helper `lib/timezone.ts` travado em `America/Sao_Paulo` e aplicado nas rotas de liturgia, YouTube, protocolos da secretaria, notícias, mensagens e eventos, validado por `tests/timezone.test.ts`.
 * [x] **P1.2: Blindagem da Cota de Imagens (`next.config.ts`):** Configurado `minimumCacheTTL: 2592000` (30 dias), `deviceSizes` enxuto e `Cache-Control` de 30 dias em `/images/(.*)`.
-* [ ] **P1.3: Upload Direto via Presigned URLs (Supabase Storage):** Para PDFs e fotos grandes (> 4.2 MB), gerar URL assinada para envio direto do navegador do usuário para o Supabase sem passar pela Vercel.
+* [x] **P1.3: Upload Direto via Presigned URLs (Supabase Storage):** Criado endpoint `POST /api/upload/presign` (protegido pelo `proxy.ts` + RBAC) e helper cliente `lib/upload/directUpload.ts` integrados ao `ImageCropCompressModal` e `BookletFormModal`, permitindo envio direto de imagens (até 10 MB) e PDFs (até 25 MB) sem trafegar binário pela Vercel, validado por `tests/presigned-upload.test.ts`.
 
 ### 🟢 Nível P2 (Monitoramento & Governança)
 * [ ] **P2.1: Endpoint de Saúde Operacional (`/api/healthz`):** Verificação contínua de latência de banco, IA e status das cotas.
