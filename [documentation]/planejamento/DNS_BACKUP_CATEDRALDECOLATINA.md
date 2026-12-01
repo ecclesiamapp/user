@@ -67,19 +67,16 @@ Ao cadastrar o domínio na Cloudflare:
 ## 7. Subdomínio Dedicado para E-mails Transacionais Resend (TASK-63 & TASK-64)
 Para garantir 100% de entrega no Inbox (sem spam) e isolar totalmente os e-mails transacionais do Ecclesiam App da infraestrutura legada da Locaweb, os seguintes registros devem ser inseridos na Cloudflare:
 
-* **Subdomínio:** `notificacoes.catedraldecolatina.org.br`
+* **Subdomínio:** `notificacoes.catedraldecolatina.org.br` (Região Resend: **São Paulo `sa-east-1`** — ID: `01a09786-2ae0-4708-9413-f7e691b94362`)
 * **Status do Proxy Cloudflare:** **DNS Only (Nuvem Cinza)** obrigatório para todos.
 
 | Tipo | Nome | Valor / Destino | TTL | Finalidade |
 | :--- | :--- | :--- | :--- | :--- |
-| **TXT** | `notificacoes` | `v=spf1 include:resend.com ~all` | Auto | SPF Exclusivo Resend (Isolado da Locaweb) |
-| **MX** | `notificacoes` | `feedback-smtp.resend.com` (Prioridade `10`) | Auto | Captura de Bounces & Feedback Resend |
-| **TXT** | `resend._domainkey.notificacoes` | `k=rsa; p=...` *(gerado pelo Resend ao adicionar o domínio)* | Auto | Assinatura Criptográfica DKIM Anti-Spam |
-| **TXT** | `_dmarc.notificacoes` | `v=DMARC1; p=none; rua=mailto:secretaria@catedraldecolatina.org.br` | Auto | Política Canônica DMARC |
+| **TXT** | `resend._domainkey.notificacoes` | `p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCs9mey2pI3qXFTRaK6Da9w+TgB1Pm1qcJRZ7gKnfUs9M/K6W0q65qvnQx/UW9fYxsnraFgx2MtmAUop5FJz9PvqGH266zZB4TNj5QSzXNcDdxxDwrKfDnxTUfbGI2H+TAeAnlJKXpr+q3mKAqGh7LKp8gjz9vqpd7ueakkdLALjwIDAQAB` | Auto | Assinatura Criptográfica DKIM Anti-Spam (Resend) |
+| **CNAME** | `rsend.notificacoes` | `rsend-sae1.forge.rmta.net` | Auto | SPF / Envelope Routing Dedicado (`sa-east-1`) — **DNS Only** |
+| **CNAME** | `send.notificacoes` | `send.forge.rmta.net` | Auto | SPF / Envio Dedicado Resend — **DNS Only** |
+| **TXT** | `_dmarc.notificacoes` | `v=DMARC1; p=none; rua=mailto:secretaria@catedraldecolatina.org.br` | Auto | Política Canônica DMARC (Opcional/Recomendado) |
 
-### Como Ativar no Resend:
-1. Acesse o painel Resend (`Domains` -> `Add Domain`).
-2. Digite: `notificacoes.catedraldecolatina.org.br` e selecione a região (ex: `sa-east-1` ou `us-east-1`).
-3. Copie o valor da chave pública DKIM gerada e crie o registro TXT `resend._domainkey.notificacoes` na Cloudflare.
-4. Clique em **Verify Domain** no Resend até o status mudar para **Verified**.
-5. No `.env.local` e Vercel, defina: `RESEND_FROM_EMAIL=Catedral de Colatina <notificacoes@catedraldecolatina.org.br>`.
+### Próximo Passo no Resend / Cloudflare:
+1. Na aba do Resend (`https://resend.com/domains/add/01a09786-2ae0-4708-9413-f7e691b94362`), clique em **"Cloudflare Auto configure"** (ou adicione os registros acima manualmente na Cloudflare em **DNS Only**) e depois clique em **"I've already added the records"** para obter o status **Verified**.
+2. `RESEND_API_KEY` e `RESEND_FROM_EMAIL` já estão configurados na Vercel e no `.env.local`.
