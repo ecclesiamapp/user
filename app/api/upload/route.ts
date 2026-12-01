@@ -28,6 +28,18 @@ function sanitizeFolder(rawFolder: string | null): string {
 
 export async function POST(req: NextRequest) {
   try {
+    // [BLINDAGEM VERCEL HOBBY]: Verificação antecipada de Content-Length antes de alocar memória
+    const contentLength = Number(req.headers.get('content-length') || 0);
+    if (contentLength > 4.2 * 1024 * 1024) {
+      return NextResponse.json(
+        {
+          error:
+            'O arquivo excede o limite de 4.2 MB da infraestrutura serverless. Por favor, comprima o arquivo antes de enviar.',
+        },
+        { status: 413 }
+      );
+    }
+
     const auth = await requireAuthenticatedAdmin();
     if (!auth.ok) return auth.response;
 

@@ -1,4 +1,5 @@
 import { ParishSpecialEvent, ParishEventDay } from '@/types';
+import { getBrasiliaDateParts } from './timezone';
 
 export {
   EVENT_COLOR_PRESETS,
@@ -213,13 +214,13 @@ export function formatEventDateRange(startDateStr: string, endDateStr?: string |
 
 export function formatDayDisplay(dateStr: string): { dayNumber: string; weekday: string; monthShort: string } {
   if (!dateStr) return { dayNumber: '', weekday: '', monthShort: '' };
-  const [year, month, day] = dateStr.split('-');
-  const dateObj = new Date(parseInt(year, 10), parseInt(month, 10) - 1, parseInt(day, 10));
+  const [, month, day] = dateStr.split('-');
+  const parts = getBrasiliaDateParts(dateStr);
 
   const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   const MONTHS_SHORT = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
-  const weekday = WEEKDAYS[dateObj.getDay()] || '';
+  const weekday = WEEKDAYS[parts.weekday] || '';
   const monthShort = MONTHS_SHORT[parseInt(month, 10) - 1] || '';
 
   return {

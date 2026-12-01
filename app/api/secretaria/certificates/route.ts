@@ -4,6 +4,7 @@ import { createClient } from '@/utils/supabase/server';
 import { createAdminClient, hasServiceRoleKey } from '@/utils/supabase/admin';
 import { isValidIdempotencyKey, runWithIdempotency } from '@/lib/security/idempotency';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
+import { getBrasiliaYear } from '@/lib/timezone';
 import {
   checkServerRateLimit,
   extractClientIp,
@@ -145,12 +146,12 @@ export async function POST(req: NextRequest) {
 
           if (error || !data) throw error || new Error('Falha ao gravar pedido de certidão.');
           return {
-            protocol: `CERT-${new Date().getFullYear()}-${data.id.slice(0, 6).toUpperCase()}`,
+            protocol: `CERT-${getBrasiliaYear()}-${data.id.slice(0, 6).toUpperCase()}`,
           };
         }
 
         // Sem SERVICE_ROLE_KEY, evita .select() para não violar política INSERT-only de anon
-        const fallbackCode = `CERT-${new Date().getFullYear()}-${Math.random()
+        const fallbackCode = `CERT-${getBrasiliaYear()}-${Math.random()
           .toString(36)
           .slice(2, 8)
           .toUpperCase()}`;

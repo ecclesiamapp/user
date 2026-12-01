@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
+    // [BLINDAGEM VERCEL HOBBY P1]: Retém imagens otimizadas por 30 dias na CDN
+    // evitando reprocessamento e esgotamento da cota de 1.000 imagens/mês (HTTP 402)
+    minimumCacheTTL: 2592000,
+    deviceSizes: [640, 750, 1080, 1200, 1920],
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
@@ -56,6 +60,15 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/images/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=2592000, stale-while-revalidate=86400",
+          },
+        ],
       },
       {
         source: "/sw.js",

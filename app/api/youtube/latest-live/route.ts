@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { formatBrasiliaRelativeDay } from '@/lib/timezone';
 
 export interface YouTubeLiveItem {
   id: string;
@@ -51,13 +52,7 @@ const FALLBACK_VIDEOS: YouTubeLiveItem[] = [
 
 function formatDateLabel(isoString: string): string {
   try {
-    const date = new Date(isoString);
-    const now = new Date();
-    const diffDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return 'Hoje';
-    if (diffDays === 1) return 'Ontem';
-    return date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+    return formatBrasiliaRelativeDay(isoString);
   } catch {
     return 'Recente';
   }
@@ -78,6 +73,7 @@ export async function GET() {
     const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CATHEDRAL_CHANNEL_ID}`;
     const res = await fetch(feedUrl, {
       next: { revalidate: 300 }, // Cache inteligente de 5 minutos
+      signal: AbortSignal.timeout(4000), // [BLINDAGEM VERCEL HOBBY]: Timeout de 4s
       headers: {
         'User-Agent': 'EcclesiamApp/1.0 (Liturgical Feeds Service)',
       },
@@ -121,6 +117,7 @@ export async function GET() {
         {
           method: 'GET',
           next: { revalidate: 180 },
+          signal: AbortSignal.timeout(3000), // [BLINDAGEM VERCEL HOBBY]: Timeout rápido de 3s
           headers: {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
           },

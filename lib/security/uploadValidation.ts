@@ -3,8 +3,11 @@
  * Bloqueia explicitamente SVG, HTML e scripts que poderiam gerar Stored XSS em buckets públicos.
  */
 
-export const MAX_IMAGE_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
-export const MAX_PDF_UPLOAD_BYTES = 25 * 1024 * 1024; // 25 MB
+// [VERCEL HOBBY BLINDAGEM]: Limite rígido de payload em Serverless Functions na Vercel é 4.5 MB.
+// Para evitar o erro fatal HTTP 413 (Payload Too Large) do gateway Vercel, o limite seguro é 4.2 MB.
+export const VERCEL_HOBBY_MAX_PAYLOAD_BYTES = 4.2 * 1024 * 1024; // 4.2 MB
+export const MAX_IMAGE_UPLOAD_BYTES = VERCEL_HOBBY_MAX_PAYLOAD_BYTES;
+export const MAX_PDF_UPLOAD_BYTES = VERCEL_HOBBY_MAX_PAYLOAD_BYTES;
 
 export const ALLOWED_UPLOAD_MIMES = new Set([
   'image/jpeg',

@@ -13,6 +13,7 @@ import {
 import { createPublicClient } from '@/utils/supabase/server';
 import { Card, Badge, Button } from '@/components/ui';
 import { PastoralMessage } from '@/types';
+import { formatBrasiliaLongDate } from '@/lib/timezone';
 import { OFFICIAL_CHRISTMAS_MESSAGES } from '@/lib/pastoral-messages';
 
 interface PageProps {
@@ -78,7 +79,7 @@ export default async function MensagemDetalhePage({ params }: PageProps) {
             )}
             <span className="text-xs text-[var(--dash-text-secondary)] flex items-center gap-1">
               <Calendar className="w-3 h-3" />
-              {new Date(message.published_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}
+              {formatBrasiliaLongDate(message.published_at)}
             </span>
           </div>
 

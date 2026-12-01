@@ -13,6 +13,7 @@ import {
 import { createPublicClient } from '@/utils/supabase/server';
 import { Card, Badge, Button } from '@/components/ui';
 import { PastoralMessage } from '@/types';
+import { formatBrasiliaLongDate } from '@/lib/timezone';
 import { OFFICIAL_CHRISTMAS_MESSAGES } from '@/lib/pastoral-messages';
 
 // Mensagens padrão caso o banco esteja carregando ou offline
@@ -116,7 +117,7 @@ export default async function MensagensPastoraisPage() {
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs text-[var(--dash-text-secondary)]">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>{new Date(latestParoco.published_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}</span>
+                  <span>{formatBrasiliaLongDate(latestParoco.published_at)}</span>
                   {latestParoco.liturgical_season && (
                     <>
                       <span>•</span>
@@ -215,7 +216,7 @@ export default async function MensagensPastoraisPage() {
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs text-[var(--dash-text-secondary)]">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>{new Date(latestBispo.published_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}</span>
+                  <span>{formatBrasiliaLongDate(latestBispo.published_at)}</span>
                   {latestBispo.liturgical_season && (
                     <>
                       <span>•</span>

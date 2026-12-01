@@ -82,6 +82,8 @@ export async function generateEmbedding(text: string): Promise<number[]> {
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    // [BLINDAGEM VERCEL HOBBY]: Timeout estrito de 8s para evitar estouro do limite de 10s
+    signal: AbortSignal.timeout(8000),
     body: JSON.stringify({
       model: `models/${EMBEDDING_MODEL}`,
       content: {
@@ -149,6 +151,8 @@ export async function generateBatchEmbeddings(
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      // [BLINDAGEM VERCEL HOBBY]: Timeout estrito de 8s para evitar estouro do limite de 10s
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({ requests }),
     });
 

@@ -10,6 +10,7 @@ import {
   recordServerRateLimitFailure,
 } from '@/lib/security/rateLimit';
 import { dispatchTransactionalNotification } from '@/lib/notifications/dispatchNotification';
+import { getBrasiliaYear } from '@/lib/timezone';
 
 export const dynamic = 'force-dynamic';
 
@@ -122,7 +123,7 @@ export async function POST(req: NextRequest) {
           notes: body.notes?.trim() || null,
         };
 
-        let generatedProtocol = `SAC-${new Date().getFullYear()}-${Math.random()
+        let generatedProtocol = `SAC-${getBrasiliaYear()}-${Math.random()
           .toString(36)
           .slice(2, 8)
           .toUpperCase()}`;
@@ -136,7 +137,7 @@ export async function POST(req: NextRequest) {
           if (error || !record) {
             throw error || new Error('Erro ao gravar inscrição sacramental.');
           }
-          generatedProtocol = `SAC-${new Date().getFullYear()}-${record.id
+          generatedProtocol = `SAC-${getBrasiliaYear()}-${record.id
             .slice(0, 6)
             .toUpperCase()}`;
         } else {

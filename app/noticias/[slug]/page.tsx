@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { formatBrasiliaLongDate } from '@/lib/timezone';
 import { 
   ArrowLeft, 
   Calendar, 
@@ -90,11 +91,7 @@ export default async function CathedralNewsDetailPage({ params }: NewsDetailPage
             : 'Aviso da Semana',
         imageUrl: dbArticle.image_url || '/images/home/catedral-panoramica-elevada.webp',
         publishedAt: (dbArticle.published_at || dbArticle.created_at)
-          ? new Date(dbArticle.published_at || dbArticle.created_at).toLocaleDateString('pt-BR', {
-              day: '2-digit',
-              month: 'long',
-              year: 'numeric',
-            })
+          ? formatBrasiliaLongDate(dbArticle.published_at || dbArticle.created_at)
           : 'Recente',
         authorName: dbArticle.author_name || 'PASCOM Catedral',
         authorRole: 'Pastoral da Comunicação',

@@ -10,6 +10,7 @@ import {
   recordServerRateLimitFailure,
 } from '@/lib/security/rateLimit';
 import { dispatchTransactionalNotification } from '@/lib/notifications/dispatchNotification';
+import { getBrasiliaYear } from '@/lib/timezone';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,7 +106,7 @@ export async function POST(req: NextRequest) {
         const useAdmin = hasServiceRoleKey();
         const supabase = useAdmin ? createAdminClient() : createClient(cookieStore);
 
-        const generatedProtocol = `AG-${new Date().getFullYear().toString().slice(-2)}${String(
+        const generatedProtocol = `AG-${getBrasiliaYear().toString().slice(-2)}${String(
           Math.floor(1000 + Math.random() * 9000)
         )}`;
 

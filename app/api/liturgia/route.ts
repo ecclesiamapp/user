@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { formatBrasiliaDate } from '@/lib/timezone';
 
 export interface LiturgiaApiResponse {
   data: string;
@@ -63,7 +64,7 @@ export async function GET() {
 
     const normalized = {
       isLive: true,
-      data: data.data || new Date().toLocaleDateString('pt-BR'),
+      data: data.data || formatBrasiliaDate(),
       celebrationTitle: data.liturgia || 'Tempo Comum • Liturgia da Palavra',
       colorName: data.cor || 'Verde',
       dia: data.dia || null,
@@ -85,7 +86,7 @@ export async function GET() {
     const now = new Date();
     const fallback = {
       isLive: false,
-      data: now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+      data: formatBrasiliaDate(now),
       celebrationTitle: 'Tempo Comum • Celebração da Eucaristia',
       colorName: 'Verde',
       dia: 'Deus eterno e todo-poderoso, aumentai em nós a fé, a esperança e a caridade; e, para alcançarmos o que prometeis, fazei-nos amar o que ordenais.',
