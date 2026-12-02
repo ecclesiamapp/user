@@ -149,10 +149,26 @@ export async function POST(request: NextRequest) {
       console.error("[RPC match_parish_knowledge Error]:", rpcError);
     }
 
+    const safeHistory: ChatMessage[] = Array.isArray(history)
+      ? history
+          .slice(-6)
+          .filter(
+            (item): item is ChatMessage =>
+              Boolean(item) &&
+              (item.role === "user" || item.role === "model") &&
+              typeof item.content === "string" &&
+              item.content.trim().length > 0
+          )
+          .map((item) => ({
+            role: item.role,
+            content: item.content.trim().slice(0, 2000),
+          }))
+      : [];
+
     // 4. Gerar Resposta Assistida via Gemini 2.5 Flash
     const assistantResult = await generateParishAssistantResponse({
       message: message.trim(),
-      history,
+      history: safeHistory,
       contextChunks: (matchedChunks as MatchedKnowledgeChunk[]) || [],
       parishName: parish.name,
     });

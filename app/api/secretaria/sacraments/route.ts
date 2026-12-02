@@ -130,6 +130,8 @@ export async function POST(req: NextRequest) {
         const useAdmin = hasServiceRoleKey();
         const supabase = useAdmin ? createAdminClient() : createClient(cookieStore);
 
+        const cleanApplicantEmail = body.applicant_email?.trim().toLowerCase() || null;
+
         const payload = {
           parish_id: parishId,
           community_id: body.community_id || null,
@@ -137,7 +139,7 @@ export async function POST(req: NextRequest) {
           status: 'pendente',
           applicant_name: applicantName,
           applicant_phone: applicantPhone,
-          applicant_email: body.applicant_email?.trim() || null,
+          applicant_email: cleanApplicantEmail,
           applicant_role: body.applicant_role || 'proprio',
           candidate_name: body.candidate_name?.trim() || null,
           candidate_birth_date: body.candidate_birth_date || null,
@@ -181,7 +183,7 @@ export async function POST(req: NextRequest) {
             protocol: generatedProtocol,
             applicantName,
             applicantPhone,
-            applicantEmail: body.applicant_email?.trim() || undefined,
+            applicantEmail: cleanApplicantEmail || undefined,
             sacramentTitle: body.sacrament_title || 'Inscrição Sacramental',
             candidateName: body.candidate_name?.trim() || undefined,
             communityName: body.community_name?.trim() || undefined,

@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { isMinorBirthDate } from '@/lib/security/ageCheck';
+import { generateIdempotencyKey } from '@/lib/security/idempotency';
 import { 
   HeartHandshake, 
   Send, 
@@ -25,6 +26,7 @@ interface DizimoRegistrationFormProps {
 }
 
 export function DizimoRegistrationForm({ parish, communities }: DizimoRegistrationFormProps) {
+  const idempotencyKeyRef = useRef<string>(generateIdempotencyKey('diz'));
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -81,6 +83,7 @@ export function DizimoRegistrationForm({ parish, communities }: DizimoRegistrati
           preferredPaymentMethod: paymentMethod,
           preferredDay: Number(preferredDay),
           notes,
+          idempotency_key: idempotencyKeyRef.current,
         }),
       });
 
@@ -89,6 +92,7 @@ export function DizimoRegistrationForm({ parish, communities }: DizimoRegistrati
         throw new Error(data.error || 'Erro ao registrar adesão.');
       }
 
+      idempotencyKeyRef.current = generateIdempotencyKey('diz');
       setSuccessProtocol(data.protocol || 'DIZ-OK');
     } catch (err: any) {
       setErrorMessage(err.message || 'Falha ao enviar formulário. Tente novamente.');

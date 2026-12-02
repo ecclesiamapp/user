@@ -10,6 +10,7 @@ import {
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
 import { dispatchTransactionalNotification } from '@/lib/notifications/dispatchNotification';
 import { isMinorBirthDate } from '@/lib/security/ageCheck';
+import { isValidIdempotencyKey, runWithIdempotency } from '@/lib/security/idempotency';
 
 const DIZIMO_RATE_CFG = {
   maxAttempts: 10,
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
     const communityId = typeof body.communityId === 'string' ? body.communityId.trim() || null : null;
     const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
-    const email = typeof body.email === 'string' ? body.email.trim() : '';
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const birthDate = typeof body.birthDate === 'string' ? body.birthDate.trim() || null : null;
     const address = typeof body.address === 'string' ? body.address.trim() || null : null;
     const neighborhood = typeof body.neighborhood === 'string' ? body.neighborhood.trim() || null : null;
@@ -71,81 +72,107 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    recordServerRateLimitFailure(rateKey, DIZIMO_RATE_CFG);
-
-    const cookieStore = await cookies();
-    const supabase = hasServiceRoleKey() ? createAdminClient() : createClient(cookieStore);
-
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const protocol = `DIZ-${new Date().getFullYear()}-${randomSuffix}`;
-
-    const registrationData = {
-      parish_id: parishId || 'c0000000-0000-0000-0000-000000000001',
-      community_id: communityId,
-      full_name: fullName,
-      phone,
-      email: email || null,
-      birth_date: birthDate,
-      address,
-      neighborhood,
-      preferred_payment_method: preferredPaymentMethod,
-      preferred_day: Number.isFinite(preferredDay) ? Math.min(28, Math.max(1, preferredDay)) : 10,
-      status: 'pendente',
-      notes: notes ? `${notes} (Protocolo: ${protocol})` : `Protocolo: ${protocol}`,
-    };
-
-    // [HARDENED] ERR-001: Falha de persistência nunca retorna HTTP 200 success
-    const { data, error: dbError } = await supabase
-      .from('tithe_registrations')
-      .insert(registrationData)
-      .select('id')
-      .single();
-
-    if (dbError || !data) {
-      console.error('[api/dizimo/register] Erro ao gravar tithe_registrations:', dbError);
+    const idempotencyKey =
+      typeof body.idempotency_key === 'string' ? body.idempotency_key.trim() : '';
+    if (idempotencyKey && !isValidIdempotencyKey(idempotencyKey)) {
       return NextResponse.json(
-        {
-          error: toFriendlyErrorMessage(
-            dbError,
-            'Não foi possível registrar sua adesão no momento. Tente novamente ou procure a secretaria.'
-          ),
-        },
-        { status: 500 }
+        { error: 'Chave de idempotência em formato inválido.' },
+        { status: 400 }
       );
     }
 
-    const methodLabels: Record<string, string> = {
-      pix: 'PIX Instantâneo',
-      envelope: 'Envelope Mensal nas Santas Missas',
-      transferencia: 'Transferência Bancária / TED',
-      debito: 'Débito / Cartão',
-      secretaria: 'Presencial na Secretaria Paroquial',
+    recordServerRateLimitFailure(rateKey, DIZIMO_RATE_CFG);
+
+    const executeRegistration = async () => {
+      const cookieStore = await cookies();
+      const supabase = hasServiceRoleKey() ? createAdminClient() : createClient(cookieStore);
+
+      const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+      const protocol = `DIZ-${new Date().getFullYear()}-${randomSuffix}`;
+
+      const registrationData = {
+        parish_id: parishId || 'c0000000-0000-0000-0000-000000000001',
+        community_id: communityId,
+        full_name: fullName,
+        phone,
+        email: email || null,
+        birth_date: birthDate,
+        address,
+        neighborhood,
+        preferred_payment_method: preferredPaymentMethod,
+        preferred_day: Number.isFinite(preferredDay) ? Math.min(28, Math.max(1, preferredDay)) : 10,
+        status: 'pendente',
+        notes: notes ? `${notes} (Protocolo: ${protocol})` : `Protocolo: ${protocol}`,
+      };
+
+      // [HARDENED] ERR-001: Falha de persistência nunca retorna HTTP 200 success
+      const { data, error: dbError } = await supabase
+        .from('tithe_registrations')
+        .insert(registrationData)
+        .select('id')
+        .single();
+
+      if (dbError || !data) {
+        console.error('[api/dizimo/register] Erro ao gravar tithe_registrations:', dbError);
+        return {
+          status: 500 as const,
+          body: {
+            error: toFriendlyErrorMessage(
+              dbError,
+              'Não foi possível registrar sua adesão no momento. Tente novamente ou procure a secretaria.'
+            ),
+          },
+        };
+      }
+
+      const methodLabels: Record<string, string> = {
+        pix: 'PIX Instantâneo',
+        envelope: 'Envelope Mensal nas Santas Missas',
+        transferencia: 'Transferência Bancária / TED',
+        debito: 'Débito / Cartão',
+        secretaria: 'Presencial na Secretaria Paroquial',
+      };
+
+      // [HARDENED] SEC-001: Disparo direto server-side (sem auto-chamada HTTP para /api/notifications)
+      try {
+        await dispatchTransactionalNotification({
+          type: 'tithe',
+          protocol,
+          parishionerName: fullName,
+          parishionerPhone: phone,
+          parishionerEmail: email || undefined,
+          preferredMethodLabel: methodLabels[preferredPaymentMethod] || 'PIX',
+          preferredDay: registrationData.preferred_day,
+          communityName,
+          notes: notes || undefined,
+        });
+      } catch (notifyErr: unknown) {
+        console.warn('Alerta ao disparar notificação de dízimo:', notifyErr);
+      }
+
+      return {
+        status: 200 as const,
+        body: {
+          success: true,
+          protocol,
+          dbSuccess: true,
+          registrationId: data.id,
+          message: 'Adesão ao Dízimo registrada com sucesso!',
+        },
+      };
     };
 
-    // [HARDENED] SEC-001: Disparo direto server-side (sem auto-chamada HTTP para /api/notifications)
-    try {
-      await dispatchTransactionalNotification({
-        type: 'tithe',
-        protocol,
-        parishionerName: fullName,
-        parishionerPhone: phone,
-        parishionerEmail: email || undefined,
-        preferredMethodLabel: methodLabels[preferredPaymentMethod] || 'PIX',
-        preferredDay: registrationData.preferred_day,
-        communityName,
-        notes: notes || undefined,
-      });
-    } catch (notifyErr: unknown) {
-      console.warn('Alerta ao disparar notificação de dízimo:', notifyErr);
+    if (idempotencyKey) {
+      const { result, deduplicated } = await runWithIdempotency(
+        `dizimo:${parishId || 'default'}`,
+        idempotencyKey,
+        executeRegistration
+      );
+      return NextResponse.json({ ...result.body, deduplicated }, { status: result.status });
     }
 
-    return NextResponse.json({
-      success: true,
-      protocol,
-      dbSuccess: true,
-      registrationId: data.id,
-      message: 'Adesão ao Dízimo registrada com sucesso!',
-    });
+    const directResult = await executeRegistration();
+    return NextResponse.json(directResult.body, { status: directResult.status });
   } catch (error: unknown) {
     console.error('Erro na API de cadastro de dizimista:', error);
     return NextResponse.json(

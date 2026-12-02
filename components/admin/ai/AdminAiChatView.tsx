@@ -310,6 +310,7 @@ export function AdminAiChatView({ initialPrompt, compact = false }: AdminAiChatV
           <input
             type="text"
             value={input}
+            maxLength={2000}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Digite uma dúvida sobre a Catedral, padres, CEBs ou peça um aviso..."
             disabled={loading}

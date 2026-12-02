@@ -110,13 +110,15 @@ export async function POST(req: NextRequest) {
           Math.floor(1000 + Math.random() * 9000)
         )}`;
 
+        const cleanParishionerEmail = body.parishioner_email?.trim().toLowerCase() || null;
+
         const basePayload = {
           parish_id: parishId,
           clergy_id: body.clergy_id || null,
           community_id: body.community_id || null,
           parishioner_name: parishionerName,
           parishioner_phone: parishionerPhone,
-          parishioner_email: body.parishioner_email?.trim() || null,
+          parishioner_email: cleanParishionerEmail,
           community_name: body.community_name?.trim() || null,
           appointment_type: body.appointment_type || 'atendimento_padre',
           appointment_date: appointmentDate,
