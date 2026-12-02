@@ -9,6 +9,7 @@ import {
 } from '@/lib/security/rateLimit';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
 import { dispatchTransactionalNotification } from '@/lib/notifications/dispatchNotification';
+import { isMinorBirthDate } from '@/lib/security/ageCheck';
 
 const DIZIMO_RATE_CFG = {
   maxAttempts: 10,
@@ -58,6 +59,16 @@ export async function POST(req: NextRequest) {
 
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Informe um e-mail válido.' }, { status: 400 });
+    }
+
+    if (birthDate && isMinorBirthDate(birthDate, 18)) {
+      return NextResponse.json(
+        {
+          error:
+            'A adesão pastoral ao dízimo é restrita a maiores de 18 anos ou deve ser realizada pelo responsável legal (ECA Digital / LGPD Art. 14).',
+        },
+        { status: 400 }
+      );
     }
 
     recordServerRateLimitFailure(rateKey, DIZIMO_RATE_CFG);

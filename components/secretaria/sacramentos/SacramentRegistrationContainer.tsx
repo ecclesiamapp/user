@@ -10,6 +10,7 @@ import { SacramentFormCatechesis } from './SacramentFormCatechesis';
 import { SacramentFormMarriage } from './SacramentFormMarriage';
 import { SacramentFormPregnant } from './SacramentFormPregnant';
 import { SacramentSuccessCard } from './SacramentSuccessCard';
+import { SacramentLgpdConsentBox } from './SacramentLgpdConsentBox';
 import { Card, Button, Input, Select } from '@/components/ui';
 import { createClient } from '@/utils/supabase/client';
 import { Loader2, Send, User, Phone, Mail, HelpCircle, AlertCircle, ShieldCheck } from 'lucide-react';
@@ -17,6 +18,7 @@ import { maskPhone } from '@/lib/utils';
 import { readSessionDraft, writeSessionDraft, clearSessionDraft } from '@/lib/hooks/useSessionDraft';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
 import { generateIdempotencyKey } from '@/lib/security/idempotency';
+import { calculateAgeFromBirthDate, isMinorBirthDate } from '@/lib/security/ageCheck';
 
 interface SacramentRegistrationContainerProps {
   parish: Parish;
@@ -35,6 +37,7 @@ export function SacramentRegistrationContainer({
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [lgpdAccepted, setLgpdAccepted] = useState<boolean>(false);
+  const [parentalConsentAccepted, setParentalConsentAccepted] = useState<boolean>(false);
   const [isDateFull, setIsDateFull] = useState<boolean>(false);
 
   // Dados do Solicitante (Contato principal da secretaria)
@@ -212,6 +215,16 @@ export function SacramentRegistrationContainer({
     checkCapacity();
   }, [selectedType, baptismData.preferred_date, marriageData.wedding_date, parish.id]);
 
+  const activeCandidateBirthDate =
+    selectedType === 'batismo'
+      ? baptismData.candidate_birth_date
+      : selectedType === 'eucaristia' || selectedType === 'crisma'
+      ? catechesisData.candidate_birth_date
+      : null;
+  const candidateAge = calculateAgeFromBirthDate(activeCandidateBirthDate);
+  const requiresParentalConsent =
+    selectedType === 'batismo' || isMinorBirthDate(activeCandidateBirthDate, 18);
+
   // Submit unificado
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -223,6 +236,12 @@ export function SacramentRegistrationContainer({
     }
     if (!applicantPhone.trim() || applicantPhone.length < 8) {
       setErrorMessage('Por favor, informe um telefone/WhatsApp válido com DDD.');
+      return;
+    }
+    if (requiresParentalConsent && !parentalConsentAccepted) {
+      setErrorMessage(
+        'Por tratar-se de inscrição de menor de idade (ou Batismo infantil), é obrigatório confirmar a declaração de responsabilidade parental (ECA Digital / LGPD Art. 14).'
+      );
       return;
     }
     if (!lgpdAccepted) {
@@ -324,6 +343,8 @@ export function SacramentRegistrationContainer({
           notes: resolvedNotes,
           sacrament_title: currentConfig?.title || 'Inscrição Sacramental',
           community_name: targetCommunity?.name || null,
+          lgpd_consent: lgpdAccepted,
+          parental_consent: requiresParentalConsent ? parentalConsentAccepted : null,
           idempotency_key: idempotencyKeyRef.current,
         }),
       });
@@ -518,20 +539,15 @@ export function SacramentRegistrationContainer({
             </div>
           )}
 
-          {/* Termo de Consentimento LGPD */}
-          <div className="p-3.5 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] flex items-start gap-3">
-            <input
-              id="lgpd_sacrament_consent"
-              type="checkbox"
-              checked={lgpdAccepted}
-              onChange={(e) => setLgpdAccepted(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-[var(--dash-border)] text-[var(--primary)] focus:ring-[var(--primary)] cursor-pointer"
-              required
-            />
-            <label htmlFor="lgpd_sacrament_consent" className="text-xs text-[var(--dash-text-secondary)] leading-relaxed cursor-pointer">
-              Concordo com o tratamento dos dados pessoais e canônicos informados para fins exclusivos da inscrição sacramental e registro nos livros paroquiais, conforme a LGPD (Lei 13.709/2018).
-            </label>
-          </div>
+          {/* Termo de Consentimento LGPD & ECA Digital */}
+          <SacramentLgpdConsentBox
+            lgpdAccepted={lgpdAccepted}
+            onLgpdChange={setLgpdAccepted}
+            requiresParentalConsent={requiresParentalConsent}
+            parentalConsentAccepted={parentalConsentAccepted}
+            onParentalConsentChange={setParentalConsentAccepted}
+            candidateAge={candidateAge}
+          />
 
           {/* Feedback de Erro */}
           {errorMessage && (

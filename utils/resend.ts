@@ -121,10 +121,16 @@ function generateEmailHtml({
       ` : ''}
     </div>
     <div class="footer">
-      <strong>Catedral do Sagrado Coração de Jesus</strong><br>
-      Praça Frei José, Nº 26 — Centro, Colatina - ES<br>
+      <strong>Catedral do Sagrado Coração de Jesus • Mitra Diocesana de Colatina</strong><br>
+      ${process.env.PARISH_CNPJ ? `CNPJ: ${escapeHtml(process.env.PARISH_CNPJ)} • ` : ''}Praça Frei José, Nº 26 — Centro, Colatina - ES<br>
       Telefone: (27) 2102-5010 • WhatsApp Paroquial Oficial<br>
-      <em>"A serviço da evangelização e da comunhão no Vale do Rio Doce"</em>
+      <em>"A serviço da evangelização e da comunhão no Vale do Rio Doce"</em><br><br>
+      <span style="font-size: 11px; color: #8C7872;">
+        Este é um e-mail transacional referente à sua solicitação pastoral. Dúvidas sobre dados pessoais (LGPD) ou solicitação de descadastro:
+        <a href="mailto:privacidade@catedraldecolatina.org.br?subject=Privacidade%20e%20Descadastro%20-%20LGPD" style="color: #8B1E22; text-decoration: underline;">
+          privacidade@catedraldecolatina.org.br
+        </a>
+      </span>
     </div>
   </div>
 </body>

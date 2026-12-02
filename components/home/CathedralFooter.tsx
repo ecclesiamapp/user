@@ -217,6 +217,15 @@ export function CathedralFooter({
                   Privacidade & Proteção de Dados (LGPD)
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/termos"
+                  className="hover:opacity-80 transition-opacity"
+                  style={{ color: borderGold }}
+                >
+                  Termos de Uso & Direitos Autorais
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -232,6 +241,10 @@ export function CathedralFooter({
           <div className="flex items-center gap-4 text-[11px]">
             <Link href="/privacidade" className="hover:underline transition-opacity">
               Política de Privacidade & LGPD
+            </Link>
+            <span>•</span>
+            <Link href="/termos" className="hover:underline transition-opacity">
+              Termos de Uso
             </Link>
             <span>•</span>
             <p>Plataforma Paroquial Oficial</p>

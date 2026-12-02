@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { isMinorBirthDate } from '@/lib/security/ageCheck';
 import { 
   HeartHandshake, 
   Send, 
@@ -34,13 +36,26 @@ export function DizimoRegistrationForm({ parish, communities }: DizimoRegistrati
   const [notes, setNotes] = useState('');
 
   const [loading, setLoading] = useState(false);
+  const [lgpdAccepted, setLgpdAccepted] = useState(false);
   const [successProtocol, setSuccessProtocol] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const isMinor = isMinorBirthDate(birthDate, 18);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !phone.trim()) {
       setErrorMessage('Por favor, preencha ao menos seu nome completo e telefone/WhatsApp.');
+      return;
+    }
+    if (isMinor) {
+      setErrorMessage(
+        'A adesão ao dízimo é restrita a maiores de 18 anos (ECA Digital / LGPD Art. 14). Caso seja menor, solicite que um responsável legal realize a adesão.'
+      );
+      return;
+    }
+    if (!lgpdAccepted) {
+      setErrorMessage('Por favor, confirme o consentimento LGPD para registrar sua adesão pastoral.');
       return;
     }
 
@@ -306,7 +321,34 @@ export function DizimoRegistrationForm({ parish, communities }: DizimoRegistrati
               </div>
             </div>
 
-            <div className="pt-4 flex justify-end">
+            {isMinor && (
+              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-semibold">
+                Atenção (ECA Digital): A adesão ao dízimo deve ser realizada por um maior de 18 anos ou responsável legal.
+              </div>
+            )}
+
+            <div className="p-3.5 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] flex items-start gap-3">
+              <input
+                id="lgpd_dizimo_consent"
+                type="checkbox"
+                checked={lgpdAccepted}
+                onChange={(e) => setLgpdAccepted(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-[var(--dash-border)] text-[#FFA82A] focus:ring-[#FFA82A] cursor-pointer shrink-0"
+                required
+              />
+              <label
+                htmlFor="lgpd_dizimo_consent"
+                className="text-xs text-[var(--dash-text-secondary)] leading-relaxed cursor-pointer"
+              >
+                Declaro ser maior de 18 anos e concordo com o tratamento dos dados informados exclusivamente para fins da Pastoral do Dízimo, conforme a{' '}
+                <Link href="/privacidade" className="underline text-[var(--dash-text-primary)]">
+                  Política de Privacidade (LGPD)
+                </Link>
+                .
+              </label>
+            </div>
+
+            <div className="pt-2 flex justify-end">
               <button
                 type="submit"
                 disabled={loading}

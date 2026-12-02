@@ -9,6 +9,7 @@
   /* Design System Padre Alex Nogueira (Fiel à Produção padrealexnogueira.com) */
   --dash-bg: #F5EFE7;                   /* Fundo pergaminho quente acolhedor */
   --dash-surface: #FFFFFF;              /* Cartões brancos limpos e elegantes */
+  --dash-surface-hover: #F2ECE3;        /* Realce suave em hover no modo claro */
   --dash-surface-secondary: #EEE3D4;    /* Fundo areia acolhedor */
   --dash-surface-elevated: #FCF7F1;     /* Superfície marfim suave */
   
@@ -44,6 +45,7 @@
 
   --dash-bg: #121417;                   /* Fundo escuro solene */
   --dash-surface: #1B1E22;              /* Cartões escuros com contraste nítido */
+  --dash-surface-hover: #242930;        /* Realce suave em hover no modo escuro */
   --dash-surface-secondary: #22262B;    /* Fundo secundário elevado */
   --dash-surface-elevated: #282E36;     /* Superfície marfim escuro */
 

@@ -72,6 +72,9 @@ TARGET_DIRS.forEach(targetDir => {
     if (/(?<![a-zA-Z0-9-])rounded-none(?![a-zA-Z0-9-])/.test(content)) {
       warnings.push(`[AVISO] 'rounded-none' detectado em: ${filePath} - Use rounded-2xl ou rounded-xl`);
     }
+    if (/--dash-(?:bg|surface|text-primary|text-secondary),#[0-9a-fA-F]/.test(content)) {
+      warnings.push(`[AVISO CONTRASTE] Fallback escuro hardcoded em variável --dash-* em: ${filePath} - Remova o hex de fallback para não quebrar o Modo Claro`);
+    }
 
     if (localFixes > 0) {
       fs.writeFileSync(filePath, content, 'utf-8');

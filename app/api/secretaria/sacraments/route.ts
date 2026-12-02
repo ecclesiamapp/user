@@ -11,6 +11,7 @@ import {
 } from '@/lib/security/rateLimit';
 import { dispatchTransactionalNotification } from '@/lib/notifications/dispatchNotification';
 import { getBrasiliaYear } from '@/lib/timezone';
+import { isMinorBirthDate } from '@/lib/security/ageCheck';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,6 +44,8 @@ interface SacramentRequestBody {
   notes?: string | null;
   sacrament_title?: string;
   community_name?: string | null;
+  lgpd_consent?: boolean;
+  parental_consent?: boolean | null;
   idempotency_key?: string;
 }
 
@@ -97,6 +100,26 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (body.lgpd_consent === false) {
+      return NextResponse.json(
+        { ok: false, error: 'É necessário aceitar o termo de consentimento LGPD para prosseguir.' },
+        { status: 400 }
+      );
+    }
+
+    const requiresParentalConsent =
+      sacramentType === 'batismo' || isMinorBirthDate(body.candidate_birth_date, 18);
+    if (requiresParentalConsent && body.parental_consent !== true) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            'Inscrições de menores de 18 anos ou Batismo infantil exigem declaração expressa do responsável legal (ECA Digital / LGPD Art. 14).',
+        },
+        { status: 400 }
+      );
+    }
+
     recordServerRateLimitFailure(rateKey, SACRAMENTS_RATE_CFG);
 
     const { result, deduplicated } = await runWithIdempotency(
@@ -119,7 +142,12 @@ export async function POST(req: NextRequest) {
           candidate_name: body.candidate_name?.trim() || null,
           candidate_birth_date: body.candidate_birth_date || null,
           preferred_date: body.preferred_date || null,
-          details: body.details && typeof body.details === 'object' ? body.details : {},
+          details: {
+            ...(body.details && typeof body.details === 'object' ? body.details : {}),
+            ...(requiresParentalConsent
+              ? { eca_parental_consent_at: new Date().toISOString() }
+              : {}),
+          },
           notes: body.notes?.trim() || null,
         };
 

@@ -128,7 +128,7 @@ export default function AdminMovimentosPage() {
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all min-h-[40px] cursor-pointer ${
             activeTab === 'fichas'
               ? 'bg-[#C8A463] text-[#2D1A16] shadow-md'
-              : 'text-[#FAF6F0]/70 hover:text-[#FAF6F0] hover:bg-[var(--dash-surface)]/5'
+              : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)] hover:bg-[var(--dash-surface-secondary)]'
           }`}
         >
           <FileCheck className="w-4 h-4" />
@@ -150,7 +150,7 @@ export default function AdminMovimentosPage() {
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all min-h-[40px] cursor-pointer ${
             activeTab === 'encontros'
               ? 'bg-[#C8A463] text-[#2D1A16] shadow-md'
-              : 'text-[#FAF6F0]/70 hover:text-[#FAF6F0] hover:bg-[var(--dash-surface)]/5'
+              : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)] hover:bg-[var(--dash-surface-secondary)]'
           }`}
         >
           <Calendar className="w-4 h-4" />
@@ -166,7 +166,7 @@ export default function AdminMovimentosPage() {
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all min-h-[40px] cursor-pointer ${
             activeTab === 'movimentos'
               ? 'bg-[#C8A463] text-[#2D1A16] shadow-md'
-              : 'text-[#FAF6F0]/70 hover:text-[#FAF6F0] hover:bg-[var(--dash-surface)]/5'
+              : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)] hover:bg-[var(--dash-surface-secondary)]'
           }`}
         >
           <Sparkles className="w-4 h-4" />
@@ -178,7 +178,7 @@ export default function AdminMovimentosPage() {
       {loading ? (
         <div className="p-12 rounded-2xl bg-[#1B1E22] border border-[#C8A463]/20 flex flex-col items-center justify-center gap-3 text-center">
           <Loader2 className="w-8 h-8 text-[#FFCC36] animate-spin" />
-          <span className="text-xs text-[#FAF6F0]/70">Carregando dados dos movimentos...</span>
+          <span className="text-xs text-[var(--dash-text-secondary)]">Carregando dados dos movimentos...</span>
         </div>
       ) : activeTab === 'fichas' ? (
         <MovementRegistrationsTab
