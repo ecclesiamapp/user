@@ -12,6 +12,7 @@ import {
   ChatMessage,
   MatchedKnowledgeChunk,
 } from "@/lib/ai/gemini";
+import { enforceAiBudgetGuard } from "@/lib/ai/aiQuotaGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -84,6 +85,9 @@ export async function POST(request: NextRequest) {
       );
     }
     recordServerRateLimitFailure(rateKey, AI_CHAT_RATE_CFG);
+
+    const budgetBlocked = enforceAiBudgetGuard(auth.parishId || auth.user.id);
+    if (budgetBlocked) return budgetBlocked;
 
     const supabase = createAdminClient();
 

@@ -14,6 +14,7 @@ import {
 } from '@/lib/security/rateLimit';
 import { createAdminClient } from '@/utils/supabase/admin';
 import type { UserRole } from '@/types';
+import { enforceAiBudgetGuard } from '@/lib/ai/aiQuotaGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -124,6 +125,9 @@ export async function POST(req: NextRequest) {
       );
     }
     recordServerRateLimitFailure(rateKey, BRAND_RATE_CFG);
+
+    const budgetBlocked = enforceAiBudgetGuard(auth.parishId || auth.user.id);
+    if (budgetBlocked) return budgetBlocked;
 
     const contentType = req.headers.get('content-type') || '';
     let buffer: Buffer | null = null;
