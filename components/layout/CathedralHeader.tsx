@@ -14,6 +14,7 @@ import {
   Calendar,
   Church,
   FileText,
+  Bell,
 } from 'lucide-react';
 import { useAdminSession } from '@/lib/hooks/useAdminSession';
 import { usePersistentFontScale } from '@/lib/hooks/usePersistentFontScale';
@@ -108,7 +109,8 @@ export function CathedralHeader({
 
   const SECRETARIA_ITEMS = [
     { href: '/secretaria', icon: Church, title: 'Sacramentos & Atendimento', sub: 'Batismos, matrimônios, certidões e agendamentos' },
-    { href: '/noticias', icon: FileText, title: 'Notícias & Avisos Oficiais', sub: 'Comunicados semanais da PASCOM Catedral' },
+    { href: '/avisos', icon: Bell, title: 'Avisos da Catedral', sub: 'Comunicados vigentes lidos após a Santa Missa' },
+    { href: '/noticias', icon: FileText, title: 'Notícias da PASCOM', sub: 'Matérias, eventos e cobertura da Catedral' },
     ...(isPhaseActive(3)
       ? [{ href: '/movimentos', icon: Users, title: 'Movimentos (ECC, EAC, EJC)', sub: 'Famílias, adolescentes e jovens da paróquia' }]
       : []),

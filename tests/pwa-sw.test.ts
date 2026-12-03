@@ -155,6 +155,6 @@ test('sw.js aplica stale-while-revalidate em rotas públicas e ignora respostas 
   );
   const noStoreAttempt = sw.dispatchFetch('https://catedraldecolatina.org.br/noticias', 'GET');
   await noStoreAttempt.respondedWith;
-  const cacheEntries = sw.cacheMap.get('ecclesiam-public-v1');
+  const cacheEntries = sw.cacheMap.get('ecclesiam-public-v5');
   assert.equal(cacheEntries?.has('https://catedraldecolatina.org.br/noticias'), false);
 });

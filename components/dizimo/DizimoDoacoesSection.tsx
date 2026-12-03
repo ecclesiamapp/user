@@ -182,7 +182,7 @@ export function DizimoDoacoesSection({ parish }: DizimoDoacoesSectionProps) {
                 </div>
               </div>
 
-              <span className="text-[11px] font-semibold text-slate-600 text-center">
+              <span className="text-[11px] font-semibold text-[var(--dash-text-secondary)] text-center">
                 Escaneie pelo aplicativo de qualquer banco
               </span>
             </div>
@@ -195,7 +195,7 @@ export function DizimoDoacoesSection({ parish }: DizimoDoacoesSectionProps) {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs sm:text-sm font-mono font-bold select-all text-[var(--primary)] truncate flex-1">
+                <span className="text-xs sm:text-sm font-mono font-bold select-all text-[var(--primary)] dark:text-[#FCA5A5] truncate flex-1">
                   {pixKey}
                 </span>
 

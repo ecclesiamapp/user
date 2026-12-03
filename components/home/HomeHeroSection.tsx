@@ -67,7 +67,7 @@ export function HomeHeroSection({
           </div>
 
           <h1 className="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-[0.08em] uppercase leading-[1.15] drop-shadow-xl">
-            Bem-vindo à Catedral do <span className="text-[#FFCC36]">Sagrado Coração</span>
+            Bem-vindo à Catedral do <span className="text-[#FFCC36]">Sagrado Coração de Jesus</span>
           </h1>
 
           <p className="font-serif italic text-base sm:text-xl text-[#F8F7F4]/90 leading-relaxed max-w-2xl mx-auto font-light drop-shadow-md">

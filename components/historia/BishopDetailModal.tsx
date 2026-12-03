@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { X, Crown, Sparkles, Award, ShieldCheck } from 'lucide-react';
+import { X, Crown, Award, ShieldCheck } from 'lucide-react';
 import { BishopSuccession } from '@/lib/history';
 
 interface BishopDetailModalProps {
@@ -80,7 +80,6 @@ export function BishopDetailModal({ bishop, onClose }: BishopDetailModalProps) {
             <div className="flex-1 text-center sm:text-left space-y-2">
               {bishop.isCurrent && (
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#FFA82A] to-[#FFCC36] text-[#2D1A16] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
-                  <Sparkles className="w-3 h-3" />
                   Bispo Diocesano Atual
                 </span>
               )}

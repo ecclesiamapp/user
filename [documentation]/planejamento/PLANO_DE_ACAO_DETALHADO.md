@@ -197,6 +197,17 @@
 - [x] **TASK-66:** Painel Administrativo de E-mails (`/admin/emails`): interface moderna para secretária e pároco criarem caixas (@paroquia.org.br), redefinirem senhas e gerarem links rápidos de Webmail.
 - [x] **TASK-67:** Provisionador Automático de DNS Cloudflare para E-mails: automação de registros MX, SPF, DKIM e CNAME webmail no provisionamento de novas paróquias clientes.
 
+---
+
+## 📢 FASE 14: Avisos da Santa Missa (Púlpito), Validade & CEBs
+* **Objetivo:** Disponibilizar no site todos os avisos lidos no Púlpito ao final da Santa Missa (Catedral e Comunidades/CEBs) com prazo de validade definido pela Secretaria, impressão A4 para o Púlpito e alimentação dinâmica do `MarqueeAvisos`.
+* **Documento de Especificação Técnica:** [`[documentation]/planejamento/ESPECIFICACAO_AVISOS_PULPITO_E_VALIDADE.md`](file:///c:/Users/Start/ecclesiam-app/%5Bdocumentation%5D/planejamento/ESPECIFICACAO_AVISOS_PULPITO_E_VALIDADE.md)
+
+### Tarefas Técnicas & Entregas:
+- [x] **TASK-68:** Migration SQL em `public.announcements` (`starts_at`, `expires_at`, `read_at_pulpit` + índice) e helpers de vigência em `America/Sao_Paulo`.
+- [x] **TASK-69:** Painel Admin (`/admin/conteudo` e `CommunityNoticesTab`): presets de duração (7d, 15d, 30d, Fim da Semana, personalizado), badges de status/renovação e **Folha de Avisos do Púlpito (A4)**.
+- [x] **TASK-70:** Portal Público: página dedicada `/avisos`, entrada no menu principal (`CathedralHeader` / `CathedralMobileDrawer`), filtro de vigência nos mini-sites das CEBs e `MarqueeAvisos` dinâmico.
+
 
 
 

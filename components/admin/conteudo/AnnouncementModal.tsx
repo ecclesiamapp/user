@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { X, Loader2, Newspaper, AlertCircle, Sparkles } from 'lucide-react';
 import { Announcement } from '@/types';
 import { ImageUploaderField, ImagePreset } from '@/components/admin/shared/ImageUploaderField';
+import { NoticeValiditySelector } from '@/components/admin/shared/NoticeValiditySelector';
+import { computeExpirationFromPreset } from '@/lib/announcements/validity';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
 
 const ANNOUNCEMENT_PHOTO_PRESETS: ImagePreset[] = [
@@ -31,6 +33,9 @@ export function AnnouncementModal({
   const [category, setCategory] = useState<Announcement['category']>('aviso');
   const [imageUrl, setImageUrl] = useState('');
   const [isUrgent, setIsUrgent] = useState(false);
+  const [startsAt, setStartsAt] = useState<string | null>(null);
+  const [expiresAt, setExpiresAt] = useState<string | null>(null);
+  const [readAtPulpit, setReadAtPulpit] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,12 +46,18 @@ export function AnnouncementModal({
       setCategory(announcement.category || 'aviso');
       setImageUrl(announcement.image_url || '');
       setIsUrgent(!!announcement.is_urgent);
+      setStartsAt(announcement.starts_at ?? null);
+      setExpiresAt(announcement.expires_at ?? null);
+      setReadAtPulpit(announcement.read_at_pulpit ?? true);
     } else {
       setTitle('');
       setContent('');
       setCategory('aviso');
       setImageUrl('');
       setIsUrgent(false);
+      setStartsAt(new Date().toISOString());
+      setExpiresAt(computeExpirationFromPreset('7d'));
+      setReadAtPulpit(true);
     }
     setError(null);
   }, [announcement, isOpen]);
@@ -69,6 +80,9 @@ export function AnnouncementModal({
         category,
         image_url: imageUrl.trim() || undefined,
         is_urgent: isUrgent,
+        starts_at: startsAt,
+        expires_at: expiresAt,
+        read_at_pulpit: readAtPulpit,
       });
       onClose();
     } catch (err: unknown) {
@@ -184,6 +198,17 @@ export function AnnouncementModal({
               className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
             />
           </div>
+
+          <NoticeValiditySelector
+            startsAt={startsAt}
+            expiresAt={expiresAt}
+            readAtPulpit={readAtPulpit}
+            onChange={(next) => {
+              setStartsAt(next.starts_at);
+              setExpiresAt(next.expires_at);
+              setReadAtPulpit(next.read_at_pulpit);
+            }}
+          />
 
           {/* Botões */}
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--dash-border)] mt-6">

@@ -5,7 +5,7 @@
  * Bloqueia expressamente rotas administrativas, autenticação, Área do Fiel (/meu-espaco) e mutações.
  */
 
-const CACHE_VERSION = 'ecclesiam-public-v1';
+const CACHE_VERSION = 'ecclesiam-public-v5';
 
 const PRECACHE_ASSETS = [
   '/manifest.webmanifest',

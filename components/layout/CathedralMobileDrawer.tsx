@@ -11,6 +11,7 @@ import {
   User,
   Users,
   FileText,
+  Bell,
   MessageCircle,
   Sparkles,
   BookOpen,
@@ -198,11 +199,12 @@ export function CathedralMobileDrawer({
               <ul className="space-y-1">
                 {[
                   { href: '/secretaria', icon: User, label: 'Secretaria & Atendimento' },
+                  { href: '/avisos', icon: Bell, label: 'Avisos da Catedral' },
                   ...(isPhaseActive(3)
                     ? [{ href: '/movimentos', icon: Users, label: 'Movimentos (ECC, EAC, EJC)' }]
                     : []),
                   { href: '/historia#parocos', icon: Sparkles, label: 'O Pároco (Pe. Irineu)' },
-                  { href: '/noticias', icon: FileText, label: 'Notícias & Avisos' },
+                  { href: '/noticias', icon: FileText, label: 'Notícias da PASCOM' },
                 ].map((item) => {
                   const Icon = item.icon;
                   return (

@@ -44,16 +44,16 @@ export function SacramentsGrid({ whatsappNumber = '552737221234' }: SacramentsGr
     <section id="secretaria" className="space-y-6 pt-4">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#03637A]/10 text-[#03637A] text-xs font-bold uppercase tracking-[0.12em] font-sans">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#03637A]/10 dark:bg-[#38BDF8]/15 text-[#03637A] dark:text-[#38BDF8] text-xs font-bold uppercase tracking-[0.12em] font-sans">
             Atendimento Paroquial
           </span>
-          <h2 className="font-cinzel text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-[#2D1A16] mt-1.5">
-            Sacramentos e <span className="text-[#8B1E22]">Secretaria</span>
+          <h2 className="font-cinzel text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-[var(--dash-text-primary)] mt-1.5">
+            Sacramentos e <span className="text-[#8B1E22] dark:text-[#F87171]">Secretaria</span>
           </h2>
         </div>
         <Link 
           href="/secretaria"
-          className="text-xs sm:text-sm font-bold text-[#03637A] hover:text-[#02495A] inline-flex items-center gap-1 transition-colors font-sans uppercase tracking-wider"
+          className="text-xs sm:text-sm font-bold text-[#03637A] hover:text-[#02495A] dark:text-[#38BDF8] dark:hover:text-[#7DD3FC] inline-flex items-center gap-1 transition-colors font-sans uppercase tracking-wider min-h-[44px]"
         >
           <span>Acessar Balcão Digital da Secretaria</span>
           <ChevronRight className="w-4 h-4" />
@@ -66,16 +66,16 @@ export function SacramentsGrid({ whatsappNumber = '552737221234' }: SacramentsGr
           return (
             <div
               key={index}
-              className="bg-[var(--dash-surface)] rounded-2xl border border-[#EAE3D9] p-6 shadow-sm hover:shadow-md hover:border-[#C8A463]/60 transition-all flex flex-col justify-between"
+              className="bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] p-6 shadow-sm hover:shadow-md hover:border-[#C8A463]/60 transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="w-12 h-12 rounded-xl bg-[#F5EFE7] border border-[#EAE3D9] flex items-center justify-center text-[#8B1E22] mb-4 shadow-xs">
+                <div className="w-12 h-12 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] flex items-center justify-center text-[#8B1E22] dark:text-[#F87171] mb-4 shadow-xs">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-cinzel text-base sm:text-lg font-bold uppercase tracking-wide text-[#2D1A16] mb-2">
+                <h3 className="font-cinzel text-base sm:text-lg font-bold uppercase tracking-wide text-[var(--dash-text-primary)] mb-2">
                   {item.title}
                 </h3>
-                <p className="text-xs text-[#514D4B] leading-relaxed mb-4 font-sans">
+                <p className="text-xs text-[var(--dash-text-secondary)] leading-relaxed mb-4 font-sans">
                   {item.description}
                 </p>
               </div>
@@ -84,7 +84,7 @@ export function SacramentsGrid({ whatsappNumber = '552737221234' }: SacramentsGr
                 href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(item.whatsappMsg)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between w-full pt-3 border-t border-[#F2ECE3] text-xs font-bold text-[#8B1E22] hover:text-[#721C24] transition-colors"
+                className="inline-flex items-center justify-between w-full min-h-[44px] pt-3 border-t border-[var(--dash-border-subtle)] text-xs font-bold text-[#8B1E22] hover:text-[#721C24] dark:text-[#FCA5A5] dark:hover:text-[#FECACA] transition-colors"
               >
                 <span>{item.linkText}</span>
                 <ChevronRight className="w-3.5 h-3.5" />

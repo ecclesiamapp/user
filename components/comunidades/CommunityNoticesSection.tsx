@@ -1,7 +1,8 @@
 import React from 'react';
-import { Bell, Calendar, Sparkles, Tag, AlertCircle } from 'lucide-react';
-import { Card, Badge } from '@/components/ui';
+import { Bell, Calendar, Tag, AlertCircle, CalendarClock } from 'lucide-react';
+import { Card } from '@/components/ui';
 import { CommunityNotice } from '@/types';
+import { formatBrasiliaDateBr, isAnnouncementCurrentlyValid } from '@/lib/announcements/validity';
 
 interface CommunityNoticesSectionProps {
   communityName: string;
@@ -17,7 +18,15 @@ const categoryLabels: Record<string, { label: string; className: string }> = {
 };
 
 export function CommunityNoticesSection({ communityName, notices = [] }: CommunityNoticesSectionProps) {
-  if (!notices || notices.length === 0) {
+  const validNotices = (notices || []).filter((n) =>
+    isAnnouncementCurrentlyValid({
+      is_active: true,
+      starts_at: n.starts_at,
+      expires_at: n.expires_at,
+    })
+  );
+
+  if (validNotices.length === 0) {
     return null;
   }
 
@@ -32,7 +41,7 @@ export function CommunityNoticesSection({ communityName, notices = [] }: Communi
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-bold text-[var(--dash-text-primary)]">Mural de Avisos da Comunidade</h2>
               <span className="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-bold uppercase tracking-wider">
-                {notices.length} {notices.length === 1 ? 'comunicado' : 'comunicados'}
+                {validNotices.length} {validNotices.length === 1 ? 'comunicado' : 'comunicados'}
               </span>
             </div>
             <p className="text-xs text-[var(--dash-text-secondary)]">
@@ -43,7 +52,7 @@ export function CommunityNoticesSection({ communityName, notices = [] }: Communi
       </div>
 
       <div className="space-y-3.5">
-        {notices.map((notice) => {
+        {validNotices.map((notice) => {
           const categoryMeta = notice.category
             ? categoryLabels[notice.category] || categoryLabels.aviso
             : categoryLabels.aviso;
@@ -75,6 +84,12 @@ export function CommunityNoticesSection({ communityName, notices = [] }: Communi
                       month: 'short',
                     })}
                   </span>
+                  {notice.expires_at && (
+                    <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                      <CalendarClock className="w-3 h-3" />
+                      até {formatBrasiliaDateBr(notice.expires_at)}
+                    </span>
+                  )}
                 </div>
               </div>
 

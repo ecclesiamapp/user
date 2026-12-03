@@ -134,16 +134,16 @@ export default async function ParishPublicPortalPage() {
         <section id="comunicados" className="space-y-6 pt-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFA82A]/15 text-[#B75319] text-xs font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFA82A]/15 text-[#B75319] dark:text-[#FBBF24] text-xs font-bold uppercase tracking-wider">
                 Comunicação Paroquial
               </span>
-              <h2 className="font-cinzel text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[#2D1A16] mt-1.5">
-                Mural de <span className="text-[#8B1E22]">Avisos & Notícias</span>
+              <h2 className="font-cinzel text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[var(--dash-text-primary)] mt-1.5">
+                Mural de <span className="text-[#8B1E22] dark:text-[#F87171]">Avisos & Notícias</span>
               </h2>
             </div>
             <Link
               href="/noticias"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8B1E22] hover:text-[#FFA82A] transition-colors group"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8B1E22] dark:text-[#FCA5A5] hover:text-[#FFA82A] transition-colors group min-h-[44px]"
             >
               <span>Ver Todas as Notícias</span>
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -155,7 +155,7 @@ export default async function ParishPublicPortalPage() {
               <Link
                 key={news.id}
                 href={`/noticias/${news.slug}`}
-                className="group bg-[var(--dash-surface)] rounded-2xl border border-[#EAE3D9] p-6 shadow-sm hover:shadow-md hover:border-[#FFA82A] transition-all flex flex-col justify-between"
+                className="group bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] p-6 shadow-sm hover:shadow-md hover:border-[#FFA82A] transition-all flex flex-col justify-between"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
@@ -163,22 +163,22 @@ export default async function ParishPublicPortalPage() {
                       {news.categoryLabel}
                     </span>
                     {news.isUrgent && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#8B1E22]/10 text-[#8B1E22] uppercase tracking-wider">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#8B1E22]/10 dark:bg-[#F87171]/15 text-[#8B1E22] dark:text-[#F87171] uppercase tracking-wider">
                         Urgente
                       </span>
                     )}
                   </div>
-                  <h3 className="font-cinzel text-base font-bold text-[#2D1A16] leading-snug uppercase tracking-wide group-hover:text-[#8B1E22] transition-colors">
+                  <h3 className="font-cinzel text-base font-bold text-[var(--dash-text-primary)] leading-snug uppercase tracking-wide group-hover:text-[#8B1E22] dark:group-hover:text-[#F87171] transition-colors">
                     {news.title}
                   </h3>
-                  <p className="text-xs text-[#514D4B] leading-relaxed line-clamp-3">
+                  <p className="text-xs text-[var(--dash-text-secondary)] leading-relaxed line-clamp-3">
                     {news.summary}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#F2ECE3] flex items-center justify-between text-xs text-[#8A8580] mt-4">
+                <div className="pt-3 border-t border-[var(--dash-border-subtle)] flex items-center justify-between text-xs text-[var(--dash-text-muted)] mt-4">
                   <span>{news.publishedAt}</span>
-                  <span className="text-[#8B1E22] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                  <span className="text-[#8B1E22] dark:text-[#FCA5A5] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     Ler notícia <ChevronRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

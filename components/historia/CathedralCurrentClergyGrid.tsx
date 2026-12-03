@@ -29,6 +29,7 @@ const CURRENT_CLERGY: ClergyMember[] = [
     roleTitle: 'Vigário Paroquial',
     isParoco: false,
     ordinationDate: '15 de dezembro de 2007',
+    photoUrl: '/images/pastores/pe-adilson-ramos-de-melo.webp',
     description: 'Atua com zelo na celebração dos sacramentos, confissões, visitas aos enfermos e direção espiritual paroquial.',
   },
   {

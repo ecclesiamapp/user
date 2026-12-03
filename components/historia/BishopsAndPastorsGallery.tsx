@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Crown, Sparkles, User, Award, ShieldCheck, Heart, Maximize2, Landmark } from 'lucide-react';
+import { Crown, User, Award, ShieldCheck, Heart, Maximize2, Landmark } from 'lucide-react';
 import { BISHOPS_SUCCESSION, PARISH_PRIESTS_SUCCESSION, BishopSuccession, PastorSuccession } from '@/lib/history';
 import { BishopDetailModal } from './BishopDetailModal';
 import { CathedralCurrentClergyGrid } from './CathedralCurrentClergyGrid';
@@ -84,7 +84,6 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
               <div className="flex items-center justify-end gap-2 mb-3">
                 {bishop.isCurrent && (
                   <span className="bg-gradient-to-l from-[#FFA82A] to-[#FFCC36] text-[#2D1A16] px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1 shadow-xs">
-                    <Sparkles className="w-3 h-3 text-[#2D1A16]" />
                     <span>Bispo Diocesano Atual</span>
                   </span>
                 )}

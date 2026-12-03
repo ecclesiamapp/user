@@ -44,6 +44,9 @@ export interface CommunityNotice {
   title: string;
   content: string;
   date: string;
+  starts_at?: string | null;
+  expires_at?: string | null;
+  read_at_pulpit?: boolean;
   category?: 'aviso' | 'liturgia' | 'formacao' | 'mutirao';
   priority?: 'normal' | 'alta';
 }
@@ -125,6 +128,9 @@ export interface Announcement {
   image_url?: string;
   is_urgent: boolean;
   published_at: string;
+  starts_at?: string | null;
+  expires_at?: string | null;
+  read_at_pulpit?: boolean;
   is_active: boolean;
   created_at?: string;
 }
