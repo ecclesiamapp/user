@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { ParishImage } from '@/components/ui/ParishImage';
 import { 
   Plus, 
   Edit3, 
@@ -213,18 +214,13 @@ export function PastorsTab({ initialPastors, parishId }: PastorsTabProps) {
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-14 rounded-xl overflow-hidden bg-stone-900 border border-[var(--dash-border)] shrink-0 flex items-center justify-center">
-                      {p.image_url ? (
-                        <img
-                          src={p.image_url}
-                          alt={p.name}
-                          className="w-full h-full object-cover object-top"
-                        />
-                      ) : (
-                        <span className="p-2 text-[#8B1E22] dark:text-[#FFA82A]">
-                          {p.category === 'bishop' ? <Crown className="w-5 h-5" /> : <User className="w-5 h-5" />}
-                        </span>
-                      )}
+                    <div className="w-12 h-14 rounded-xl overflow-hidden bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] shrink-0 flex items-center justify-center">
+                      <ParishImage
+                        src={p.image_url}
+                        alt={p.name}
+                        variant="portrait"
+                        className="w-full h-full object-cover object-top"
+                      />
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5 flex-wrap">

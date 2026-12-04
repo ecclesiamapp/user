@@ -2,6 +2,7 @@ import React from 'react';
 import { Church, Sparkles, Clock, Calendar, Navigation, ExternalLink, MessageCircle, MapPin } from 'lucide-react';
 import { Community, MassSchedule } from '@/types';
 import { LiturgicalColorTheme, getLiturgicalColorTheme } from '@/lib/liturgy';
+import { ParishImage } from '@/components/ui/ParishImage';
 
 interface CommunityHeroProps {
   community: Community;
@@ -26,9 +27,10 @@ export function CommunityHero({
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#EDE6D9] via-[#F6F2EB] to-[#F6F2EB] text-[#2D1A16] py-14 sm:py-20 border-b border-[#DDD3C4]">
       {/* Imagem de Fundo com Tratamento Nobre e Iluminação Suave */}
-      <img
-        src={community.banner_url || community.image_url || '/images/historia/catedral-vitrais.jpg'}
+      <ParishImage
+        src={community.banner_url || community.image_url}
         alt={community.name}
+        variant="landscape"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-15 mix-blend-multiply pointer-events-none"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-[#F6F2EB] pointer-events-none" />

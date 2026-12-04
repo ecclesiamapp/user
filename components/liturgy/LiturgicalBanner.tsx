@@ -117,7 +117,7 @@ export function LiturgicalBanner() {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setIsModalOpen(true)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xs transition-all cursor-pointer ${theme.buttonClass}`}
+              className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border text-xs font-semibold shadow-xs transition-all cursor-pointer ${theme.buttonClass}`}
             >
               <BookOpen className="w-4 h-4" />
               <span>Leituras da Missa de Hoje</span>
@@ -138,11 +138,11 @@ export function LiturgicalBanner() {
           {/* Oração da Coleta / Coleta do Dia */}
           {liturgy.dia && (
             <div className="p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] space-y-1.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 Oração do Dia (Coleta)
               </span>
-              <p className="text-xs sm:text-sm text-[var(--dash-text-secondary)] leading-relaxed italic">
+              <p className="text-sm text-[var(--dash-text-primary)]/90 leading-relaxed italic">
                 {liturgy.dia}
               </p>
             </div>
@@ -162,7 +162,7 @@ export function LiturgicalBanner() {
                   </span>
                 )}
               </div>
-              <p className="text-xs sm:text-sm text-[var(--dash-text-secondary)] leading-relaxed whitespace-pre-line">
+              <p className="text-sm text-[var(--dash-text-primary)]/90 leading-relaxed whitespace-pre-line">
                 {liturgy.primeiraLeitura.texto}
               </p>
               <p className="text-[11px] font-bold text-[var(--dash-text-primary)] mt-1">
@@ -174,14 +174,14 @@ export function LiturgicalBanner() {
           {/* Salmo Responsorial */}
           {liturgy.salmo && (
             <div className="space-y-2 p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)]">
-              <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Salmo Responsorial • {liturgy.salmo.referencia}</span>
               </div>
-              <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 font-bold text-xs sm:text-sm italic">
+              <div className="p-3 rounded-lg bg-amber-500/10 dark:bg-amber-500/15 border border-amber-600/25 dark:border-amber-500/30 text-amber-950 dark:text-amber-200 font-bold text-sm italic">
                 — {liturgy.salmo.refrao}
               </div>
-              <div className="text-xs sm:text-sm text-[var(--dash-text-secondary)] leading-relaxed whitespace-pre-line pt-1">
+              <div className="text-sm text-[var(--dash-text-primary)]/90 leading-relaxed whitespace-pre-line pt-1">
                 {liturgy.salmo.texto}
               </div>
             </div>
@@ -201,7 +201,7 @@ export function LiturgicalBanner() {
                   </span>
                 )}
               </div>
-              <p className="text-xs sm:text-sm text-[var(--dash-text-secondary)] leading-relaxed whitespace-pre-line">
+              <p className="text-sm text-[var(--dash-text-primary)]/90 leading-relaxed whitespace-pre-line">
                 {liturgy.segundaLeitura.texto}
               </p>
               <p className="text-[11px] font-bold text-[var(--dash-text-primary)] mt-1">
@@ -226,7 +226,7 @@ export function LiturgicalBanner() {
                   </span>
                 )}
               </div>
-              <p className="text-xs sm:text-sm text-[var(--dash-text-primary)] leading-relaxed whitespace-pre-line font-normal">
+              <p className="text-sm text-[var(--dash-text-primary)] leading-relaxed whitespace-pre-line font-normal">
                 {liturgy.evangelho.texto}
               </p>
               <p className={`text-xs font-bold mt-2 ${theme.accentClass}`}>

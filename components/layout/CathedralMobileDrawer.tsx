@@ -32,6 +32,7 @@ interface CathedralMobileDrawerProps {
   fontSizeLevel: 'sm' | 'md' | 'lg';
   onFontSizeChange: (level: 'sm' | 'md' | 'lg') => void;
   onOpenLiveVideo?: () => void;
+  isLive?: boolean;
   themeOverride?: ResolvedEventTheme;
 }
 
@@ -44,6 +45,7 @@ export function CathedralMobileDrawer({
   fontSizeLevel,
   onFontSizeChange,
   onOpenLiveVideo,
+  isLive = false,
   themeOverride,
 }: CathedralMobileDrawerProps) {
   if (!isOpen) return null;
@@ -172,6 +174,7 @@ export function CathedralMobileDrawer({
                     ? [{ href: '/meu-espaco', icon: User, label: 'Meu Espaço Paroquial' }]
                     : []),
                   { href: '/agenda-liturgica', icon: Calendar, label: 'Agenda Litúrgica' },
+                  { href: '/folhetos', icon: FileText, label: 'Folhetos das Santas Missas' },
                   { href: '/comunidades', icon: Church, label: '12 Comunidades (CEBs)' },
                   { href: '/historia', icon: BookOpen, label: 'Nossa História & Catedral' },
                 ].map((item) => {
@@ -227,18 +230,20 @@ export function CathedralMobileDrawer({
 
         {/* Rodapé do Drawer */}
         <div style={{ borderColor: borderCol }} className="pt-4 border-t space-y-2.5">
-          <button
-            onClick={() => {
-              onClose();
-              onOpenLiveVideo?.();
-            }}
-            type="button"
-            style={{ backgroundColor: primaryCol }}
-            className="w-full py-2.5 px-4 rounded-xl hover:brightness-110 text-[#FAF6F0] text-xs font-bold flex items-center justify-center gap-2 shadow-sm min-h-[44px]"
-          >
-            <Radio className="w-4 h-4 animate-pulse" style={{ color: accentCol }} />
-            <span>Assistir Missa Ao Vivo</span>
-          </button>
+          {isLive && (
+            <button
+              onClick={() => {
+                onClose();
+                onOpenLiveVideo?.();
+              }}
+              type="button"
+              style={{ backgroundColor: primaryCol }}
+              className="w-full py-2.5 px-4 rounded-xl hover:brightness-110 text-[#FAF6F0] text-xs font-bold flex items-center justify-center gap-2 shadow-sm min-h-[44px] cursor-pointer"
+            >
+              <Radio className="w-4 h-4 animate-pulse" style={{ color: accentCol }} />
+              <span>Assistir Missa Ao Vivo</span>
+            </button>
+          )}
 
           <a
             href={`https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=Olá,%20gostaria%20de%20informações%20da%20secretaria%20da%20Catedral.`}

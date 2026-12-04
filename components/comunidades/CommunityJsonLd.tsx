@@ -1,5 +1,6 @@
 import React from 'react';
 import { Community } from '@/types';
+import { CATHEDRAL_FALLBACK_MEDIA } from '@/lib/media/fallback';
 
 interface CommunityJsonLdProps {
   community: Community;
@@ -18,7 +19,7 @@ export function CommunityJsonLd({
     name: community.name,
     description: community.history || `Comunidade Eclesial de Base ${community.name}, vinculada à ${parishName}.`,
     url: `${baseUrl}/comunidades/${community.slug || ''}`,
-    image: community.image_url || `${baseUrl}/images/historia/catedral-vitrais.jpg`,
+    image: community.image_url || `${baseUrl}${CATHEDRAL_FALLBACK_MEDIA.landscape}`,
     parentOrganization: {
       '@type': 'CatholicChurch',
       name: parishName,

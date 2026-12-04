@@ -5,6 +5,7 @@ import { Crown, User, Award, ShieldCheck, Heart, Maximize2, Landmark } from 'luc
 import { BISHOPS_SUCCESSION, PARISH_PRIESTS_SUCCESSION, BishopSuccession, PastorSuccession } from '@/lib/history';
 import { BishopDetailModal } from './BishopDetailModal';
 import { CathedralCurrentClergyGrid } from './CathedralCurrentClergyGrid';
+import { ParishImage } from '@/components/ui/ParishImage';
 
 interface BishopsAndPastorsGalleryProps {
   initialBishops?: BishopSuccession[];
@@ -106,9 +107,10 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
                       title="Clique para ver o retrato e detalhes oficiais"
                     >
                       <div className="w-24 sm:w-28 aspect-[4/5] rounded-xl overflow-hidden border-2 border-[#C8A463]/50 shadow-md bg-stone-900 relative">
-                        <img
+                        <ParishImage
                           src={bishop.imageUrl}
                           alt={bishop.name}
+                          variant="portrait"
                           loading="lazy"
                           className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                         />
@@ -121,8 +123,14 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
                       </div>
                     </button>
                   ) : (
-                    <div className="w-24 sm:w-28 aspect-[4/5] rounded-xl bg-gradient-to-br from-[#8B1E22] to-[#2D1A16] border border-[#C8A463]/40 flex items-center justify-center text-[#FFCC36] shadow-xs shrink-0">
-                      <Crown className="w-8 h-8" />
+                    <div className="w-24 sm:w-28 aspect-[4/5] rounded-xl overflow-hidden border border-[#C8A463]/35 shadow-xs bg-[var(--dash-surface-secondary)] shrink-0 relative">
+                      <ParishImage
+                        src={null}
+                        alt={bishop.name}
+                        variant="portrait"
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center"
+                      />
                     </div>
                   )}
 
@@ -219,25 +227,23 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
                     </div>
                   </div>
 
-                  {/* Linha com Foto 4:5 (se houver) e Títulos */}
+                  {/* Linha com Foto 4:5 (ou fallback Catedral) e Títulos */}
                   <div className="flex items-start gap-4">
-                    {pastor.imageUrl ? (
-                      <div className="w-20 sm:w-24 aspect-[4/5] rounded-xl overflow-hidden border-2 border-[#C8A463]/50 shadow-md bg-stone-900 shrink-0 relative">
-                        <img
-                          src={pastor.imageUrl}
-                          alt={pastor.name}
-                          loading="lazy"
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                    ) : (
-                      <div className="w-20 sm:w-24 aspect-[4/5] rounded-xl bg-gradient-to-br from-[#8B1E22]/20 to-[#2D1A16]/20 border border-[var(--dash-border)] flex flex-col items-center justify-center text-[#8B1E22] dark:text-[#FFA82A] shrink-0 p-2 text-center">
-                        <User className="w-6 h-6 mb-1 opacity-70" />
-                        <span className="text-[9px] font-bold uppercase tracking-wider text-[var(--dash-text-muted)]">
-                          Catedral
-                        </span>
-                      </div>
-                    )}
+                    <div
+                      className={`w-20 sm:w-24 aspect-[4/5] rounded-xl overflow-hidden shrink-0 relative select-none ${
+                        pastor.imageUrl
+                          ? 'border-2 border-[#C8A463]/50 shadow-md bg-stone-900'
+                          : 'border border-[#C8A463]/35 shadow-xs bg-[var(--dash-surface-secondary)]'
+                      }`}
+                    >
+                      <ParishImage
+                        src={pastor.imageUrl}
+                        alt={pastor.name}
+                        variant="portrait"
+                        loading="lazy"
+                        className={`w-full h-full object-cover ${pastor.imageUrl ? 'object-top' : 'object-center'}`}
+                      />
+                    </div>
 
                     <div className="flex-1 min-w-0">
                       <h3 className="font-cinzel text-base sm:text-xl font-bold text-[var(--dash-text-primary)] leading-snug">

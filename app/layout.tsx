@@ -7,6 +7,7 @@ import { PwaServiceWorkerRegister } from "@/components/pwa/PwaServiceWorkerRegis
 import { ExtensionErrorSuppressor } from "@/components/layout/ExtensionErrorSuppressor";
 import { AdminGlobalFloatingReturnBar } from "@/components/layout/AdminGlobalFloatingReturnBar";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { RouteProgressBar } from "@/components/layout/RouteProgressBar";
 import { getParishBrandIdentity } from "@/lib/brand";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -89,29 +90,9 @@ export default async function RootLayout({
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${cormorantGaramond.variable} ${cinzel.variable} ${suezOne.variable} font-sans h-full antialiased overflow-x-hidden`}
+      className={`${plusJakartaSans.variable} ${cormorantGaramond.variable} ${cinzel.variable} ${suezOne.variable} font-sans h-full antialiased overflow-x-clip`}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var saved = localStorage.getItem('ecclesiam_theme');
-                  var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
-                  if (theme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.classList.remove('light');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                    document.documentElement.classList.add('light');
-                  }
-                  document.documentElement.setAttribute('data-theme', theme);
-                } catch (e) {}
-              })();
-            `.replace(/\s+/g, ' ').trim(),
-          }}
-        />
         <style
           id="dynamic-brand-theming"
           dangerouslySetInnerHTML={{
@@ -132,8 +113,9 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
+      <body className="min-h-full flex flex-col font-sans overflow-x-clip">
         <ThemeProvider>
+          <RouteProgressBar />
           <ExtensionErrorSuppressor />
           {children}
           <AdminGlobalFloatingReturnBar />

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { User, Calendar, Heart, Shield } from 'lucide-react';
+import { ParishImage } from '@/components/ui/ParishImage';
 
 interface ClergyMember {
   id: string;
@@ -80,22 +81,14 @@ export function CathedralCurrentClergyGrid() {
           >
             <div className="space-y-3">
               {/* Retrato 4:5 */}
-              <div className="w-full aspect-[4/5] rounded-xl overflow-hidden border border-[#C8A463]/30 shadow-xs bg-stone-900 relative">
-                {priest.photoUrl ? (
-                  <img
-                    src={priest.photoUrl}
-                    alt={priest.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-[#8B1E22]/20 to-[#2D1A16]/30 flex flex-col items-center justify-center text-[#8B1E22] dark:text-[#FFA82A] p-3 text-center">
-                    <User className="w-10 h-10 mb-2 opacity-60" />
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--dash-text-muted)]">
-                      Diocese de Colatina
-                    </span>
-                  </div>
-                )}
+              <div className="w-full aspect-[4/5] rounded-xl overflow-hidden border border-[#C8A463]/30 shadow-xs bg-[var(--dash-surface-secondary)] relative">
+                <ParishImage
+                  src={priest.photoUrl}
+                  alt={priest.name}
+                  variant="portrait"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                />
                 {priest.isParoco && (
                   <div className="absolute top-2 left-2">
                     <span className="px-2 py-0.5 rounded-md bg-[#8B1E22] text-[#FFCC36] text-[9px] font-extrabold uppercase tracking-wide shadow-xs">

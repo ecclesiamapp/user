@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { LiturgicalColor } from '@/lib/liturgy';
+import { LiturgicalColor, inferLiturgicalSeason } from '@/lib/liturgy';
 
 export interface LiturgicalStatus {
   tempoLiturgico: string;
@@ -88,13 +88,11 @@ export function AdminAppearanceProvider({ children }: { children: React.ReactNod
           else if (colorRaw.includes('bran') || colorRaw.includes('dour') || colorRaw.includes('white')) parsedColor = 'branco';
           else if (colorRaw.includes('ros') || colorRaw.includes('pink')) parsedColor = 'rosa';
 
-          let parsedTempo = 'Tempo Comum';
-          const titleLower = (data.celebrationTitle || '').toLowerCase();
-          if (titleLower.includes('advento')) parsedTempo = 'Tempo do Advento';
-          else if (titleLower.includes('quaresma')) parsedTempo = 'Tempo da Quaresma';
-          else if (titleLower.includes('páscoa') || titleLower.includes('pascal')) parsedTempo = 'Tempo Pascal';
-          else if (titleLower.includes('natal')) parsedTempo = 'Tempo do Natal';
-          else if (titleLower.includes('comum')) parsedTempo = 'Tempo Comum';
+          const parsedTempo = inferLiturgicalSeason(
+            data.celebrationTitle || '',
+            data.data,
+            data.colorName
+          );
 
           const canonicalObj: LiturgicalStatus = {
             tempoLiturgico: parsedTempo,

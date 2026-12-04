@@ -13,6 +13,7 @@ import {
   Church
 } from 'lucide-react';
 import { Gallery } from '@/types';
+import { ParishImage } from '@/components/ui/ParishImage';
 import { Badge } from '@/components/ui';
 
 interface GalleryCardProps {
@@ -51,18 +52,12 @@ export function GalleryCard({
       <div>
         {/* Imagem de Capa do Álbum */}
         <div className="relative h-44 w-full bg-[var(--dash-surface-secondary)] overflow-hidden">
-          {gallery.cover_image_url ? (
-            <img
-              src={gallery.cover_image_url}
-              alt={gallery.title}
-              className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-            />
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-[var(--dash-text-secondary)] gap-2">
-              <ImageIcon className="w-10 h-10 opacity-40" />
-              <span className="text-xs">Sem foto de capa</span>
-            </div>
-          )}
+          <ParishImage
+            src={gallery.cover_image_url}
+            alt={gallery.title}
+            variant="landscape"
+            className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+          />
 
           {/* Badge de Quantidade de Fotos Sobreposta */}
           <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-xl bg-black/70 backdrop-blur-md text-white text-[11px] font-bold flex items-center gap-1.5 shadow-md">

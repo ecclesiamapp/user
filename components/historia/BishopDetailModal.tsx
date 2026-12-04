@@ -3,6 +3,7 @@
 import React, { useEffect } from 'react';
 import { X, Crown, Award, ShieldCheck } from 'lucide-react';
 import { BishopSuccession } from '@/lib/history';
+import { ParishImage } from '@/components/ui/ParishImage';
 
 interface BishopDetailModalProps {
   bishop: BishopSuccession | null;
@@ -62,18 +63,13 @@ export function BishopDetailModal({ bishop, onClose }: BishopDetailModalProps) {
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
             {/* Retrato Canônico 4:5 */}
-            <div className="w-44 sm:w-52 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#C8A463]/60 shadow-xl bg-stone-900 shrink-0 relative">
-              {bishop.imageUrl ? (
-                <img
-                  src={bishop.imageUrl}
-                  alt={bishop.name}
-                  className="w-full h-full object-cover object-top"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-[#FFCC36]">
-                  <Crown className="w-12 h-12" />
-                </div>
-              )}
+            <div className="w-44 sm:w-52 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#C8A463]/60 shadow-xl bg-[var(--dash-surface-secondary)] shrink-0 relative">
+              <ParishImage
+                src={bishop.imageUrl}
+                alt={bishop.name}
+                variant="portrait"
+                className="w-full h-full object-cover object-top"
+              />
             </div>
 
             {/* Informações Episcopais */}

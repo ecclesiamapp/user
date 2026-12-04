@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ParishImage } from '@/components/ui/ParishImage';
 import {
   MapPin,
   Phone,
@@ -40,16 +41,15 @@ export function CommunityCard({
           : 'border-[var(--dash-border)] hover:border-[var(--dash-border-hover,rgba(255,255,255,0.2))]'
       } ${!community.is_active ? 'opacity-65 bg-[var(--dash-surface-secondary)]/50' : ''}`}
     >
-      {community.image_url ? (
-        <div className="relative h-32 w-full bg-[var(--dash-surface-secondary)] overflow-hidden border-b border-[var(--dash-border)]">
-          <img
-            src={community.image_url}
-            alt={community.name}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        </div>
-      ) : null}
+      <div className="relative h-32 w-full bg-[var(--dash-surface-secondary)] overflow-hidden border-b border-[var(--dash-border)]">
+        <ParishImage
+          src={community.image_url}
+          alt={community.name}
+          variant="landscape"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+      </div>
 
       <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
         {/* Badges de Identificação e Ações Rápidas */}

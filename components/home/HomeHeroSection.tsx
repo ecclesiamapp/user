@@ -18,6 +18,7 @@ import {
 interface HomeHeroSectionProps {
   parishName?: string;
   dioceseName?: string;
+  isLive?: boolean;
   isLiveModalOpen?: boolean;
   setIsLiveModalOpen?: (open: boolean) => void;
 }
@@ -25,6 +26,7 @@ interface HomeHeroSectionProps {
 export function HomeHeroSection({
   parishName = 'Catedral de Colatina',
   dioceseName = 'Diocese de Colatina',
+  isLive = false,
   isLiveModalOpen: externalIsLiveOpen,
   setIsLiveModalOpen: externalSetIsLiveOpen,
 }: HomeHeroSectionProps) {
@@ -87,27 +89,39 @@ export function HomeHeroSection({
             <button
               onClick={() => setModalOpen(true)}
               type="button"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#16181B]/90 hover:bg-[#8B1E22]/60 backdrop-blur-md text-white font-bold text-xs sm:text-sm uppercase tracking-wider border border-[#D32F2F] shadow-lg transition-all cursor-pointer group min-h-[44px]"
+              className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#16181B]/90 backdrop-blur-md text-white font-bold text-xs sm:text-sm uppercase tracking-wider border shadow-lg transition-all cursor-pointer group min-h-[44px] ${
+                isLive
+                  ? 'hover:bg-[#8B1E22]/60 border-[#D32F2F]'
+                  : 'hover:bg-[#8B1E22]/40 border-[#C8A463]/50'
+              }`}
             >
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D32F2F] opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#D32F2F]" />
-              </span>
-              <span>Assistir Missa Ao Vivo (St. Patrick's Feed)</span>
+              {isLive ? (
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D32F2F] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#D32F2F]" />
+                </span>
+              ) : (
+                <Play className="w-4 h-4 text-[#FFCC36] shrink-0" />
+              )}
+              <span>{isLive ? 'Assistir Missa Ao Vivo' : 'Assistir Santas Missas'}</span>
             </button>
           </div>
 
           {/* Badge Informativo do Vídeo Ambiente Ativo */}
           <div className="pt-2 flex items-center justify-center gap-2 text-xs text-[#C8A463] font-sans">
-            <Radio className="w-3.5 h-3.5 text-[#D32F2F] animate-pulse" />
+            {isLive ? (
+              <Radio className="w-3.5 h-3.5 text-[#D32F2F] animate-pulse" />
+            ) : (
+              <Play className="w-3.5 h-3.5 text-[#FFCC36]" />
+            )}
             <span className="font-medium tracking-wide">
-              Vídeo Oficial de Fundo: St. Patrick's Cathedral NYC •
+              {isLive ? 'Transmissão Ao Vivo Ativa •' : 'Canal Oficial da Catedral •'}
             </span>
             <button
               onClick={() => setModalOpen(true)}
               className="underline hover:text-white font-bold cursor-pointer transition-colors"
             >
-              Abrir Transmissão com som
+              {isLive ? 'Abrir Transmissão com som' : 'Ver celebrações no YouTube'}
             </button>
           </div>
         </div>
@@ -217,13 +231,17 @@ export function HomeHeroSection({
             {/* Cabeçalho do Modal */}
             <div className="p-4 sm:p-5 border-b border-[#2B2A28] flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D32F2F] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#D32F2F]" />
-                </span>
+                {isLive ? (
+                  <span className="relative flex h-3 w-3">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D32F2F] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-[#D32F2F]" />
+                  </span>
+                ) : (
+                  <Play className="w-4 h-4 text-[#FFCC36] shrink-0" />
+                )}
                 <div>
                   <h4 className="font-cinzel text-base sm:text-lg font-bold text-white uppercase tracking-wider leading-tight">
-                    Transmissão Ao Vivo • Catedral de Colatina
+                    {isLive ? 'Transmissão Ao Vivo • Catedral de Colatina' : 'Santas Missas • Catedral de Colatina'}
                   </h4>
                   <p className="text-xs text-[#C8A463]">
                     Canal Oficial no YouTube: @catedraldecolatina

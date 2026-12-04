@@ -40,9 +40,28 @@ export function CathedralHeader({
 }: CathedralHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<'liturgia' | 'secretaria' | 'cathedral' | null>(null);
+  const [isLive, setIsLive] = useState(false);
   const { fontSizeLevel, handleFontSizeChange } = usePersistentFontScale();
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { hasAdminSession } = useAdminSession();
+
+  // Consulta status real de transmissão ao vivo no YouTube da Catedral
+  useEffect(() => {
+    let active = true;
+    fetch('/api/youtube/latest-live')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { isLive?: boolean } | null) => {
+        if (active && data && typeof data.isLive === 'boolean') {
+          setIsLive(data.isLive);
+        }
+      })
+      .catch(() => {
+        // Fallback silencioso: mantém selo oculto
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Limpa timer ao desmontar
   useEffect(() => {
@@ -104,7 +123,7 @@ export function CathedralHeader({
     ...(isPhaseActive(2)
       ? [{ href: '/comunidades', icon: Church, title: '12 Comunidades (CEBs)', sub: 'Localização GPS, padroeiros e celebrações' }]
       : []),
-    { href: '/#folhetos', icon: FileText, title: 'Folhetos das Santas Missas', sub: 'Download oficial («Sou do Sagrado Missa»)' },
+    { href: '/folhetos', icon: FileText, title: 'Folhetos das Santas Missas', sub: 'Download oficial («Sou do Sagrado Missa»)' },
   ];
 
   const SECRETARIA_ITEMS = [
@@ -381,29 +400,31 @@ export function CathedralHeader({
 
           {/* 3. Ações à Direita (Alinhadas rigorosamente à margem direita dos 1240px) */}
           <div className="flex items-center gap-1 sm:gap-1.5 xl:gap-2.5 shrink-0 z-20">
-            {/* Botão Missa Ao Vivo */}
-            <button
-              onClick={onOpenLiveVideo}
-              type="button"
-              style={{
-                backgroundColor: 'var(--hdr-live-bg)',
-                borderColor: 'var(--hdr-live-border)',
-              }}
-              className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 sm:gap-1.5 px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl hover:brightness-115 border text-[#FAF6F0] text-[11px] xl:text-xs font-bold uppercase tracking-wider font-sans transition-all shadow-sm cursor-pointer min-h-[36px] xl:min-h-[38px]"
-              title="Assistir Transmissão Oficial ao Vivo"
-            >
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span
-                  style={{ backgroundColor: 'var(--hdr-live-dot)' }}
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                />
-                <span
-                  style={{ backgroundColor: 'var(--hdr-live-dot)' }}
-                  className="relative inline-flex rounded-full h-2 w-2"
-                />
-              </span>
-              <span className="whitespace-nowrap">Ao Vivo</span>
-            </button>
+            {/* Botão Missa Ao Vivo (exibido somente quando há transmissão ao vivo ativa) */}
+            {isLive && (
+              <button
+                onClick={onOpenLiveVideo}
+                type="button"
+                style={{
+                  backgroundColor: 'var(--hdr-live-bg)',
+                  borderColor: 'var(--hdr-live-border)',
+                }}
+                className="whitespace-nowrap shrink-0 inline-flex items-center gap-1 sm:gap-1.5 px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl hover:brightness-115 border text-[#FAF6F0] text-[11px] xl:text-xs font-bold uppercase tracking-wider font-sans transition-all shadow-sm cursor-pointer min-h-[36px] xl:min-h-[38px]"
+                title="Assistir Transmissão Oficial ao Vivo"
+              >
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span
+                    style={{ backgroundColor: 'var(--hdr-live-dot)' }}
+                    className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                  />
+                  <span
+                    style={{ backgroundColor: 'var(--hdr-live-dot)' }}
+                    className="relative inline-flex rounded-full h-2 w-2"
+                  />
+                </span>
+                <span className="whitespace-nowrap">Ao Vivo</span>
+              </button>
+            )}
 
             {/* Painel Admin (quando logado) - Ícone discreto em telas compactas e texto completo em telas 2xl */}
             {hasAdminSession && (
@@ -421,6 +442,43 @@ export function CathedralHeader({
                 <span className="hidden 2xl:inline">Admin</span>
               </Link>
             )}
+
+            {/* Controle Compacto de Acessibilidade Tipográfica (A- / A+) para Desktop */}
+            <div
+              style={{ borderColor: 'var(--hdr-border)' }}
+              className="hidden lg:inline-flex items-center rounded-xl border bg-[var(--dash-surface)]/10 p-0.5 shrink-0"
+              role="group"
+              aria-label="Ajustar tamanho da fonte"
+            >
+              <button
+                type="button"
+                onClick={() => handleFontSizeChange(fontSizeLevel === 'lg' ? 'md' : 'sm')}
+                disabled={fontSizeLevel === 'sm'}
+                title="Diminuir tamanho do texto"
+                aria-label="Diminuir tamanho da fonte"
+                className={`px-2 py-1 min-h-[32px] rounded-lg text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                  fontSizeLevel === 'sm'
+                    ? 'text-[var(--hdr-accent)] bg-[var(--dash-surface)]/15'
+                    : 'text-[#FAF6F0]/85 hover:text-[var(--hdr-accent)] hover:bg-[var(--dash-surface)]/10'
+                }`}
+              >
+                A-
+              </button>
+              <button
+                type="button"
+                onClick={() => handleFontSizeChange(fontSizeLevel === 'sm' ? 'md' : 'lg')}
+                disabled={fontSizeLevel === 'lg'}
+                title="Aumentar tamanho do texto"
+                aria-label="Aumentar tamanho da fonte"
+                className={`px-2 py-1 min-h-[32px] rounded-lg text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                  fontSizeLevel === 'lg'
+                    ? 'text-[var(--hdr-accent)] bg-[var(--dash-surface)]/15'
+                    : 'text-[#FAF6F0]/85 hover:text-[var(--hdr-accent)] hover:bg-[var(--dash-surface)]/10'
+                }`}
+              >
+                A+
+              </button>
+            </div>
 
             {/* ☀️ / 🌙 Alternador de Tema: Posicionado à Extrema Direita com Total Isolamento e Destaque */}
             <ThemeToggle />
@@ -449,6 +507,7 @@ export function CathedralHeader({
         fontSizeLevel={fontSizeLevel}
         onFontSizeChange={handleFontSizeChange}
         onOpenLiveVideo={onOpenLiveVideo}
+        isLive={isLive}
         themeOverride={themeOverride}
       />
     </>

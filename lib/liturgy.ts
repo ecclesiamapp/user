@@ -49,6 +49,8 @@ export interface LiturgicalColorTheme {
   heroPillClass: string;
   dotClass: string;
   tagClass: string;
+  marqueeClass: string;
+  marqueeStarColor: string;
 }
 
 export function getLiturgicalColorTheme(colorName: string = 'Verde'): LiturgicalColorTheme {
@@ -70,6 +72,8 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
       heroPillClass: 'bg-red-950/80 border-red-500/40 text-red-200',
       dotClass: 'bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.8)]',
       tagClass: 'text-red-400',
+      marqueeClass: 'bg-[#8B1E22] text-[#FAF6F0] border-[#A62428]',
+      marqueeStarColor: '#FFCC36',
     };
   }
 
@@ -89,6 +93,8 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
       heroPillClass: 'bg-purple-950/80 border-purple-500/40 text-purple-200',
       dotClass: 'bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.8)]',
       tagClass: 'text-purple-400',
+      marqueeClass: 'bg-[#4C1D95] text-[#FAF6F0] border-[#6D28D9]',
+      marqueeStarColor: '#FDE047',
     };
   }
 
@@ -108,6 +114,8 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
       heroPillClass: 'bg-[#8B1E22] border-[#FFA82A]/40 text-[#FFCC36]',
       dotClass: 'bg-[#FFA82A] shadow-[0_0_8px_rgba(255,168,42,0.8)]',
       tagClass: 'text-[#FFA82A]',
+      marqueeClass: 'bg-[#784F1E] text-[#FAF6F0] border-[#B7843D]',
+      marqueeStarColor: '#FFCC36',
     };
   }
 
@@ -127,6 +135,8 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
       heroPillClass: 'bg-pink-950/80 border-pink-500/40 text-pink-200',
       dotClass: 'bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.8)]',
       tagClass: 'text-pink-400',
+      marqueeClass: 'bg-[#9D174D] text-[#FAF6F0] border-[#BE185D]',
+      marqueeStarColor: '#FDE047',
     };
   }
 
@@ -146,7 +156,87 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
     heroPillClass: 'bg-emerald-950/80 border-emerald-500/40 text-emerald-300',
     dotClass: 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]',
     tagClass: 'text-emerald-400',
+    marqueeClass: 'bg-[#14532D] text-[#FAF6F0] border-[#166534]',
+    marqueeStarColor: '#FDE047',
   };
+}
+
+/**
+ * Infere o Tempo Litúrgico oficial a partir do título da celebração, cor e data canônica.
+ * Corrige casos de Memórias/Festas de Santos (ex: São Francisco Xavier em 03/12) cujo título não cita "Advento".
+ */
+export function inferLiturgicalSeason(
+  celebrationTitle: string = '',
+  dateStr?: string,
+  colorName?: string
+): string {
+  const titleLower = celebrationTitle.toLowerCase();
+  if (titleLower.includes('advento')) return 'Tempo do Advento';
+  if (titleLower.includes('quaresma') || titleLower.includes('cinzas') || titleLower.includes('semana santa')) {
+    return 'Tempo da Quaresma';
+  }
+  if (titleLower.includes('páscoa') || titleLower.includes('pascal') || titleLower.includes('pentecostes')) {
+    return 'Tempo Pascal';
+  }
+  if (titleLower.includes('natal') || titleLower.includes('epifania') || titleLower.includes('sagrada família')) {
+    return 'Tempo do Natal';
+  }
+  if (titleLower.includes('comum')) return 'Tempo Comum';
+
+  // Parse da data dd/mm/yyyy ou fallback para data atual
+  let refDate = new Date();
+  if (dateStr) {
+    const match = dateStr.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (match) {
+      refDate = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]), 12, 0, 0);
+    }
+  }
+
+  const year = refDate.getFullYear();
+  const month = refDate.getMonth() + 1;
+  const day = refDate.getDate();
+
+  // Cálculo exato do 1º Domingo do Advento (4 domingos antes do Natal)
+  const christmas = new Date(year, 11, 25, 12, 0, 0);
+  const xmasDay = christmas.getDay(); // 0 = Domingo
+  const daysToFourthSunday = xmasDay === 0 ? 7 : xmasDay;
+  const firstSundayAdvent = new Date(year, 11, 25 - daysToFourthSunday - 21, 0, 0, 0);
+  const christmasEveEnd = new Date(year, 11, 24, 23, 59, 59);
+
+  if (refDate >= firstSundayAdvent && refDate <= christmasEveEnd) {
+    return 'Tempo do Advento';
+  }
+  if ((month === 12 && day >= 25) || (month === 1 && day <= 12)) {
+    return 'Tempo do Natal';
+  }
+
+  const colorLower = (colorName || '').toLowerCase();
+  if (colorLower.includes('rox') || colorLower.includes('purple')) {
+    return month >= 11 ? 'Tempo do Advento' : 'Tempo da Quaresma';
+  }
+
+  return 'Tempo Comum';
+}
+
+/**
+ * Obtém a cor litúrgica do dia no servidor com cache de 1h e fallback seguro para 'Verde'.
+ */
+export async function getDailyLiturgicalColorName(): Promise<string> {
+  try {
+    const response = await fetch('https://liturgia.up.railway.app/', {
+      signal: AbortSignal.timeout(2500),
+      next: { revalidate: 3600 },
+      headers: {
+        Accept: 'application/json',
+        'User-Agent': 'EcclesiamApp/1.0 (Catedral de Colatina)',
+      },
+    });
+    if (!response.ok) return 'Verde';
+    const data = (await response.json()) as { cor?: string };
+    return data.cor || 'Verde';
+  } catch {
+    return 'Verde';
+  }
 }
 
 export interface MissalBooklet {

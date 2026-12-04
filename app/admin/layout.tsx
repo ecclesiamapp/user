@@ -20,15 +20,15 @@ export default function AdminLayout({
   return (
     <AdminAppearanceProvider>
       <AdminCommunityProvider>
-        <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex relative">
-          {/* 1. Sidebar Fixa Permanente (Desktop: sticky h-screen; Mobile: Drawer deslizante) */}
+        <div className="h-screen overflow-hidden bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex relative">
+          {/* 1. Sidebar Fixa Permanente (Desktop: 100% viewport; Mobile: Drawer deslizante) */}
           <AdminSidebar
             mobileOpen={mobileOpen}
             onCloseMobile={() => setMobileOpen(false)}
           />
 
-          {/* 2. Área de Conteúdo com Top Bar Fixa de Apoio */}
-          <div className="flex-1 flex flex-col min-w-0">
+          {/* 2. Área de Conteúdo com Top Bar Fixa e Scroll Independente */}
+          <div className="flex-1 flex flex-col min-w-0 min-h-0">
             <AdminSimulationBanner />
             <AdminTopBar onOpenMobileMenu={() => setMobileOpen(true)} />
             <AdminCommunityContextBanner />

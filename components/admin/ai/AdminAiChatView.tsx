@@ -48,7 +48,7 @@ export function AdminAiChatView({ initialPrompt, compact = false }: AdminAiChatV
       role: 'model',
       content:
         'Paz e bem! Sou o Assistente Inteligente da Catedral de Colatina. Como posso auxiliar a secretaria hoje? Posso consultar horários dos 4 sacerdotes, informações das 12 CEBs ou redigir rascunhos de avisos pastorais.',
-      timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+      timestamp: 'Agora',
     },
   ]);
 
@@ -248,6 +248,7 @@ export function AdminAiChatView({ initialPrompt, compact = false }: AdminAiChatV
 
               {/* Timestamp */}
               <div
+                suppressHydrationWarning
                 className={`text-[10px] ${
                   msg.role === 'user' ? 'text-white/70' : 'text-[var(--dash-text-secondary)]'
                 } text-right`}

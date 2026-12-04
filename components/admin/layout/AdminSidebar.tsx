@@ -98,6 +98,11 @@ interface AdminSidebarProps {
 
 export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
   const pathname = usePathname();
+  const [pendingHref, setPendingHref] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
   const { liturgicalColoringEnabled, liturgy } = useAdminAppearance();
   const {
     parishes,
@@ -311,7 +316,8 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
 
               <div className="space-y-0.5">
                 {group.items.map((item) => {
-                  const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href);
+                  const isCurrentRoute = item.exact ? pathname === item.href : pathname.startsWith(item.href);
+                  const isActive = pendingHref ? pendingHref === item.href : isCurrentRoute;
                   const Icon = item.icon;
                   const isSaaSItem = item.href.startsWith('/admin/superadmin');
                   const itemContainerStyle = isActive
@@ -327,7 +333,10 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
                     <Link
                       key={item.href}
                       href={item.href}
-                      onClick={onCloseMobile}
+                      onClick={() => {
+                        if (!isCurrentRoute) setPendingHref(item.href);
+                        onCloseMobile();
+                      }}
                       className={cn(
                         'flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all min-h-[42px] group',
                         itemContainerStyle

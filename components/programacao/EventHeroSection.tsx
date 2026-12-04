@@ -17,6 +17,8 @@ import { ParishSpecialEvent } from '@/types';
 import { formatEventDateRange, generateWhatsAppShareText, getEventTheme } from '@/lib/events';
 import { EventLightboxModal } from './EventLightboxModal';
 import { EventHeroMobileView } from './EventHeroMobileView';
+import { resolveMediaUrl } from '@/lib/media/fallback';
+import { ParishImage } from '@/components/ui/ParishImage';
 
 interface EventHeroSectionProps {
   event: ParishSpecialEvent;
@@ -33,7 +35,7 @@ export function EventHeroSection({
 
   const formattedDate = formatEventDateRange(event.start_date, event.end_date);
   const locationName = event.community_name || 'Catedral Sagrado Coração de Jesus (Sede)';
-  const heroImageUrl = event.banner_url || '';
+  const heroImageUrl = resolveMediaUrl(event.banner_url, 'landscape');
 
   const canonicalUrl = `https://catedraldecolatina.org.br/programacao/${event.slug}`;
   const [currentUrl, setCurrentUrl] = useState(canonicalUrl);
@@ -76,9 +78,10 @@ export function EventHeroSection({
         {/* VERSÃO DESKTOP (lg+): ARTE 16:9 FULL-BLEED + MOLDURA NOS 4 CANTOS */}
         <div className="hidden lg:flex relative w-full lg:aspect-[16/8.4] lg:min-h-[630px] lg:max-h-[740px] flex-col justify-between">
           {heroImageUrl ? (
-            <img
+            <ParishImage
               src={heroImageUrl}
               alt={event.title}
+              variant="landscape"
               className="absolute inset-0 w-full h-full object-cover object-[50%_15%] select-none"
               loading="eager"
             />

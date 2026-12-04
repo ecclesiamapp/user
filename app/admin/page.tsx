@@ -14,8 +14,10 @@ import {
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import { Card, CardHeader, CardTitle, Badge, Button } from '@/components/ui';
+import { AdminPageSkeleton } from '@/components/admin/shared/AdminPageSkeleton';
 
 export default function AdminDashboardPage() {
+  const [loadingMetrics, setLoadingMetrics] = useState<boolean>(true);
   const [communityCount, setCommunityCount] = useState<number>(15);
   const [secretariaCount, setSecretariaCount] = useState<number>(38);
   const [parishName, setParishName] = useState<string>('Catedral do Sagrado Coração de Jesus');
@@ -27,35 +29,37 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     async function loadMetrics() {
       try {
-        const { count } = await supabase
-          .from('communities')
-          .select('*', { count: 'exact', head: true });
-        if (count !== null && count !== undefined) {
-          setCommunityCount(count);
+        const [communitiesRes, intentionsRes, parishesRes] = await Promise.all([
+          supabase.from('communities').select('*', { count: 'exact', head: true }),
+          supabase.from('mass_intentions').select('*', { count: 'exact', head: true }),
+          supabase.from('parishes').select('name, pix_key, whatsapp_number').limit(1),
+        ]);
+
+        if (communitiesRes.count !== null && communitiesRes.count !== undefined) {
+          setCommunityCount(communitiesRes.count);
         }
 
-        const { count: intCount } = await supabase
-          .from('mass_intentions')
-          .select('*', { count: 'exact', head: true });
-        if (intCount !== null && intCount !== undefined && intCount > 0) {
-          setSecretariaCount(intCount);
+        if (intentionsRes.count !== null && intentionsRes.count !== undefined && intentionsRes.count > 0) {
+          setSecretariaCount(intentionsRes.count);
         }
 
-        const { data: parishes } = await supabase
-          .from('parishes')
-          .select('name, pix_key, whatsapp_number')
-          .limit(1);
-        if (parishes && parishes[0]) {
-          setParishName(parishes[0].name);
-          if (parishes[0].pix_key) setPixKey(parishes[0].pix_key);
-          if (parishes[0].whatsapp_number) setWhatsapp(parishes[0].whatsapp_number);
+        if (parishesRes.data && parishesRes.data[0]) {
+          setParishName(parishesRes.data[0].name);
+          if (parishesRes.data[0].pix_key) setPixKey(parishesRes.data[0].pix_key);
+          if (parishesRes.data[0].whatsapp_number) setWhatsapp(parishesRes.data[0].whatsapp_number);
         }
       } catch (err) {
         console.warn('Erro ao carregar métricas:', err);
+      } finally {
+        setLoadingMetrics(false);
       }
     }
     loadMetrics();
   }, []);
+
+  if (loadingMetrics) {
+    return <AdminPageSkeleton variant="dashboard" />;
+  }
 
   return (
     <div className="space-y-8">

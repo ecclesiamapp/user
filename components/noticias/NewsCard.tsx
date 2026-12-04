@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Calendar, Clock, ChevronRight, AlertCircle, ArrowUpRight } from 'lucide-react';
 import { NewsArticle } from '@/lib/news';
+import { ParishImage } from '@/components/ui/ParishImage';
 
 interface NewsCardProps {
   article: NewsArticle;
@@ -23,9 +24,10 @@ export function NewsCard({ article, variant = 'standard' }: NewsCardProps) {
           isHorizontal ? 'md:w-2/5 h-56 md:h-auto' : 'h-48 sm:h-52 w-full'
         }`}
       >
-        <img
+        <ParishImage
           src={article.imageUrl}
           alt={article.title}
+          variant="landscape"
           loading="lazy"
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
         />

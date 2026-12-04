@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Armchair, Sun, Flame, Bell, Shield, Sparkles, Scroll, Maximize2, X } from 'lucide-react';
 import { SACRED_HERITAGE_ITEMS, SacredHeritageItem } from '@/lib/history';
+import { ParishImage } from '@/components/ui/ParishImage';
+import { resolveMediaUrl } from '@/lib/media/fallback';
 
 interface HistoryHeritageGalleryProps {
   initialItems?: SacredHeritageItem[];
@@ -58,41 +60,40 @@ export function HistoryHeritageGallery({ initialItems }: HistoryHeritageGalleryP
             key={item.id}
             className="bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] overflow-hidden flex flex-col justify-between hover:border-[#8B1E22]/50 hover:shadow-md transition-all group"
           >
-            {/* Foto Real do Patrimônio Sacro */}
-            {item.imageUrl && (
-              <div className="relative h-48 w-full overflow-hidden bg-black/40">
-                <img
-                  src={item.imageUrl}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--dash-surface)] via-transparent to-black/30 pointer-events-none" />
-                
-                {/* Botão de Ampliação */}
-                <button
-                  onClick={() =>
-                    setSelectedPhoto({
-                      src: item.imageUrl!,
-                      caption: item.imageCaption || item.title,
-                      title: item.title,
-                    })
-                  }
-                  type="button"
-                  className="absolute bottom-2.5 right-2.5 p-2 rounded-xl bg-black/60 hover:bg-black/80 text-white text-xs backdrop-blur-xs flex items-center gap-1.5 transition-colors cursor-pointer"
-                  title="Ampliar imagem"
-                >
-                  <Maximize2 className="w-3.5 h-3.5" />
-                  <span className="text-[11px] font-semibold">Ver Foto</span>
-                </button>
+            {/* Foto Real do Patrimônio Sacro (com fallback Catedral) */}
+            <div className="relative h-48 w-full overflow-hidden bg-black/40">
+              <ParishImage
+                src={item.imageUrl}
+                alt={item.title}
+                variant="landscape"
+                loading="lazy"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--dash-surface)] via-transparent to-black/30 pointer-events-none" />
+              
+              {/* Botão de Ampliação */}
+              <button
+                onClick={() =>
+                  setSelectedPhoto({
+                    src: resolveMediaUrl(item.imageUrl, 'landscape'),
+                    caption: item.imageCaption || item.title,
+                    title: item.title,
+                  })
+                }
+                type="button"
+                className="absolute bottom-2.5 right-2.5 p-2 rounded-xl bg-black/60 hover:bg-black/80 text-white text-xs backdrop-blur-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Ampliar imagem"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span className="text-[11px] font-semibold">Ver Foto</span>
+              </button>
 
-                <div className="absolute top-2.5 left-2.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-black/60 text-[#FFCC36] backdrop-blur-xs">
-                    {item.category}
-                  </span>
-                </div>
+              <div className="absolute top-2.5 left-2.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-black/60 text-[#FFCC36] backdrop-blur-xs">
+                  {item.category}
+                </span>
               </div>
-            )}
+            </div>
 
             <div className="p-6 space-y-4 flex-grow flex flex-col justify-between">
               <div className="space-y-3">

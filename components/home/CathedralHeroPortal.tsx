@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CathedralHeader } from '@/components/layout/CathedralHeader';
 import { HomeHeroSection } from '@/components/home/HomeHeroSection';
 import { CathedralLiveBroadcastSection } from '@/components/home/CathedralLiveBroadcastSection';
@@ -17,6 +17,22 @@ export function CathedralHeroPortal({
   whatsappNumber = '552737221234',
 }: CathedralHeroPortalProps) {
   const [isLiveModalOpen, setIsLiveModalOpen] = useState(false);
+  const [isLive, setIsLive] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/youtube/latest-live')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { isLive?: boolean } | null) => {
+        if (active && data && typeof data.isLive === 'boolean') {
+          setIsLive(data.isLive);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <>
@@ -32,6 +48,7 @@ export function CathedralHeroPortal({
       <HomeHeroSection
         parishName={parishName}
         dioceseName={dioceseName}
+        isLive={isLive}
         isLiveModalOpen={isLiveModalOpen}
         setIsLiveModalOpen={setIsLiveModalOpen}
       />

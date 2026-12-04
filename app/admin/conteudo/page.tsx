@@ -6,6 +6,8 @@ import { Announcement } from '@/types';
 import { AnnouncementModal } from '@/components/admin/conteudo/AnnouncementModal';
 import { PulpitNoticesPrintModal } from '@/components/admin/shared/PulpitNoticesPrintModal';
 import { createClient } from '@/utils/supabase/client';
+import { AdminPageSkeleton } from '@/components/admin/shared/AdminPageSkeleton';
+import { ParishImage } from '@/components/ui/ParishImage';
 import {
   computeExpirationFromPreset,
   getAnnouncementValidityStatus,
@@ -156,10 +158,7 @@ export default function ConteudoAdminPage() {
       </div>
 
       {loading ? (
-        <div className="py-12 flex items-center justify-center gap-2 text-xs text-[var(--dash-text-secondary)]">
-          <Loader2 className="w-4 h-4 animate-spin" />
-          <span>Carregando publicações...</span>
-        </div>
+        <AdminPageSkeleton variant="cards" cardsCount={6} hideHeader />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {newsList.map((news) => {
@@ -179,9 +178,10 @@ export default function ConteudoAdminPage() {
                 <div className="space-y-3">
                   {news.image_url && (
                     <div className="relative h-36 w-full rounded-xl overflow-hidden bg-black/30">
-                      <img
+                      <ParishImage
                         src={news.image_url}
                         alt={news.title}
+                        variant="landscape"
                         className="w-full h-full object-cover object-center"
                       />
                     </div>

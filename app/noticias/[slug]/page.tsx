@@ -17,6 +17,8 @@ import {
   Camera
 } from 'lucide-react';
 import { createPublicClient } from '@/utils/supabase/server';
+import { resolveMediaUrl } from '@/lib/media/fallback';
+import { ParishImage } from '@/components/ui/ParishImage';
 import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
 import { NewsShareButtons } from '@/components/noticias/NewsShareButtons';
@@ -89,7 +91,7 @@ export default async function CathedralNewsDetailPage({ params }: NewsDetailPage
             : dbArticle.category === 'noticia'
             ? 'Notícia'
             : 'Aviso da Semana',
-        imageUrl: dbArticle.image_url || '/images/home/catedral-panoramica-elevada.webp',
+        imageUrl: resolveMediaUrl(dbArticle.image_url, 'landscape'),
         publishedAt: (dbArticle.published_at || dbArticle.created_at)
           ? formatBrasiliaLongDate(dbArticle.published_at || dbArticle.created_at)
           : 'Recente',
@@ -199,21 +201,20 @@ export default async function CathedralNewsDetailPage({ params }: NewsDetailPage
         </header>
 
         {/* Imagem de Capa */}
-        {article.imageUrl && (
-          <figure className="rounded-2xl overflow-hidden border border-[var(--dash-border)] bg-black/40 shadow-md">
-            <img
-              src={article.imageUrl}
-              alt={article.imageCaption || article.title}
-              className="w-full h-72 sm:h-96 lg:h-[460px] object-cover object-center"
-            />
-            {article.imageCaption && (
-              <figcaption className="p-3 bg-[var(--dash-surface-hover)] text-xs text-[var(--dash-text-secondary)] italic text-center border-t border-[var(--dash-border)] flex items-center justify-center gap-1.5">
-                <Camera className="w-3.5 h-3.5 shrink-0" />
-                <span>{article.imageCaption}</span>
-              </figcaption>
-            )}
-          </figure>
-        )}
+        <figure className="rounded-2xl overflow-hidden border border-[var(--dash-border)] bg-black/40 shadow-md">
+          <ParishImage
+            src={article.imageUrl}
+            alt={article.imageCaption || article.title}
+            variant="landscape"
+            className="w-full h-72 sm:h-96 lg:h-[460px] object-cover object-center"
+          />
+          {article.imageCaption && (
+            <figcaption className="p-3 bg-[var(--dash-surface-hover)] text-xs text-[var(--dash-text-secondary)] italic text-center border-t border-[var(--dash-border)] flex items-center justify-center gap-1.5">
+              <Camera className="w-3.5 h-3.5 shrink-0" />
+              <span>{article.imageCaption}</span>
+            </figcaption>
+          )}
+        </figure>
 
         {/* Corpo Editorial da Matéria */}
         <article className="prose prose-stone dark:prose-invert max-w-none space-y-6 text-sm sm:text-base leading-relaxed text-[var(--dash-text-primary)] font-sans">

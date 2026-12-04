@@ -5,6 +5,7 @@ import { MapPin, Navigation, ExternalLink, Compass, Info } from 'lucide-react';
 import { Community } from '@/types';
 import { LiturgicalColorTheme, getLiturgicalColorTheme } from '@/lib/liturgy';
 import { CommunityLocationModal } from './CommunityLocationModal';
+import { ParishImage } from '@/components/ui/ParishImage';
 
 interface CommunityLocationCardProps {
   community: Community;
@@ -93,9 +94,10 @@ export function CommunityLocationCard({
             {/* Lado Direito: Foto da Fachada com Degradê + Endereço + Botões */}
             <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border border-[#C8A463]/30 min-h-[224px] sm:min-h-[256px] flex flex-col justify-end p-6">
               {/* Foto de Fundo da Fachada */}
-              <img
-                src={community.image_url || '/images/historia/catedral-vitrais.jpg'}
+              <ParishImage
+                src={community.image_url}
                 alt={community.name}
+                variant="landscape"
                 className="absolute inset-0 w-full h-full object-cover object-center opacity-30"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#161210] via-[#1C1614]/80 to-transparent" />

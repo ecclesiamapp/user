@@ -208,6 +208,22 @@
 - [x] **TASK-69:** Painel Admin (`/admin/conteudo` e `CommunityNoticesTab`): presets de duração (7d, 15d, 30d, Fim da Semana, personalizado), badges de status/renovação e **Folha de Avisos do Púlpito (A4)**.
 - [x] **TASK-70:** Portal Público: página dedicada `/avisos`, entrada no menu principal (`CathedralHeader` / `CathedralMobileDrawer`), filtro de vigência nos mini-sites das CEBs e `MarqueeAvisos` dinâmico.
 
+---
+
+## ✨ FASE 15: Polimento UX, Folhetos Dedicados & Automação Litúrgica/Live
+* **Objetivo:** Consolidar melhorias visuais e funcionais levantadas na auditoria de 03/12/2026 para a próxima sessão de trabalho.
+* **Nota sobre Item 05 (Preloader):** Parecer técnico recomenda **não** usar preloader bloqueante (preservando LCP e *skeletons* `loading.tsx`); caso o dev opte por feedback visual em troca de rotas, aplicar apenas barra superior fina de `2px`.
+
+### Tarefas Técnicas & Entregas:
+- [x] **TASK-71:** [Item 04] Baixar e padronizar foto do **Pe. Arthur Francisco Juliatti dos Santos** (`600x750` WebP) e atualizar seus 2 mandatos em `parish_pastors_succession`. *(~5 min)*
+- [x] **TASK-72:** [Item 02] Auditar e corrigir contraste do modal **"Liturgia Diária Oficial (CNBB)"** em `components/liturgy/LiturgicalBanner.tsx` (refrão do Salmo Responsorial e textos em Light/Dark Mode). *(~10 a 15 min)*
+- [x] **TASK-73:** [Item 03] Substituir o placeholder genérico dos párocos sem foto em `components/historia/BishopsAndPastorsGallery.tsx` por emblema/imagem solene padrão da Catedral. *(~10 a 15 min)*
+- [x] **TASK-74:** [Item 07] Exibir controle compacto `A+ / A-` no menu principal desktop (`components/layout/CathedralHeader.tsx`) reutilizando `usePersistentFontScale` sem quebrar a UX da barra. *(~10 a 15 min)*
+- [x] **TASK-75:** [Item 06] Aplicar as cores litúrgicas do dia (`getLiturgicalColorTheme` em `lib/liturgy.ts`) ao banner rotativo `MarqueeAvisos.tsx` (preservando `themeOverride` de festas). *(~15 a 20 min)*
+- [x] **TASK-76:** [Item 08] Automatizar o sticker `{Ao Vivo}` em `CathedralHeader.tsx` e `CathedralMobileDrawer.tsx` consultando `/api/youtube/latest-live`, exibindo o selo pulsante somente quando `isLive === true`. *(~15 a 20 min)*
+- [x] **TASK-77:** [Item 01] Criar página dedicada `/folhetos` (`app/folhetos/page.tsx`) para os folhetos *«Sou do Sagrado Missa»* (próximo domingo + edições anteriores) e atualizar os links do menu principal. *(~25 a 35 min)*
+- [x] **TASK-78:** [Item 05 — Opcional] Decidir e implementar (se aprovado pelo dev) barra de progresso superior fina (`2px`) não bloqueante para transição entre rotas. *(~10 a 15 min)*
+
 
 
 

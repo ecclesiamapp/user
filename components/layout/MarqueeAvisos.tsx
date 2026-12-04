@@ -1,5 +1,6 @@
 import React from 'react';
 import { ResolvedEventTheme } from '@/lib/events';
+import { getDailyLiturgicalColorName, getLiturgicalColorTheme } from '@/lib/liturgy';
 import { createPublicClient } from '@/utils/supabase/server';
 import { isAnnouncementCurrentlyValid } from '@/lib/announcements/validity';
 
@@ -40,7 +41,13 @@ async function getDynamicMarqueeItems(): Promise<string[]> {
 }
 
 export async function MarqueeAvisos({ items, themeOverride }: MarqueeAvisosProps) {
-  const resolvedItems = items && items.length > 0 ? items : await getDynamicMarqueeItems();
+  const [resolvedItems, dailyColorName] = await Promise.all([
+    items && items.length > 0 ? Promise.resolve(items) : getDynamicMarqueeItems(),
+    themeOverride ? Promise.resolve('Verde') : getDailyLiturgicalColorName(),
+  ]);
+
+  const liturgicalTheme = themeOverride ? null : getLiturgicalColorTheme(dailyColorName);
+
   const barStyle = themeOverride
     ? {
         backgroundColor: themeOverride.primary,
@@ -49,13 +56,15 @@ export async function MarqueeAvisos({ items, themeOverride }: MarqueeAvisosProps
       }
     : undefined;
 
-  const starColor = themeOverride ? themeOverride.secondary : '#FFCC36';
+  const starColor = themeOverride
+    ? themeOverride.secondary
+    : (liturgicalTheme?.marqueeStarColor ?? '#FFCC36');
 
   return (
     <div
       suppressHydrationWarning
-      className={`w-full overflow-hidden py-1.5 text-xs sm:text-sm font-semibold border-b select-none shadow-xs ${
-        themeOverride ? '' : 'bg-[#8B1E22] text-[#FFFFFF] border-[#A62428]'
+      className={`w-full overflow-hidden py-1.5 text-xs sm:text-sm font-semibold border-b select-none shadow-xs transition-colors duration-300 ${
+        themeOverride ? '' : (liturgicalTheme?.marqueeClass ?? 'bg-[#8B1E22] text-[#FAF6F0] border-[#A62428]')
       }`}
       style={barStyle}
     >
