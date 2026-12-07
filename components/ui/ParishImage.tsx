@@ -15,8 +15,8 @@ export interface ParishImageProps
   variant?: MediaFallbackVariant;
   /**
    * Classe aplicada apenas quando a imagem exibida é o fallback.
-   * Por padrão, todo fallback recebe `opacity-45 brightness-115`
-   * para diferenciar imagens oficiais de registros sem foto.
+   * Por padrão, todos os fallbacks (retratos e paisagens) recebem
+   * `opacity-45 brightness-115` para diferenciar mídias oficiais de registros sem foto.
    */
   fallbackClassName?: string;
 }
