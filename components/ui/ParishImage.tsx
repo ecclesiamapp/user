@@ -15,8 +15,8 @@ export interface ParishImageProps
   variant?: MediaFallbackVariant;
   /**
    * Classe aplicada apenas quando a imagem exibida é o fallback.
-   * Por padrão, retratos sem foto recebem `opacity-45 brightness-115`
-   * para diferenciar retratos oficiais de registros sem foto.
+   * Por padrão, todo fallback recebe `opacity-45 brightness-115`
+   * para diferenciar imagens oficiais de registros sem foto.
    */
   fallbackClassName?: string;
 }
@@ -43,9 +43,7 @@ export function ParishImage({
   const resolvedFallbackClass =
     fallbackClassName !== undefined
       ? fallbackClassName
-      : variant === 'portrait'
-        ? 'opacity-45 brightness-115'
-        : '';
+      : 'opacity-45 brightness-115';
 
   const handleError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     if (currentSrc !== fallbackSrc) {

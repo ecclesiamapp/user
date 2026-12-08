@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Church, MapPin, Menu, X, ArrowLeft, Navigation, Sparkles, Phone, ShieldCheck } from 'lucide-react';
 import { Community } from '@/types';
 import { AccessibilityFontScaleControl } from './AccessibilityFontScaleControl';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { useAdminSession } from '@/lib/hooks/useAdminSession';
 
 interface CommunityHeaderProps {
@@ -35,9 +36,12 @@ export function CommunityHeader({ community, googleMapsUrl }: CommunityHeaderPro
             <span className="truncate">Paróquia Catedral do Sagrado Coração de Jesus • Diocese de Colatina</span>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Controle de Redimensionamento de Fonte (TASK-41B) */}
             <AccessibilityFontScaleControl />
+
+            {/* Alternador Claro / Escuro */}
+            <ThemeToggle />
 
             {/* Atalho ao Painel da Comunidade para Usuário Logado */}
             {hasAdminSession && (

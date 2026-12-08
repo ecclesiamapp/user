@@ -98,6 +98,7 @@ export function CommunityLocationCard({
                 src={community.image_url}
                 alt={community.name}
                 variant="landscape"
+                fallbackClassName=""
                 className="absolute inset-0 w-full h-full object-cover object-center opacity-30"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#161210] via-[#1C1614]/80 to-transparent" />
