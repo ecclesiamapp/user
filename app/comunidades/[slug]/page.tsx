@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Image as ImageIcon } from 'lucide-react';
 import { createPublicClient } from '@/utils/supabase/server';
@@ -27,6 +28,46 @@ type Props = {
 };
 
 export const revalidate = 60;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const supabase = createPublicClient();
+  const { data: dbCommunity } = await supabase
+    .from('communities')
+    .select('name, history, address, image_url')
+    .eq('slug', slug)
+    .single();
+
+  const fallback = fallbackCommunities[slug];
+  const name = dbCommunity?.name || fallback?.name;
+
+  if (!name) {
+    return {
+      title: 'Comunidade • Catedral de Colatina',
+    };
+  }
+
+  const title = `${name} • Comunidades da Catedral de Colatina`;
+  const description =
+    dbCommunity?.history ||
+    fallback?.history ||
+    `Horários de Santa Missa, endereço e informações pastorais da Comunidade ${name}, vinculada à Catedral do Sagrado Coração de Jesus.`;
+  const ogImage = dbCommunity?.image_url || fallback?.image_url || '/images/comunidades/catedral-sede-fachada.webp';
+
+  return {
+    title,
+    description: description.slice(0, 160),
+    alternates: {
+      canonical: `/comunidades/${slug}`,
+    },
+    openGraph: {
+      title,
+      description: description.slice(0, 160),
+      type: 'website',
+      images: [{ url: ogImage, alt: name }],
+    },
+  };
+}
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const slugs = new Set<string>(Object.keys(fallbackCommunities));

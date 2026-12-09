@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { 
@@ -25,6 +26,40 @@ interface PageProps {
 const fallbackMessages: PastoralMessage[] = OFFICIAL_CHRISTMAS_MESSAGES;
 
 export const revalidate = 60;
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const supabase = createPublicClient();
+  const { data: messageData } = await supabase
+    .from('pastoral_messages')
+    .select('title, subtitle, author_name, content')
+    .eq('slug', slug)
+    .eq('is_active', true)
+    .single();
+
+  const message = messageData || fallbackMessages.find((m) => m.slug === slug);
+  if (!message) {
+    return {
+      title: 'Mensagem Pastoral • Catedral de Colatina',
+    };
+  }
+
+  const title = `${message.title} • Catedral de Colatina`;
+  const description = (message.subtitle || message.content || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/mensagens/${slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+    },
+  };
+}
 
 export default async function MensagemDetalhePage({ params }: PageProps) {
   const { slug } = await params;

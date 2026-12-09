@@ -1,0 +1,29 @@
+# Catedral do Sagrado Coração de Jesus — Diocese de Colatina
+
+> Portal Oficial da Catedral do Sagrado Coração de Jesus (Colatina - ES). Horários de Santa Missa, Confissões, Comunidades Eclesiais de Base (CEBs), Folhetos Litúrgicos, Avisos Paroquiais e Secretaria On-line.
+
+## Principais Seções Públicas
+- [Portal Inicial](https://catedraldecolatina.org.br/): Destaques litúrgicos, missas da Catedral, mensagens pastorais e acesso rápido.
+- [Horários de Santa Missa e Confissões](https://catedraldecolatina.org.br/horarios): Programação semanal da Catedral e das comunidades.
+- [Agenda Litúrgica](https://catedraldecolatina.org.br/agenda-liturgica): Calendário pastoral e celebrações.
+- [Comunidades (CEBs)](https://catedraldecolatina.org.br/comunidades): Rede de Comunidades Eclesiais de Base vinculadas à Catedral, com endereços, horários e conselhos.
+- [Programação & Grandes Festas](https://catedraldecolatina.org.br/programacao): Solenidades, novenas e eventos paroquiais.
+- [Folhetos Litúrgicos](https://catedraldecolatina.org.br/folhetos): Folhetos semanais para acompanhar a Santa Missa.
+- [Avisos Paroquiais](https://catedraldecolatina.org.br/avisos): Comunicados oficiais da paróquia.
+- [Notícias](https://catedraldecolatina.org.br/noticias): Cobertura pastoral e eventos da Diocese e Catedral.
+- [Mensagens Pastorais](https://catedraldecolatina.org.br/mensagens): Reflexões do clero e do bispo diocesano.
+- [Movimentos e Pastorais](https://catedraldecolatina.org.br/movimentos): Grupos de oração, catequese e serviço pastoral.
+- [História e Patrimônio](https://catedraldecolatina.org.br/historia): Memória histórica e sucessão de bispos e párocos.
+- [Dízimo & Partilha](https://catedraldecolatina.org.br/dizimo): Dimensões pastorais do dízimo e chave PIX oficial da paróquia.
+
+## Secretaria Paroquial On-line
+- [Central da Secretaria](https://catedraldecolatina.org.br/secretaria): Canais de atendimento, telefones e e-mails oficiais.
+- [Intenções de Missa](https://catedraldecolatina.org.br/secretaria/intencoes): Envio de intenções para proclamação no púlpito antes da Santa Missa.
+- [Agendamentos](https://catedraldecolatina.org.br/secretaria/agendamentos): Solicitação de atendimento com padres e secretaria.
+- [Certidões](https://catedraldecolatina.org.br/secretaria/certidoes): Solicitação de segunda via de certidões sacramentais.
+- [Sacramentos](https://catedraldecolatina.org.br/secretaria/sacramentos): Orientações sobre Batismo, Eucaristia, Crisma e Matrimônio.
+
+## Contato Oficial
+- **Endereço:** Praça Frei José, s/n, Centro, Colatina - ES
+- **E-mail da Secretaria:** secretaria@catedraldecolatina.org.br
+- **Telefone:** (27) 2102-5010

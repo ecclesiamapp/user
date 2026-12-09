@@ -92,6 +92,31 @@ export default async function ParishPublicPortalPage() {
 
       {/* Conteúdo Principal do Portal com Diagramação Respiração 1240px */}
       <main className="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 space-y-16 w-full font-sans">
+        <script
+          type="application/ld+json"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'CatholicChurch',
+              name: parish.name,
+              description:
+                'Portal Oficial da Catedral do Sagrado Coração de Jesus - Diocese de Colatina. Horários de Santa Missa, Confissões, CEBs e Secretaria Paroquial.',
+              url: 'https://catedraldecolatina.org.br',
+              image: 'https://catedraldecolatina.org.br/images/home/catedral-panoramica-elevada.webp',
+              telephone: '+55-27-2102-5010',
+              email: 'secretaria@catedraldecolatina.org.br',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: parish.address || 'Praça Frei José, s/n - Centro',
+                addressLocality: 'Colatina',
+                addressRegion: 'ES',
+                addressCountry: 'BR',
+              },
+              publicAccess: true,
+            }),
+          }}
+        />
         {/* 2. Folhetos das Santas Missas («Sou do Sagrado Missa») — Imediatamente Abaixo da Seção da Live */}
         <div id="folhetos" className="w-full">
           <MissalBookletsSection />

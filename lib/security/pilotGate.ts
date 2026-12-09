@@ -7,7 +7,10 @@
  * (compatível com Web Crypto API em Edge e Node.js).
  */
 
-export const PILOT_GATE_COOKIE_NAME = 'cathedral_pilot_gate';
+export const PILOT_GATE_COOKIE_NAME =
+  process.env.NODE_ENV === 'production'
+    ? '__Host-cathedral_pilot_gate'
+    : 'cathedral_pilot_gate';
 export const PILOT_GATE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 dias
 
 const encoder = new TextEncoder();

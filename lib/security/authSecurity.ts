@@ -133,7 +133,7 @@ export async function destroyAdminSession(): Promise<void> {
 
   try {
     const supabase = createClient();
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: 'global' });
   } catch {
     // ignore
   }

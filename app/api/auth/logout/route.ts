@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: 'global' });
 
     const response = NextResponse.json({ ok: true });
     LEGACY_SESSION_COOKIES.forEach((cookieName) => {
