@@ -98,7 +98,6 @@ export function CommunityLocationCard({
                 src={community.image_url}
                 alt={community.name}
                 variant="landscape"
-                fallbackClassName=""
                 className="absolute inset-0 w-full h-full object-cover object-center opacity-30"
                 fallbackClassName=""
               />

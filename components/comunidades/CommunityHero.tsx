@@ -31,7 +31,6 @@ export function CommunityHero({
         src={community.banner_url || community.image_url}
         alt={community.name}
         variant="landscape"
-        fallbackClassName=""
         className="absolute inset-0 w-full h-full object-cover object-center opacity-15 mix-blend-multiply pointer-events-none"
         fallbackClassName=""
       />
