@@ -194,7 +194,7 @@ export default async function MensagensPastoraisPage() {
                         <Church className="w-8 h-8 text-[var(--primary)]" />
                       )}
                     </div>
-                    <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[var(--primary)] text-[var(--brand-gold-soft)] shadow-xs">
+                    <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[var(--primary)] text-white shadow-xs">
                       Bispo
                     </span>
                   </div>
