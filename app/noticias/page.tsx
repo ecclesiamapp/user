@@ -127,13 +127,13 @@ export default async function CathedralNewsPage() {
       </header>
 
       {/* 3. Hero Monumental de Notícias & Comunicação */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#1C1614] via-[#2A1D1A] to-[#1C1614] text-white py-14 sm:py-20 border-b border-[#C8A463]/30">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[var(--brand-contrast-dark-deep)] via-[var(--brand-contrast-dark)] to-[var(--brand-contrast-dark-deep)] text-white py-14 sm:py-20 border-b border-[#C8A463]/30">
         <img
           src="/images/historia/catedral-vitrais.jpg"
           alt="Vitrais da Catedral de Colatina"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-15 mix-blend-luminosity pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1C1614]/90 via-[#2A1D1A]/90 to-[#1C1614] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--brand-contrast-dark-deep)]/90 via-[var(--brand-contrast-dark)]/85 to-[var(--brand-contrast-dark-deep)] pointer-events-none" />
 
         <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 text-center space-y-5">
           {/* Botom Redondo Grande com Brasão da Catedral */}

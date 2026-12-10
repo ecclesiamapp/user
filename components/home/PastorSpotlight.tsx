@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { Sparkles, ChevronRight, MessageCircle } from 'lucide-react';
+import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 
 interface PastorSpotlightProps {
   whatsappNumber?: string;
@@ -8,6 +11,7 @@ interface PastorSpotlightProps {
 
 export function PastorSpotlight({ whatsappNumber = '552737221234' }: PastorSpotlightProps) {
   const cleanPhone = whatsappNumber.replace(/\D/g, '');
+  const { theme: liturgicalTheme } = useLiturgicalContext();
 
   return (
     <section id="paroco" className="space-y-6 pt-4">
@@ -68,7 +72,8 @@ export function PastorSpotlight({ whatsappNumber = '552737221234' }: PastorSpotl
               href={`https://wa.me/${cleanPhone}?text=Olá,%20gostaria%20de%20agendar%20um%20horário%20com%20o%20Pe.%20Irineu%20na%20Catedral.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#8B1E22] hover:bg-[#721C24] text-white text-xs font-bold transition-all shadow-xs"
+              style={getLiturgicalButtonStyle(liturgicalTheme)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border hover:brightness-110 text-xs font-bold transition-all shadow-xs"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Agendar com o Padre</span>

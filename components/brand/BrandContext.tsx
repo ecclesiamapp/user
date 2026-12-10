@@ -1,7 +1,8 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
-import { BrandLogos } from '@/lib/brand';
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { BrandLogos, ParishSocialLinks } from '@/lib/brand';
+import { getLiturgicalColorTheme, LiturgicalColorTheme } from '@/lib/liturgy';
 
 const DEFAULT_LOGOS: BrandLogos = {
   main_url: '',
@@ -10,23 +11,158 @@ const DEFAULT_LOGOS: BrandLogos = {
   header_size: 'default',
 };
 
+export interface LiturgicalContextValue {
+  colorName: string;
+  season: string;
+  theme: LiturgicalColorTheme;
+}
+
+const DEFAULT_LITURGY: LiturgicalContextValue = {
+  colorName: 'Verde',
+  season: 'Tempo Comum',
+  theme: getLiturgicalColorTheme('Verde'),
+};
+
+const DEFAULT_SOCIAL_LINKS: ParishSocialLinks = {
+  instagram: '',
+  youtube: 'https://www.youtube.com/@catedraldecolatina',
+  facebook: '',
+  tiktok: '',
+  whatsapp: '',
+};
+
 const BrandContext = createContext<BrandLogos>(DEFAULT_LOGOS);
+const LiturgicalContext = createContext<LiturgicalContextValue>(DEFAULT_LITURGY);
+const SocialLinksContext = createContext<ParishSocialLinks>(DEFAULT_SOCIAL_LINKS);
 
 interface BrandProviderProps {
   logos?: BrandLogos | null;
+  liturgy?: { colorName: string; season: string } | null;
+  socialLinks?: ParishSocialLinks | null;
   children: React.ReactNode;
 }
 
-export function BrandProvider({ logos, children }: BrandProviderProps) {
+export const LITURGY_SIM_STORAGE_KEY = 'ecclesiam_liturgy_simulation';
+export const LITURGY_SIM_EVENT = 'ecclesiam-liturgy-sim-changed';
+
+export function BrandProvider({ logos, liturgy, socialLinks, children }: BrandProviderProps) {
+  const baseColorName = liturgy?.colorName || 'Verde';
+  const baseSeason = liturgy?.season || 'Tempo Comum';
+  const [simOverride, setSimOverride] = useState<{ colorName: string; season: string } | null>(null);
+
+  useEffect(() => {
+    const syncSimulation = () => {
+      try {
+        const raw = localStorage.getItem(LITURGY_SIM_STORAGE_KEY);
+        if (!raw) {
+          setSimOverride(null);
+          return;
+        }
+        const parsed = JSON.parse(raw) as {
+          colorName?: string;
+          season?: string;
+          expiresAt?: number;
+        };
+        if (parsed?.expiresAt && Date.now() > parsed.expiresAt) {
+          localStorage.removeItem(LITURGY_SIM_STORAGE_KEY);
+          setSimOverride(null);
+          return;
+        }
+        if (parsed?.colorName) {
+          setSimOverride({
+            colorName: parsed.colorName,
+            season: parsed.season || 'Simulação Litúrgica',
+          });
+        } else {
+          setSimOverride(null);
+        }
+      } catch {
+        setSimOverride(null);
+      }
+    };
+
+    syncSimulation();
+    window.addEventListener(LITURGY_SIM_EVENT, syncSimulation);
+    window.addEventListener('storage', syncSimulation);
+    return () => {
+      window.removeEventListener(LITURGY_SIM_EVENT, syncSimulation);
+      window.removeEventListener('storage', syncSimulation);
+    };
+  }, []);
+
+  const colorName = simOverride?.colorName || baseColorName;
+  const season = simOverride?.season || baseSeason;
+  const liturgyValue: LiturgicalContextValue = {
+    colorName,
+    season,
+    theme: getLiturgicalColorTheme(colorName),
+  };
+
   return (
     <BrandContext.Provider value={logos || DEFAULT_LOGOS}>
-      {children}
+      <LiturgicalContext.Provider value={liturgyValue}>
+        <SocialLinksContext.Provider value={socialLinks || DEFAULT_SOCIAL_LINKS}>
+          {children}
+        </SocialLinksContext.Provider>
+      </LiturgicalContext.Provider>
     </BrandContext.Provider>
   );
 }
 
 export function useBrandLogos(): BrandLogos {
   return useContext(BrandContext);
+}
+
+export function useSocialLinks(): ParishSocialLinks {
+  return useContext(SocialLinksContext);
+}
+
+export function useLiturgicalContext(): LiturgicalContextValue {
+  return useContext(LiturgicalContext);
+}
+
+/**
+ * Estilo padronizado de botões principais (CTAs) seguindo a cor litúrgica do dia,
+ * com contraste automático entre texto escuro (Branco/Dourado) e claro (demais cores).
+ */
+export function getLiturgicalButtonStyle(theme: LiturgicalColorTheme): React.CSSProperties {
+  const isLight = theme.color === 'branco';
+  return {
+    background: `linear-gradient(135deg, ${theme.hex} 0%, ${theme.hexSoft} 100%)`,
+    borderColor: `${theme.hexSoft}90`,
+    color: isLight ? '#2D1A16' : '#FAF6F0',
+    boxShadow: `0 12px 28px -8px ${theme.hex}80`,
+  };
+}
+
+export function LiturgicalSeasonBadge({
+  compact = false,
+  className = '',
+}: {
+  compact?: boolean;
+  className?: string;
+}) {
+  const { season, theme } = useLiturgicalContext();
+  return (
+    <span
+      className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-semibold backdrop-blur-sm ${className}`}
+      style={{
+        borderColor: `${theme.hexSoft}45`,
+        backgroundColor: `${theme.hex}24`,
+        color: '#FAF6F0',
+      }}
+      title={theme.colorLabel}
+    >
+      <span
+        className="w-2 h-2 rounded-full shrink-0"
+        style={{
+          backgroundColor: theme.hexSoft,
+          boxShadow: `0 0 8px ${theme.hexSoft}`,
+        }}
+      />
+      <span>{compact ? `${season} • ${theme.shortName}` : `${season} • Cor Litúrgica: ${theme.shortName}`}</span>
+    </span>
+  );
 }
 
 interface ParishEmblemProps {

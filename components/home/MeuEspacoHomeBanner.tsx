@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -9,10 +11,16 @@ import {
   ShieldCheck,
   Heart,
 } from 'lucide-react';
+import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 
 export function MeuEspacoHomeBanner() {
+  const { theme: liturgicalTheme } = useLiturgicalContext();
+
   return (
-    <section className="w-full rounded-3xl bg-gradient-to-r from-[#22262B] via-[#1B1E22] to-[#22262B] border border-[#C8A463]/30 shadow-xl overflow-hidden p-6 sm:p-8 lg:p-10 text-[#FAF6F0] relative">
+    <section
+      style={{ borderColor: `${liturgicalTheme.hexSoft}45` }}
+      className="w-full rounded-3xl bg-gradient-to-r from-[var(--brand-contrast-dark)] via-[var(--brand-contrast-dark-deep)] to-[var(--brand-contrast-dark)] border shadow-xl overflow-hidden p-6 sm:p-8 lg:p-10 text-[#FAF6F0] relative"
+    >
       {/* Decorative Aura */}
       <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-[#8B1E22]/20 via-[#C8A463]/10 to-transparent blur-3xl pointer-events-none" />
 
@@ -35,19 +43,19 @@ export function MeuEspacoHomeBanner() {
 
           {/* Feature Badges */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#16181B] border border-[#C8A463]/20 text-[#FAF6F0]/90">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--brand-contrast-dark-deep)] border border-[#C8A463]/20 text-[#FAF6F0]/90">
               <UserCheck className="w-3.5 h-3.5 text-[#C8A463]" />
               Agendamentos com os Padres
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#16181B] border border-[#C8A463]/20 text-[#FAF6F0]/90">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--brand-contrast-dark-deep)] border border-[#C8A463]/20 text-[#FAF6F0]/90">
               <Sparkles className="w-3.5 h-3.5 text-[#C8A463]" />
               Intenções (Púlpito A4)
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#16181B] border border-[#C8A463]/20 text-[#FAF6F0]/90">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--brand-contrast-dark-deep)] border border-[#C8A463]/20 text-[#FAF6F0]/90">
               <Church className="w-3.5 h-3.5 text-[#C8A463]" />
               Sua Comunidade (CEB)
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#16181B] border border-[#C8A463]/20 text-[#FAF6F0]/90">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--brand-contrast-dark-deep)] border border-[#C8A463]/20 text-[#FAF6F0]/90">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               Acesso Simples via WhatsApp
             </span>
@@ -58,7 +66,8 @@ export function MeuEspacoHomeBanner() {
         <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
           <Link
             href="/meu-espaco"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#C8A463] via-[#FFCC36] to-[#C8A463] hover:brightness-110 text-[#2D1A16] font-bold text-xs uppercase tracking-wider transition-all shadow-xl min-h-[48px] cursor-pointer"
+            style={getLiturgicalButtonStyle(liturgicalTheme)}
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl border hover:brightness-110 font-bold text-xs uppercase tracking-wider transition-all shadow-xl min-h-[48px] cursor-pointer"
           >
             <span>Acessar Meu Espaço</span>
             <ArrowRight className="w-4 h-4" />

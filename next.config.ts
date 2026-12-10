@@ -26,6 +26,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
   images: {
     // [BLINDAGEM VERCEL HOBBY P1]: Retém imagens otimizadas por 30 dias na CDN
     // evitando reprocessamento e esgotamento da cota de 1.000 imagens/mês (HTTP 402)

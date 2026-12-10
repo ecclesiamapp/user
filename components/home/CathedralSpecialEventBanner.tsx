@@ -11,6 +11,7 @@ import {
   EventCountdownState,
   generateWhatsAppShareText,
 } from '@/lib/events';
+import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 
 interface CathedralSpecialEventBannerProps {
   event: ParishSpecialEvent;
@@ -18,6 +19,7 @@ interface CathedralSpecialEventBannerProps {
 
 export function CathedralSpecialEventBanner({ event }: CathedralSpecialEventBannerProps) {
   const theme = getEventTheme(event);
+  const { theme: liturgicalTheme } = useLiturgicalContext();
   const [countdown, setCountdown] = useState<EventCountdownState | null>(null);
   const canonicalEventUrl = `https://catedraldecolatina.org.br/programacao/${event.slug}`;
   const [shareEventUrl, setShareEventUrl] = useState(canonicalEventUrl);
@@ -222,11 +224,8 @@ export function CathedralSpecialEventBanner({ event }: CathedralSpecialEventBann
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 sm:justify-end">
               <Link
                 href={`/programacao/${event.slug}`}
-                className="min-h-[46px] px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg hover:brightness-105 transition-all"
-                style={{
-                  backgroundColor: theme.secondary,
-                  color: theme.ctaTextOnSecondary,
-                }}
+                className="min-h-[46px] px-5 py-2.5 rounded-xl border font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg hover:brightness-110 transition-all"
+                style={getLiturgicalButtonStyle(liturgicalTheme)}
               >
                 <span>Programação Completa</span>
                 <ChevronRight className="w-4 h-4" />

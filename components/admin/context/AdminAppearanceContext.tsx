@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { LiturgicalColor, inferLiturgicalSeason } from '@/lib/liturgy';
+import { LITURGY_SIM_STORAGE_KEY, LITURGY_SIM_EVENT } from '@/components/brand/BrandContext';
 
 export interface LiturgicalStatus {
   tempoLiturgico: string;
@@ -60,12 +61,34 @@ export function AdminAppearanceProvider({ children }: { children: React.ReactNod
     isSimulatingRef.current = isSimulating;
   }, [isSimulating]);
 
-  // 1. Carregar preferência salva no LocalStorage
+  // 1. Carregar preferência salva no LocalStorage e eventual simulação ativa na sessão
   useEffect(() => {
     try {
       const saved = localStorage.getItem('ecclesiam_liturgical_coloring');
       if (saved !== null) {
         setLiturgicalColoringState(saved === 'true');
+      }
+
+      const simRaw = localStorage.getItem(LITURGY_SIM_STORAGE_KEY);
+      if (simRaw) {
+        const parsed = JSON.parse(simRaw) as {
+          colorName?: LiturgicalColor;
+          season?: string;
+          celebracao?: string;
+          expiresAt?: number;
+        };
+        if (parsed?.expiresAt && Date.now() > parsed.expiresAt) {
+          localStorage.removeItem(LITURGY_SIM_STORAGE_KEY);
+        } else if (parsed?.colorName) {
+          isSimulatingRef.current = true;
+          setIsSimulating(true);
+          setActiveLiturgy({
+            tempoLiturgico: parsed.season || 'Simulação Litúrgica',
+            corLiturgica: parsed.colorName,
+            celebracaoTitulo: parsed.celebracao || 'Modo de Demonstração Visual',
+            dataExtensa: 'Visualização Temporária',
+          });
+        }
       }
     } catch (e) {
       console.warn('Erro ao ler preferência de aparência:', e);
@@ -116,18 +139,10 @@ export function AdminAppearanceProvider({ children }: { children: React.ReactNod
     fetchLiturgy();
   }, []);
 
-  // 3. Monitor de Navegação: Fallback Automático ao Sair da Página /admin/aparencia
+  // 3. Mantém simulação ativa durante a sessão para o Admin poder navegar e inspecionar o portal
   useEffect(() => {
-    if (prevPathnameRef.current === '/admin/aparencia' && pathname !== '/admin/aparencia') {
-      if (isSimulatingRef.current) {
-        // Reverte automaticamente para a liturgia oficial de hoje
-        setIsSimulating(false);
-        setActiveLiturgy(canonicalLiturgy);
-        setFallbackModalOpen(true);
-      }
-    }
     prevPathnameRef.current = pathname;
-  }, [pathname, canonicalLiturgy]);
+  }, [pathname]);
 
   // 4. Limpeza de simulação ao descarregar a página (F5 ou fechar aba)
   useEffect(() => {
@@ -150,13 +165,14 @@ export function AdminAppearanceProvider({ children }: { children: React.ReactNod
   };
 
   /**
-   * Ativa a simulação de uma cor litúrgica específica
+   * Ativa a simulação de uma cor litúrgica específica (refletida no Admin e no Portal Público)
    */
   const previewColor = (
     color: LiturgicalColor, 
     tempo: string = 'Simulação Litúrgica', 
     celebracao: string = 'Modo de Demonstração Visual'
   ) => {
+    isSimulatingRef.current = true;
     setIsSimulating(true);
     setActiveLiturgy({
       tempoLiturgico: tempo,
@@ -164,14 +180,35 @@ export function AdminAppearanceProvider({ children }: { children: React.ReactNod
       celebracaoTitulo: celebracao,
       dataExtensa: 'Visualização Temporária',
     });
+    try {
+      localStorage.setItem(
+        LITURGY_SIM_STORAGE_KEY,
+        JSON.stringify({
+          colorName: color,
+          season: tempo,
+          celebracao,
+          expiresAt: Date.now() + 2 * 60 * 60 * 1000,
+        })
+      );
+      window.dispatchEvent(new Event(LITURGY_SIM_EVENT));
+    } catch {
+      // ignore storage errors
+    }
   };
 
   /**
    * Restaura o tema para a liturgia canônica de hoje
    */
   const resetToCanonical = () => {
+    isSimulatingRef.current = false;
     setIsSimulating(false);
     setActiveLiturgy(canonicalLiturgy);
+    try {
+      localStorage.removeItem(LITURGY_SIM_STORAGE_KEY);
+      window.dispatchEvent(new Event(LITURGY_SIM_EVENT));
+    } catch {
+      // ignore storage errors
+    }
   };
 
   return (

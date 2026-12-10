@@ -13,16 +13,27 @@ export interface AdminSessionData {
   is_simulating?: boolean;
 }
 
-export function useAdminSession() {
-  const [hasAdminSession, setHasAdminSession] = useState<boolean>(false);
-  const [adminUser, setAdminUser] = useState<AdminSessionData | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+interface CachedSessionState {
+  hasSession: boolean;
+  user: AdminSessionData | null;
+  ts: number;
+}
 
-  const checkSession = useCallback(async () => {
-    if (typeof window === 'undefined') return;
+let inflightSessionPromise: Promise<CachedSessionState> | null = null;
+let cachedSessionState: CachedSessionState | null = null;
+const SESSION_CACHE_TTL_MS = 10_000;
 
+async function fetchDedupedAdminSession(forceRefresh = false): Promise<CachedSessionState> {
+  const now = Date.now();
+  if (!forceRefresh && cachedSessionState && now - cachedSessionState.ts < SESSION_CACHE_TTL_MS) {
+    return cachedSessionState;
+  }
+  if (!forceRefresh && inflightSessionPromise) {
+    return inflightSessionPromise;
+  }
+
+  inflightSessionPromise = (async (): Promise<CachedSessionState> => {
     try {
-      // Verifica sessão oficial no servidor via JWT HttpOnly (@supabase/ssr getUser)
       const res = await fetch('/api/auth/session', { cache: 'no-store' });
       if (res.ok) {
         const data = (await res.json()) as {
@@ -31,50 +42,70 @@ export function useAdminSession() {
         };
 
         if (data.authenticated && data.profile) {
-          setHasAdminSession(true);
-          setAdminUser({
-            active: true,
-            id: data.profile.id,
-            name: data.profile.name,
-            role: data.profile.role,
-            community_id: data.profile.community_id ?? null,
-          });
-          setIsLoading(false);
-          return;
+          const result: CachedSessionState = {
+            hasSession: true,
+            user: {
+              active: true,
+              id: data.profile.id,
+              name: data.profile.name,
+              role: data.profile.role,
+              community_id: data.profile.community_id ?? null,
+            },
+            ts: Date.now(),
+          };
+          cachedSessionState = result;
+          return result;
         }
       }
 
-      // Fallback direto com Supabase getUser() (nunca getSession ou cookie forjável)
       const supabase = createClient();
       const {
         data: { user },
       } = await supabase.auth.getUser();
 
       if (user) {
-        setHasAdminSession(true);
-        setAdminUser({
-          active: true,
-          id: user.id,
-          name:
-            (user.user_metadata?.name as string | undefined) ||
-            user.email?.split('@')[0] ||
-            'Usuário Paroquial',
-          role: (user.app_metadata?.role as string | undefined) || 'secretaria',
-        });
-        setIsLoading(false);
-        return;
+        const result: CachedSessionState = {
+          hasSession: true,
+          user: {
+            active: true,
+            id: user.id,
+            name:
+              (user.user_metadata?.name as string | undefined) ||
+              user.email?.split('@')[0] ||
+              'Usuário Paroquial',
+            role: (user.app_metadata?.role as string | undefined) || 'secretaria',
+          },
+          ts: Date.now(),
+        };
+        cachedSessionState = result;
+        return result;
       }
 
       localStorage.removeItem('ecclesiam_admin_session');
-      setHasAdminSession(false);
-      setAdminUser(null);
-    } catch (err) {
-      console.warn('Erro ao verificar sessão administrativa:', err);
-      setHasAdminSession(false);
-      setAdminUser(null);
+      const emptyResult: CachedSessionState = { hasSession: false, user: null, ts: Date.now() };
+      cachedSessionState = emptyResult;
+      return emptyResult;
+    } catch {
+      return { hasSession: false, user: null, ts: Date.now() };
     } finally {
-      setIsLoading(false);
+      inflightSessionPromise = null;
     }
+  })();
+
+  return inflightSessionPromise;
+}
+
+export function useAdminSession() {
+  const [hasAdminSession, setHasAdminSession] = useState<boolean>(false);
+  const [adminUser, setAdminUser] = useState<AdminSessionData | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  const checkSession = useCallback(async (forceRefresh = false) => {
+    if (typeof window === 'undefined') return;
+    const result = await fetchDedupedAdminSession(forceRefresh);
+    setHasAdminSession(result.hasSession);
+    setAdminUser(result.user);
+    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -82,7 +113,8 @@ export function useAdminSession() {
 
     const handleStorage = (e: StorageEvent) => {
       if (e.key === 'ecclesiam_admin_session') {
-        checkSession();
+        cachedSessionState = null;
+        checkSession(true);
       }
     };
 
@@ -92,6 +124,8 @@ export function useAdminSession() {
 
   const clearAdminSession = useCallback(() => {
     if (typeof window !== 'undefined') {
+      cachedSessionState = null;
+      inflightSessionPromise = null;
       fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
       localStorage.removeItem('ecclesiam_admin_session');
       document.cookie = 'ecclesiam_admin_active=; path=/; max-age=0; SameSite=Lax';

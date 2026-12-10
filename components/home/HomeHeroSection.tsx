@@ -14,6 +14,7 @@ import {
   Play,
   Volume2
 } from 'lucide-react';
+import { LiturgicalSeasonBadge, useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 
 interface HomeHeroSectionProps {
   parishName?: string;
@@ -32,6 +33,7 @@ export function HomeHeroSection({
 }: HomeHeroSectionProps) {
   const [internalLiveModalOpen, setInternalLiveModalOpen] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const { theme: liturgicalTheme } = useLiturgicalContext();
 
   const isModalOpen = externalIsLiveOpen !== undefined ? externalIsLiveOpen : internalLiveModalOpen;
   const setModalOpen = externalSetIsLiveOpen !== undefined ? externalSetIsLiveOpen : setInternalLiveModalOpen;
@@ -43,7 +45,7 @@ export function HomeHeroSection({
   return (
     <div className="relative w-full -mt-20">
       {/* 1. HERO MONUMENTAL IMERSIVO (Catedral de Colatina • Acervo Oficial) */}
-      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] pt-36 pb-28 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center overflow-hidden bg-[#16181B]">
+      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] pt-36 pb-28 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center overflow-hidden bg-[var(--brand-contrast-dark)]">
         
         {/* Fotografia Oficial da Catedral de Colatina em Alta Resolução (Interior - Nave Central e Altar) */}
         <div 
@@ -57,15 +59,20 @@ export function HomeHeroSection({
         <div 
           className="absolute inset-0 pointer-events-none z-2"
           style={{
-            background: 'linear-gradient(to bottom, rgba(22, 24, 27, 0.45) 0%, rgba(22, 24, 27, 0.65) 50%, rgba(22, 24, 27, 0.95) 100%)',
+            background: 'linear-gradient(to bottom, rgba(var(--brand-contrast-dark-rgb), 0.45) 0%, rgba(var(--brand-contrast-dark-rgb), 0.65) 50%, rgba(var(--brand-contrast-dark-rgb), 0.95) 100%)',
           }}
         />
 
         {/* Conteúdo Centralizado Monumental com Tipografia Sacra Cinzel & Cormorant */}
         <div className="relative z-10 max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16181B]/85 backdrop-blur-md border border-[#C8A463]/50 text-xs font-bold text-[#FFCC36] tracking-[0.18em] uppercase shadow-md font-sans">
-            <Sparkles className="w-3.5 h-3.5 text-[#FFA82A]" />
-            <span>Casa de Fé, Oração e Acolhimento</span>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--brand-contrast-dark)]/85 backdrop-blur-md border border-[#C8A463]/50 text-xs font-bold text-[#FFCC36] tracking-[0.18em] uppercase shadow-md font-sans">
+              <Sparkles className="w-3.5 h-3.5 text-[#FFA82A]" />
+              <span>Casa de Fé, Oração e Acolhimento</span>
+            </div>
+            <Link href="/agenda-liturgica" className="hover:brightness-110 transition-all">
+              <LiturgicalSeasonBadge />
+            </Link>
           </div>
 
           <h1 className="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-[0.08em] uppercase leading-[1.15] drop-shadow-xl">
@@ -80,16 +87,17 @@ export function HomeHeroSection({
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-sans">
             <Link
               href="/agenda-liturgica"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FFA82A] via-[#FFCC36] to-[#FFA82A] hover:brightness-105 text-[#2D1A16] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-[#FFA82A]/20 transition-all cursor-pointer min-h-[44px]"
+              style={getLiturgicalButtonStyle(liturgicalTheme)}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border hover:brightness-110 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer min-h-[44px]"
             >
-              <Clock className="w-4 h-4 text-[#2D1A16]" />
+              <Clock className="w-4 h-4" />
               <span>Agenda Litúrgica</span>
             </Link>
 
             <button
               onClick={() => setModalOpen(true)}
               type="button"
-              className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#16181B]/90 backdrop-blur-md text-white font-bold text-xs sm:text-sm uppercase tracking-wider border shadow-lg transition-all cursor-pointer group min-h-[44px] ${
+              className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[var(--brand-contrast-dark)]/90 backdrop-blur-md text-white font-bold text-xs sm:text-sm uppercase tracking-wider border shadow-lg transition-all cursor-pointer group min-h-[44px] ${
                 isLive
                   ? 'hover:bg-[#8B1E22]/60 border-[#D32F2F]'
                   : 'hover:bg-[#8B1E22]/40 border-[#C8A463]/50'
@@ -129,7 +137,13 @@ export function HomeHeroSection({
 
       {/* 2. FLOATING SCHEDULE CARD (St. Patrick's "Today's Schedule" — 3 Colunas Alabastro / Modo Escuro Nobre) */}
       <div className="relative z-20 max-w-[1240px] mx-auto px-4 sm:px-6 -mt-16 sm:-mt-20">
-        <div className="bg-[var(--dash-surface)] rounded-2xl border border-[#C8A463]/40 shadow-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#E8DFD3] dark:divide-[#2E353F] transition-colors duration-200">
+        <div
+          style={{
+            borderColor: `${liturgicalTheme.hex}95`,
+            boxShadow: `0 22px 45px -12px rgba(0,0,0,0.32), 0 0 0 1px ${liturgicalTheme.hexSoft}35`,
+          }}
+          className="bg-[var(--dash-surface)] rounded-2xl border-2 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#E8DFD3] dark:divide-[#2E353F] transition-colors duration-200"
+        >
           
           {/* Coluna 1: Celebração de Hoje */}
           <div className="flex flex-col justify-between space-y-3 md:pr-6">

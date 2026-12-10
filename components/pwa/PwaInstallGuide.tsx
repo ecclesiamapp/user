@@ -15,6 +15,7 @@ import {
   Info
 } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 import { PwaBenefitGrid } from './PwaBenefitGrid';
 import { IosInstallGuideCard } from './IosInstallGuideCard';
 
@@ -31,6 +32,7 @@ export function PwaInstallGuide() {
   const [isStandalone, setIsStandalone] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [appUrl, setAppUrl] = useState('https://catedraldecolatina.org.br/instalar');
+  const { theme: liturgicalTheme } = useLiturgicalContext();
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -153,7 +155,8 @@ export function PwaInstallGuide() {
                     variant="primary"
                     size="lg"
                     onClick={handleInstallClick}
-                    className="min-h-[48px] px-6 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold shadow-lg shadow-amber-500/20 text-sm w-full sm:w-auto"
+                    style={getLiturgicalButtonStyle(liturgicalTheme)}
+                    className="min-h-[48px] px-6 border hover:brightness-110 font-bold text-sm w-full sm:w-auto"
                     icon={<Download className="w-4 h-4" />}
                   >
                     Instalar Aplicativo

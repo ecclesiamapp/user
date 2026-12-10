@@ -49,6 +49,12 @@ const COLOR_FIELDS: ColorFieldMeta[] = [
     examplePlacement: 'Títulos de leituras e parágrafos principais',
   },
   {
+    key: 'contrast_dark',
+    label: 'Superfície de Contraste Escura',
+    usageDescription: 'Cor de fundo do cabeçalho, rodapé, hero e blocos escuros solenes do portal.',
+    examplePlacement: 'Header, rodapé, hero e banner Meu Espaço',
+  },
+  {
     key: 'action_pix',
     label: 'Cor de Ação / PIX Dízimo',
     usageDescription: 'Botão de contribuição espontânea do dízimo e canais de atendimento WhatsApp.',
@@ -75,7 +81,7 @@ export function BrandColorPaletteEditor({
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--dash-text-primary)] flex items-center gap-2">
             <Pipette className="w-4 h-4 text-[#FFA82A]" />
-            <span>Paleta Cromática Eclesial (6 Cores)</span>
+            <span>Paleta Cromática Eclesial (7 Cores)</span>
           </h3>
           <p className="text-xs text-[var(--dash-text-secondary)] mt-0.5">
             Personalize cada tom do portal do fiel. Clique no quadrado colorido para abrir o seletor ou cole o código hexadecimal.

@@ -2,7 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Smartphone } from 'lucide-react';
 import { ResolvedEventTheme } from '@/lib/events';
-import { ParishEmblem } from '@/components/brand/BrandContext';
+import { ParishEmblem, LiturgicalSeasonBadge } from '@/components/brand/BrandContext';
+import { FooterSocialLinks } from './FooterSocialLinks';
 
 interface CathedralFooterProps {
   parishName?: string;
@@ -37,7 +38,7 @@ export function CathedralFooter({
               borderColor: borderGold,
             }
           : {
-              backgroundColor: '#131313',
+              backgroundColor: 'var(--brand-contrast-dark-deep)',
               color: '#CFCAC4',
               borderColor: '#C8A463',
             }
@@ -70,6 +71,11 @@ export function CathedralFooter({
             <p className="text-xs leading-relaxed font-sans" style={{ color: textSubtle }}>
               Igreja-Mãe da {dioceseName}. Um lugar de acolhimento, oração comunitária e anúncio do Evangelho de Cristo.
             </p>
+            {!isThemed && (
+              <div className="pt-0.5">
+                <LiturgicalSeasonBadge compact />
+              </div>
+            )}
             <div className="text-xs space-y-1.5 pt-1 font-sans" style={{ color: textSubtle }}>
               <p className="flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: accentGold }} />
@@ -194,17 +200,6 @@ export function CathedralFooter({
             <ul className="space-y-2 text-xs">
               <li>
                 <a
-                  href="https://www.youtube.com/@catedraldecolatina"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:opacity-80 transition-opacity flex items-center gap-1.5"
-                >
-                  <span className="w-2 h-2 rounded-full bg-[#D32F2F]" />
-                  <span>YouTube Oficial (Missa ao Vivo)</span>
-                </a>
-              </li>
-              <li>
-                <a
                   href="https://diocesedecolatina.org.br"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -232,6 +227,8 @@ export function CathedralFooter({
                 </Link>
               </li>
             </ul>
+
+            <FooterSocialLinks accentColor={accentGold} borderColor={borderGold} />
           </div>
         </div>
 

@@ -8,6 +8,7 @@ export interface BrandColors {
   primary: string;
   primary_hover: string;
   secondary: string;
+  contrast_dark?: string;
   background: string;
   surface: string;
   text_primary: string;
@@ -25,6 +26,14 @@ export interface BrandLogos {
   negative_url: string;
   favicon_url: string;
   header_size?: 'default' | 'highlight';
+}
+
+export interface ParishSocialLinks {
+  instagram?: string;
+  youtube?: string;
+  facebook?: string;
+  tiktok?: string;
+  whatsapp?: string;
 }
 
 export type BrandPresetKey = 
@@ -48,6 +57,7 @@ export interface BrandIdentity {
   colors: BrandColors;
   fonts: BrandFonts;
   logos: BrandLogos;
+  social_links?: ParishSocialLinks;
   manual_pdf_url?: string;
   tagline?: string;
   updated_at?: string;
@@ -67,6 +77,7 @@ export const CANONICAL_BRAND_PRESETS: Record<BrandPresetKey, BrandPreset> = {
       primary: '#8B1E22',
       primary_hover: '#6E161A',
       secondary: '#FFA82A',
+      contrast_dark: '#3C0100',
       background: '#FBF9F5',
       surface: '#FFFFFF',
       text_primary: '#1A1D20',
@@ -87,6 +98,7 @@ export const CANONICAL_BRAND_PRESETS: Record<BrandPresetKey, BrandPreset> = {
       primary: '#1B365D',
       primary_hover: '#132644',
       secondary: '#C5A059',
+      contrast_dark: '#10203A',
       background: '#F9F8F5',
       surface: '#FFFFFF',
       text_primary: '#151D28',
@@ -107,6 +119,7 @@ export const CANONICAL_BRAND_PRESETS: Record<BrandPresetKey, BrandPreset> = {
       primary: '#214D37',
       primary_hover: '#163626',
       secondary: '#D8C3A5',
+      contrast_dark: '#122B1E',
       background: '#F7F8F5',
       surface: '#FFFFFF',
       text_primary: '#18241C',
@@ -127,6 +140,7 @@ export const CANONICAL_BRAND_PRESETS: Record<BrandPresetKey, BrandPreset> = {
       primary: '#721C24',
       primary_hover: '#541218',
       secondary: '#D4AF37',
+      contrast_dark: '#3C0100',
       background: '#FAFAF7',
       surface: '#FFFFFF',
       text_primary: '#201819',
@@ -147,6 +161,7 @@ export const CANONICAL_BRAND_PRESETS: Record<BrandPresetKey, BrandPreset> = {
       primary: '#B8860B',
       primary_hover: '#926A08',
       secondary: '#D4AF37',
+      contrast_dark: '#241C0E',
       background: '#FDFBF7',
       surface: '#FFFFFF',
       text_primary: '#231F14',
@@ -174,6 +189,7 @@ export const ECCLESIAM_APP_DEFAULT: BrandIdentity = {
     primary: '#8B1E22',
     primary_hover: '#6E161A',
     secondary: '#FFA82A',
+    contrast_dark: '#3C0100',
     background: '#FBF9F5',
     surface: '#FFFFFF',
     text_primary: '#1A1D20',
@@ -188,6 +204,13 @@ export const ECCLESIAM_APP_DEFAULT: BrandIdentity = {
     main_url: '',
     negative_url: '',
     favicon_url: '',
+  },
+  social_links: {
+    instagram: '',
+    youtube: 'https://www.youtube.com/@catedraldecolatina',
+    facebook: '',
+    tiktok: '',
+    whatsapp: '',
   },
   tagline: 'Diocese de Colatina • Espírito Santo',
   manual_pdf_url: '',
@@ -237,6 +260,18 @@ export async function getParishBrandIdentity(parishId: string = CATEDRAL_PARISH_
   } catch {
     return DEFAULT_BRAND_IDENTITY;
   }
+}
+
+/**
+ * Converte hex (#RRGGBB) em string "R, G, B" para uso em rgba(var(--...), alpha)
+ */
+export function hexToRgbString(hex: string | undefined | null, fallback = '60, 1, 0'): string {
+  const clean = (hex || '').replace('#', '').trim();
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return fallback;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return `${r}, ${g}, ${b}`;
 }
 
 /**

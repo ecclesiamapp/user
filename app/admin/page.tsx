@@ -2,36 +2,80 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { 
-  Calendar, 
-  Newspaper, 
+import {
+  Calendar,
+  Newspaper,
   Sparkles,
   Clock,
   CheckCircle2,
   Church,
-  Plus,
-  Inbox
+  Inbox,
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
-import { Card, CardHeader, CardTitle, Badge, Button } from '@/components/ui';
+import { Card, Badge, Button } from '@/components/ui';
 import { AdminPageSkeleton } from '@/components/admin/shared/AdminPageSkeleton';
+import type { MassSchedule } from '@/types';
+
+const WEEKDAYS_PT: MassSchedule['day_of_week'][] = [
+  'Domingo',
+  'Segunda-feira',
+  'Terça-feira',
+  'Quarta-feira',
+  'Quinta-feira',
+  'Sexta-feira',
+  'Sábado',
+];
+
+function getTodayWeekdayBrasilia(): MassSchedule['day_of_week'] {
+  const nowStr = new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' });
+  const dayIndex = new Date(nowStr).getDay();
+  return WEEKDAYS_PT[dayIndex] || 'Domingo';
+}
+
+const SCHEDULE_TYPE_LABELS: Record<MassSchedule['type'], string> = {
+  missa: 'Santa Missa',
+  confissao: 'Confissões',
+  adoracao: 'Adoração',
+  expediente: 'Expediente',
+  celebracao_palavra: 'Celebração da Palavra',
+};
 
 export default function AdminDashboardPage() {
   const [loadingMetrics, setLoadingMetrics] = useState<boolean>(true);
-  const [communityCount, setCommunityCount] = useState<number>(15);
-  const [secretariaCount, setSecretariaCount] = useState<number>(38);
+  const [communityCount, setCommunityCount] = useState<number>(0);
+  const [schedulesCount, setSchedulesCount] = useState<number>(0);
+  const [announcementsCount, setAnnouncementsCount] = useState<number>(0);
+  const [urgentAnnouncementsCount, setUrgentAnnouncementsCount] = useState<number>(0);
+  const [secretariaCount, setSecretariaCount] = useState<number>(0);
+  const [todaySchedules, setTodaySchedules] = useState<MassSchedule[]>([]);
   const [parishName, setParishName] = useState<string>('Catedral do Sagrado Coração de Jesus');
-  const [pixKey, setPixKey] = useState<string>('secretaria@catedral.org.br');
-  const [whatsapp, setWhatsapp] = useState<string>('(27) 99999-0000');
-
-  const supabase = createClient();
+  const [pixKey, setPixKey] = useState<string>('Não configurada');
+  const [whatsapp, setWhatsapp] = useState<string>('Não configurado');
 
   useEffect(() => {
+    const supabase = createClient();
+    const todayWeekday = getTodayWeekdayBrasilia();
+
     async function loadMetrics() {
       try {
-        const [communitiesRes, intentionsRes, parishesRes] = await Promise.all([
-          supabase.from('communities').select('*', { count: 'exact', head: true }),
+        const [
+          communitiesRes,
+          intentionsRes,
+          schedulesRes,
+          announcementsRes,
+          parishesRes,
+        ] = await Promise.all([
+          supabase.from('communities').select('*', { count: 'exact', head: true }).eq('is_active', true),
           supabase.from('mass_intentions').select('*', { count: 'exact', head: true }),
+          supabase
+            .from('mass_schedules')
+            .select('id, day_of_week, time, type, description, location_name, is_active')
+            .eq('is_active', true)
+            .order('time', { ascending: true }),
+          supabase
+            .from('announcements')
+            .select('id, is_urgent')
+            .eq('is_active', true),
           supabase.from('parishes').select('name, pix_key, whatsapp_number').limit(1),
         ]);
 
@@ -39,8 +83,24 @@ export default function AdminDashboardPage() {
           setCommunityCount(communitiesRes.count);
         }
 
-        if (intentionsRes.count !== null && intentionsRes.count !== undefined && intentionsRes.count > 0) {
+        if (intentionsRes.count !== null && intentionsRes.count !== undefined) {
           setSecretariaCount(intentionsRes.count);
+        }
+
+        if (schedulesRes.data) {
+          setSchedulesCount(schedulesRes.data.length);
+          setTodaySchedules(
+            (schedulesRes.data as MassSchedule[])
+              .filter((s) => s.day_of_week === todayWeekday)
+              .slice(0, 4)
+          );
+        }
+
+        if (announcementsRes.data) {
+          setAnnouncementsCount(announcementsRes.data.length);
+          setUrgentAnnouncementsCount(
+            announcementsRes.data.filter((a: { is_urgent?: boolean }) => Boolean(a.is_urgent)).length
+          );
         }
 
         if (parishesRes.data && parishesRes.data[0]) {
@@ -49,7 +109,7 @@ export default function AdminDashboardPage() {
           if (parishesRes.data[0].whatsapp_number) setWhatsapp(parishesRes.data[0].whatsapp_number);
         }
       } catch (err) {
-        console.warn('Erro ao carregar métricas:', err);
+        console.warn('Erro ao carregar métricas do dashboard:', err);
       } finally {
         setLoadingMetrics(false);
       }
@@ -107,10 +167,10 @@ export default function AdminDashboardPage() {
           <Card className="flex flex-col justify-between h-full group-hover:border-[var(--primary)] transition-colors cursor-pointer">
             <div>
               <div className="flex items-center justify-between text-[var(--dash-text-secondary)]">
-                <span className="text-xs font-semibold uppercase tracking-wider">Missas Semanais</span>
+                <span className="text-xs font-semibold uppercase tracking-wider">Horários Ativos</span>
                 <Calendar className="w-4 h-4 text-[var(--primary)]" />
               </div>
-              <p className="text-3xl font-extrabold mt-3 text-[var(--dash-text-primary)]">14</p>
+              <p className="text-3xl font-extrabold mt-3 text-[var(--dash-text-primary)]">{schedulesCount}</p>
             </div>
             <p className="text-xs text-emerald-600 mt-2 flex items-center gap-1 font-medium">
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -127,10 +187,12 @@ export default function AdminDashboardPage() {
                 <span className="text-xs font-semibold uppercase tracking-wider">Avisos e Notícias</span>
                 <Newspaper className="w-4 h-4 text-[var(--primary)]" />
               </div>
-              <p className="text-3xl font-extrabold mt-3 text-[var(--dash-text-primary)]">6</p>
+              <p className="text-3xl font-extrabold mt-3 text-[var(--dash-text-primary)]">{announcementsCount}</p>
             </div>
             <p className="text-xs text-[var(--dash-text-secondary)] mt-2">
-              2 avisos urgentes ativos
+              {urgentAnnouncementsCount > 0
+                ? `${urgentAnnouncementsCount} aviso(s) urgente(s) ativo(s)`
+                : 'Comunicados publicados no mural'}
             </p>
           </Card>
         </Link>
@@ -155,12 +217,12 @@ export default function AdminDashboardPage() {
 
       {/* Blocos de Ação Rápida */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Próximas Celebrações Cadastradas */}
+        {/* Próximas Celebrações Cadastradas Hoje */}
         <Card className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold flex items-center gap-2 text-[var(--dash-text-primary)]">
               <Clock className="w-4 h-4 text-[var(--primary)]" />
-              Horários de Hoje
+              Horários de Hoje ({getTodayWeekdayBrasilia()})
             </h2>
             <Link href="/admin/horarios" className="text-xs font-semibold text-[var(--primary)] hover:underline">
               Gerenciar todos
@@ -168,29 +230,32 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--dash-surface-secondary)] text-sm">
-              <div>
-                <span className="font-semibold text-[var(--dash-text-primary)]">07:00</span>
-                <p className="text-xs text-[var(--dash-text-secondary)]">Santa Missa na Catedral</p>
+            {todaySchedules.length > 0 ? (
+              todaySchedules.map((sched) => (
+                <div
+                  key={sched.id}
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--dash-surface-secondary)] text-sm gap-3"
+                >
+                  <div className="min-w-0">
+                    <span className="font-semibold text-[var(--dash-text-primary)]">{sched.time}</span>
+                    <p className="text-xs text-[var(--dash-text-secondary)] truncate">
+                      {sched.description || SCHEDULE_TYPE_LABELS[sched.type] || 'Celebração'}
+                      {sched.location_name ? ` • ${sched.location_name}` : ''}
+                    </p>
+                  </div>
+                  <Badge variant={sched.type === 'missa' ? 'active' : 'ceb'}>
+                    {SCHEDULE_TYPE_LABELS[sched.type] || 'Ativo'}
+                  </Badge>
+                </div>
+              ))
+            ) : (
+              <div className="p-4 rounded-xl bg-[var(--dash-surface-secondary)] text-xs text-[var(--dash-text-secondary)] flex items-center justify-between gap-3">
+                <span>Nenhum horário cadastrado especificamente para hoje.</span>
+                <Link href="/admin/horarios" className="font-bold text-[var(--primary)] hover:underline shrink-0">
+                  Cadastrar
+                </Link>
               </div>
-              <Badge variant="active">Confirmada</Badge>
-            </div>
-
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--dash-surface-secondary)] text-sm">
-              <div>
-                <span className="font-semibold text-[var(--dash-text-primary)]">15:00 às 17:00</span>
-                <p className="text-xs text-[var(--dash-text-secondary)]">Atendimento de Confissões</p>
-              </div>
-              <Badge variant="ceb">Secretaria / Pe. Pároco</Badge>
-            </div>
-
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--dash-surface-secondary)] text-sm">
-              <div>
-                <span className="font-semibold text-[var(--dash-text-primary)]">19:30</span>
-                <p className="text-xs text-[var(--dash-text-secondary)]">Santa Missa e Bênção do Santíssimo</p>
-              </div>
-              <Badge variant="active">Confirmada</Badge>
-            </div>
+            )}
           </div>
         </Card>
 
@@ -201,8 +266,8 @@ export default function AdminDashboardPage() {
               <Sparkles className="w-4 h-4 text-[var(--primary)]" />
               Identidade Visual & Theming
             </h2>
-            <Link href="/admin/configuracoes" className="text-xs font-semibold text-[var(--primary)] hover:underline">
-              Editar Cores
+            <Link href="/admin/marca" className="text-xs font-semibold text-[var(--primary)] hover:underline">
+              Editar Marca & Cores
             </Link>
           </div>
 

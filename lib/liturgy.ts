@@ -35,6 +35,9 @@ export interface NormalizedLiturgicalData {
 
 export interface LiturgicalColorTheme {
   color: LiturgicalColor;
+  shortName: string;
+  hex: string;
+  hexSoft: string;
   colorLabel: string;
   borderClass: string;
   bgGradientClass: string;
@@ -59,6 +62,9 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
   if (normalized.includes('verm') || normalized.includes('red')) {
     return {
       color: 'vermelho',
+      shortName: 'Vermelho',
+      hex: '#B91C1C',
+      hexSoft: '#F87171',
       colorLabel: 'Vermelho (Espírito Santo & Santos Mártires)',
       borderClass: 'border-red-300 dark:border-red-500/40 hover:border-red-400 dark:hover:border-red-500/60',
       bgGradientClass: 'bg-gradient-to-r from-red-50/90 via-[var(--dash-surface)] to-[var(--dash-surface)] dark:from-red-950/40 dark:via-[var(--dash-surface)] dark:to-[var(--dash-surface)]',
@@ -80,6 +86,9 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
   if (normalized.includes('rox') || normalized.includes('purple')) {
     return {
       color: 'roxo',
+      shortName: 'Roxo',
+      hex: '#7C3AED',
+      hexSoft: '#C084FC',
       colorLabel: 'Roxo (Conversão & Esperança no Senhor)',
       borderClass: 'border-purple-300 dark:border-purple-500/40 hover:border-purple-400 dark:hover:border-purple-500/60',
       bgGradientClass: 'bg-gradient-to-r from-purple-50/90 via-[var(--dash-surface)] to-[var(--dash-surface)] dark:from-purple-950/40 dark:via-[var(--dash-surface)] dark:to-[var(--dash-surface)]',
@@ -101,6 +110,9 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
   if (normalized.includes('bran') || normalized.includes('dour') || normalized.includes('white')) {
     return {
       color: 'branco',
+      shortName: 'Branco / Dourado',
+      hex: '#D4AF37',
+      hexSoft: '#FDE047',
       colorLabel: 'Branco / Dourado (Solenidade do Senhor & Festas)',
       borderClass: 'border-amber-300 dark:border-amber-500/40 hover:border-amber-400 dark:hover:border-amber-500/60',
       bgGradientClass: 'bg-gradient-to-r from-amber-50/90 via-[var(--dash-surface)] to-[var(--dash-surface)] dark:from-amber-950/40 dark:via-[var(--dash-surface)] dark:to-[var(--dash-surface)]',
@@ -122,6 +134,9 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
   if (normalized.includes('ros') || normalized.includes('pink')) {
     return {
       color: 'rosa',
+      shortName: 'Rosa',
+      hex: '#DB2777',
+      hexSoft: '#F472B6',
       colorLabel: 'Rosa (Alegria: Gaudete & Laetare)',
       borderClass: 'border-pink-300 dark:border-pink-500/40 hover:border-pink-400 dark:hover:border-pink-500/60',
       bgGradientClass: 'bg-gradient-to-r from-pink-50/90 via-[var(--dash-surface)] to-[var(--dash-surface)] dark:from-pink-950/40 dark:via-[var(--dash-surface)] dark:to-[var(--dash-surface)]',
@@ -143,6 +158,9 @@ export function getLiturgicalColorTheme(colorName: string = 'Verde'): Liturgical
   // Padrão: Verde (Tempo Comum)
   return {
     color: 'verde',
+    shortName: 'Verde',
+    hex: '#15803D',
+    hexSoft: '#4ADE80',
     colorLabel: 'Verde (Tempo Comum & Perseverança)',
     borderClass: 'border-emerald-300 dark:border-emerald-500/40 hover:border-emerald-400 dark:hover:border-emerald-500/60',
     bgGradientClass: 'bg-gradient-to-r from-emerald-50/90 via-[var(--dash-surface)] to-[var(--dash-surface)] dark:from-emerald-950/40 dark:via-[var(--dash-surface)] dark:to-[var(--dash-surface)]',

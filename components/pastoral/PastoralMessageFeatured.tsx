@@ -11,11 +11,12 @@ import {
   Crown,
   Share2,
   Check,
-  MessageCircle
+  MessageCircle,
 } from 'lucide-react';
 import { PastoralMessage } from '@/types';
-import { Card, Badge, Button } from '@/components/ui';
+import { Card } from '@/components/ui';
 import { fallbackFeaturedMessages } from '@/lib/pastoral-messages';
+import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 
 interface PastoralMessageFeaturedProps {
   message?: PastoralMessage | null;
@@ -23,16 +24,24 @@ interface PastoralMessageFeaturedProps {
 }
 
 export function PastoralMessageFeatured({ message, messages }: PastoralMessageFeaturedProps) {
-  const messageList: PastoralMessage[] =
+  const rawList: PastoralMessage[] =
     messages && messages.length > 0
       ? messages
       : message
-      ? [message]
-      : fallbackFeaturedMessages;
+        ? [message]
+        : fallbackFeaturedMessages;
+
+  // Ordena para que Carta do Bispo fique à esquerda (primeiro item) e Palavra do Pároco à direita
+  const messageList = [...rawList].sort((a, b) => {
+    if (a.author_type === 'bispo' && b.author_type !== 'bispo') return -1;
+    if (a.author_type !== 'bispo' && b.author_type === 'bispo') return 1;
+    return 0;
+  });
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const { theme: liturgicalTheme } = useLiturgicalContext();
 
   const current = messageList[activeIndex] || messageList[0];
   const isBispo = current.author_type === 'bispo';
@@ -42,18 +51,20 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
   };
 
   const handleShareWhatsApp = () => {
-    const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://catedraldecolatina.org.br';
+    const baseUrl =
+      typeof window !== 'undefined' ? window.location.origin : 'https://catedraldecolatina.org.br';
     const text = encodeURIComponent(
       `🕊️ *${current.title}*\n` +
-      `✍️ *${current.author_name}* (${current.author_title})\n\n` +
-      `${current.subtitle ? `_«${current.subtitle}»_\n\n` : ''}` +
-      `Leia a mensagem completa no portal da Catedral:\n${baseUrl}/mensagens/${current.slug}`
+        `✍️ *${current.author_name}* (${current.author_title})\n\n` +
+        `${current.subtitle ? `_«${current.subtitle}»_\n\n` : ''}` +
+        `Leia a mensagem completa no portal da Catedral:\n${baseUrl}/mensagens/${current.slug}`
     );
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
   const handleCopyLink = () => {
-    const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://catedraldecolatina.org.br';
+    const baseUrl =
+      typeof window !== 'undefined' ? window.location.origin : 'https://catedraldecolatina.org.br';
     const url = `${baseUrl}/mensagens/${current.slug}`;
     navigator.clipboard.writeText(url);
     setCopied(true);
@@ -87,7 +98,7 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
         </Link>
       </div>
 
-      {/* Seletor de Autor / Carta quando houver múltiplas mensagens */}
+      {/* Seletor de Autor / Carta (Bispo à esquerda, Pároco à direita) */}
       {messageList.length > 1 && (
         <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] shadow-2xs">
           {messageList.map((msg, idx) => {
@@ -97,6 +108,7 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
             return (
               <button
                 key={msg.id}
+                type="button"
                 onClick={() => setActiveIndex(idx)}
                 className={`flex-1 min-w-[200px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] cursor-pointer text-left ${
                   isSelected
@@ -111,6 +123,8 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
                       src={msg.author_photo_url}
                       alt={msg.author_name}
                       onError={() => markImageFailed(msg.id)}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   ) : (
@@ -124,7 +138,11 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
                   <span className="block truncate">
                     {isMsgBispo ? 'Carta do Bispo' : 'Palavra do Pároco'}
                   </span>
-                  <span className={`block text-[10px] font-normal truncate ${isSelected ? 'text-amber-200' : 'text-[var(--dash-text-muted)]'}`}>
+                  <span
+                    className={`block text-[10px] font-normal truncate ${
+                      isSelected ? 'text-amber-200' : 'text-[var(--dash-text-muted)]'
+                    }`}
+                  >
                     {msg.author_name}
                   </span>
                 </div>
@@ -204,13 +222,15 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
             <div className="pt-2 flex flex-wrap items-center gap-2.5">
               <Link
                 href={`/mensagens/${current.slug}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#8B1E22] hover:bg-[#721C24] text-white transition-colors shadow-2xs min-h-[44px]"
+                style={getLiturgicalButtonStyle(liturgicalTheme)}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-bold hover:brightness-110 transition-all shadow-2xs min-h-[44px]"
               >
                 <BookOpen className="w-4 h-4" />
                 <span>Ler Mensagem Completa</span>
               </Link>
 
               <button
+                type="button"
                 onClick={handleShareWhatsApp}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-2xs min-h-[44px] cursor-pointer"
                 title="Compartilhar no WhatsApp"
@@ -220,6 +240,7 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
               </button>
 
               <button
+                type="button"
                 onClick={handleCopyLink}
                 className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium bg-[var(--dash-bg)] hover:bg-[var(--dash-surface)] border border-[var(--dash-border)] text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)] transition-colors min-h-[44px] cursor-pointer"
                 title="Copiar link da mensagem"

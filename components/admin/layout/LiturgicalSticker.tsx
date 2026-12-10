@@ -54,7 +54,7 @@ export function LiturgicalSticker() {
       onMouseLeave={() => setShowTooltip(false)}
     >
       <div
-        className={`px-3 py-1 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5 border shadow-sm transition-all cursor-pointer select-none ${style.pill}`}
+        className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold tracking-wide flex items-center gap-1.5 border shadow-sm transition-all cursor-pointer select-none whitespace-nowrap ${style.pill}`}
       >
         <span className={`w-2 h-2 rounded-full animate-pulse shrink-0 ${style.dot}`} />
         <span>{liturgy.tempoLiturgico}</span>

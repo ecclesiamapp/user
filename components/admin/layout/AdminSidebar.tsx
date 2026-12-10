@@ -28,6 +28,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useAdminAppearance } from '@/components/admin/context/AdminAppearanceContext';
 import { useAdminCommunity } from '@/components/admin/context/AdminCommunityContext';
+import { ParishEmblem } from '@/components/brand/BrandContext';
 import { AdminSidebarFooter } from './AdminSidebarFooter';
 
 interface NavGroup {
@@ -271,9 +272,12 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
         ) : (
           <div className="p-4 sm:p-5 border-b border-[#262A30] flex items-center justify-between bg-[#131417]">
             <Link href="/admin" className="flex items-center gap-3 group text-decoration-none overflow-hidden">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8B1E22] via-[#5E1417] to-[#2D1A16] border border-[#C8A463]/50 flex items-center justify-center text-[#FFCC36] shadow-md group-hover:border-[#FFCC36] transition-colors shrink-0">
-                <span className="font-serif text-xl font-bold leading-none select-none">✝</span>
-              </div>
+              <ParishEmblem
+                alt={parishDisplayTitle}
+                variant="drawer"
+                fallbackBoxClassName="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8B1E22] via-[#5E1417] to-[#2D1A16] border border-[#C8A463]/50 flex items-center justify-center text-[#FFCC36] shadow-md group-hover:border-[#FFCC36] transition-colors shrink-0"
+                fallbackTextClassName="font-serif text-xl font-bold leading-none select-none"
+              />
               <div className="overflow-hidden">
                 <h2
                   title={parishDisplayTitle}

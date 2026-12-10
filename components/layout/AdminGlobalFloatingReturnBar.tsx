@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ShieldCheck, ArrowRight, X, ChevronUp, ChevronDown, UserCheck } from 'lucide-react';
 import { useAdminSession } from '@/lib/hooks/useAdminSession';
+import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 
 const ROLE_LABELS: Record<string, string> = {
   superadmin: 'Super Administrador',
@@ -22,6 +23,7 @@ export function AdminGlobalFloatingReturnBar() {
   const { hasAdminSession, adminUser, clearAdminSession } = useAdminSession();
   const [isMinimized, setIsMinimized] = useState<boolean>(false);
   const [isDismissed, setIsDismissed] = useState<boolean>(false);
+  const { theme: liturgicalTheme } = useLiturgicalContext();
 
   // Não renderizar se estiver dentro de qualquer rota do dashboard administrativo
   if (pathname.startsWith('/admin')) {
@@ -117,10 +119,11 @@ export function AdminGlobalFloatingReturnBar() {
         <div className="flex items-center gap-2">
           <Link
             href={targetAdminRoute}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FFA82A] via-[#FFCC36] to-[#FFA82A] hover:brightness-105 text-[#2D1A16] text-xs font-extrabold uppercase tracking-wider transition-all shadow-md shadow-[#FFA82A]/20 cursor-pointer min-h-[44px]"
+            style={getLiturgicalButtonStyle(liturgicalTheme)}
+            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border hover:brightness-110 text-xs font-extrabold uppercase tracking-wider transition-all shadow-md cursor-pointer min-h-[44px]"
           >
-            <span>↩️ Voltar ao Dashboard</span>
-            <ArrowRight className="w-4 h-4 text-[#2D1A16]" />
+            <span>Voltar ao Dashboard</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
 
           <button

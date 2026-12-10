@@ -66,35 +66,36 @@ export function AdminTopBar({ onOpenMobileMenu }: AdminTopBarProps) {
   const Icon = currentRoute.icon;
 
   return (
-    <header className="sticky top-0 z-30 bg-[var(--dash-surface)]/95 backdrop-blur-md border-b border-[var(--dash-border)] px-4 sm:px-8 py-3 flex items-center justify-between">
-      {/* Lado Esquerdo: Botão Mobile + Breadcrumb Inteligente */}
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={onOpenMobileMenu}
-          className="md:hidden p-2 rounded-xl text-[var(--dash-text-muted)] hover:text-[var(--dash-text-primary)] hover:bg-[var(--dash-surface-secondary)] min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-          aria-label="Abrir menu de navegação"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
+    <header className="sticky top-0 z-30 bg-[var(--dash-surface)]/95 backdrop-blur-md border-b border-[var(--dash-border)] px-3 sm:px-8 py-2.5 sm:py-3 flex flex-col gap-2">
+      <div className="flex items-center justify-between gap-2">
+        {/* Lado Esquerdo: Botão Mobile + Breadcrumb Inteligente */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <button
+            type="button"
+            onClick={onOpenMobileMenu}
+            className="md:hidden p-2 rounded-xl text-[var(--dash-text-muted)] hover:text-[var(--dash-text-primary)] hover:bg-[var(--dash-surface-secondary)] min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer shrink-0"
+            aria-label="Abrir menu de navegação"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
 
-        <div className="flex items-center gap-2.5">
-          <div className="hidden sm:flex w-8 h-8 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] items-center justify-center font-bold">
-            <Icon className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--dash-text-muted)] hidden sm:block">
-              {currentRoute.category}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="hidden sm:flex w-8 h-8 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] items-center justify-center font-bold shrink-0">
+              <Icon className="w-4 h-4" />
             </div>
-            <h1 className="text-sm sm:text-base font-bold text-[var(--dash-text-primary)] leading-tight">
-              {currentRoute.title}
-            </h1>
+            <div className="min-w-0">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--dash-text-muted)] hidden sm:block truncate">
+                {currentRoute.category}
+              </div>
+              <h1 className="text-sm sm:text-base font-bold text-[var(--dash-text-primary)] leading-tight truncate">
+                {currentRoute.title}
+              </h1>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Lado Direito: Ações Rápidas & Multi-Comunidades Tenant Switcher */}
-      <div className="flex items-center gap-2 sm:gap-3">
+        {/* Lado Direito: Ações Rápidas & Multi-Comunidades Tenant Switcher */}
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
         {isSuperadminRoute ? (
           <>
             {/* Atalho para alternar para a visão paroquial da paróquia ativa */}
@@ -120,8 +121,10 @@ export function AdminTopBar({ onOpenMobileMenu }: AdminTopBarProps) {
           </>
         ) : (
           <>
-            {/* Seletor de Contexto Multi-Comunidades */}
-            <AdminCommunitySwitcher />
+            {/* Seletor de Contexto Multi-Comunidades (inline em >= sm) */}
+            <div className="hidden sm:block">
+              <AdminCommunitySwitcher />
+            </div>
 
             {/* Sticker Litúrgico Solene */}
             <LiturgicalSticker />
@@ -171,11 +174,27 @@ export function AdminTopBar({ onOpenMobileMenu }: AdminTopBarProps) {
           onClick={logout}
           title="Encerrar sessão e sair"
           aria-label="Encerrar sessão"
-          className="p-2 rounded-xl border border-[var(--dash-border)] text-[var(--dash-text-muted)] hover:text-rose-500 hover:border-rose-500/30 hover:bg-rose-500/10 transition-colors min-h-[38px] min-w-[38px] flex items-center justify-center cursor-pointer"
+          className="p-2 rounded-xl border border-[var(--dash-border)] text-[var(--dash-text-muted)] hover:text-rose-500 hover:border-rose-500/30 hover:bg-rose-500/10 transition-colors min-h-[38px] min-w-[38px] flex items-center justify-center cursor-pointer shrink-0"
         >
           <LogOut className="w-4 h-4" />
         </button>
+        </div>
       </div>
+
+      {/* Linha 2 Mobile: Seletor de Comunidade sem espremer o cabeçalho */}
+      {!isSuperadminRoute && (
+        <div className="sm:hidden pt-1.5 border-t border-[var(--dash-border)]/60 flex items-center justify-between gap-2">
+          <AdminCommunitySwitcher />
+          <Link
+            href="/"
+            target="_blank"
+            className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--primary)] text-white text-[11px] font-semibold min-h-[34px]"
+          >
+            <span>Portal</span>
+            <ExternalLink className="w-3 h-3" />
+          </Link>
+        </div>
+      )}
     </header>
   );
 }

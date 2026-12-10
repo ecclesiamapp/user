@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Community } from '@/types';
 import { getCommunitySlug } from '@/lib/communities';
+import { useLiturgicalContext } from '@/components/brand/BrandContext';
 
 interface CommunitiesMapProps {
   communities: Community[];
@@ -29,6 +30,7 @@ export function CommunitiesMap({
   selectedCommunityId,
   onSelectCommunity
 }: CommunitiesMapProps) {
+  const { theme: liturgicalTheme } = useLiturgicalContext();
   const [activeId, setActiveId] = useState<string>(
     selectedCommunityId || communities.find((c) => c.is_headquarters)?.id || communities[0]?.id || ''
   );
@@ -184,7 +186,10 @@ export function CommunitiesMap({
                 >
                   {/* Pulso de destaque se selecionado */}
                   {isSelected && (
-                    <span className="absolute -inset-2 rounded-full bg-[#FFA82A] animate-ping opacity-70 pointer-events-none" />
+                    <span
+                      style={{ backgroundColor: liturgicalTheme.hexSoft }}
+                      className="absolute -inset-2 rounded-full animate-ping opacity-75 pointer-events-none"
+                    />
                   )}
 
                   <div

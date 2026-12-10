@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Smartphone, Download, X, Share2, PlusSquare, Info } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -15,6 +16,7 @@ export function PwaInstallPrompt() {
   const [isVisible, setIsVisible] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [showIOSInstructions, setShowIOSInstructions] = useState(false);
+  const { theme: liturgicalTheme } = useLiturgicalContext();
 
   useEffect(() => {
     // Verificar se o usuário já dispensou nos últimos 7 dias
@@ -78,10 +80,20 @@ export function PwaInstallPrompt() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-40 animate-in slide-in-from-bottom-5 duration-300">
-      <div className="p-4 rounded-2xl bg-[var(--dash-surface)] border border-amber-500/40 shadow-2xl backdrop-blur-md space-y-3">
+      <div
+        style={{ borderColor: `${liturgicalTheme.hexSoft}65` }}
+        className="p-4 rounded-2xl bg-[var(--dash-surface)] border shadow-2xl backdrop-blur-md space-y-3"
+      >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-800 to-red-950 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
+            <div
+              style={{
+                background: `linear-gradient(135deg, ${liturgicalTheme.hex}, ${liturgicalTheme.hexSoft})`,
+                borderColor: `${liturgicalTheme.hexSoft}60`,
+                color: liturgicalTheme.color === 'branco' ? '#2D1A16' : '#FAF6F0',
+              }}
+              className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 shadow-sm"
+            >
               <Smartphone className="w-5 h-5" />
             </div>
             <div>
@@ -136,7 +148,8 @@ export function PwaInstallPrompt() {
               variant="primary"
               size="sm"
               onClick={handleInstallClick}
-              className="text-xs flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold border-amber-500"
+              style={getLiturgicalButtonStyle(liturgicalTheme)}
+              className="text-xs flex-1 font-bold border hover:brightness-110"
               icon={<Download className="w-3.5 h-3.5" />}
             >
               Instalar Atalho

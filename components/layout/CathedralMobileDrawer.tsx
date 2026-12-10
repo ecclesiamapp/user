@@ -22,7 +22,7 @@ import {
 import { ResolvedEventTheme } from '@/lib/events';
 import { isPhaseActive } from '@/lib/release-config';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
-import { ParishEmblem } from '@/components/brand/BrandContext';
+import { ParishEmblem, LiturgicalSeasonBadge } from '@/components/brand/BrandContext';
 
 interface CathedralMobileDrawerProps {
   isOpen: boolean;
@@ -52,8 +52,8 @@ export function CathedralMobileDrawer({
   if (!isOpen) return null;
 
   const t = themeOverride;
-  const drawerBg = t ? t.pageBg : '#0E1012';
-  const surfaceBg = t ? t.surfaceBg : '#1B1E22';
+  const drawerBg = t ? t.pageBg : 'var(--brand-contrast-dark)';
+  const surfaceBg = t ? t.surfaceBg : 'var(--brand-contrast-dark-deep)';
   const borderCol = t ? t.borderSubtle : '#22262B';
   const primaryCol = t ? t.primary : '#8B1E22';
   const accentCol = t ? t.secondary : '#FFCC36';
@@ -108,6 +108,12 @@ export function CathedralMobileDrawer({
               <X className="w-5 h-5" />
             </button>
           </div>
+
+          {!themeOverride && (
+            <div className="pt-1">
+              <LiturgicalSeasonBadge compact />
+            </div>
+          )}
 
           {hasAdminSession && (
             <Link

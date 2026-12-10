@@ -20,7 +20,7 @@ export function DizimoHero({
   };
 
   return (
-    <section className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#16181B] via-[#2D1215] to-[#16181B] text-white p-6 sm:p-12 border border-[#C8A463]/40 shadow-2xl">
+    <section className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[var(--brand-contrast-dark-deep)] via-[var(--brand-contrast-dark)] to-[var(--brand-contrast-dark-deep)] text-white p-6 sm:p-12 border border-[#C8A463]/40 shadow-2xl">
       {/* Background Decorativo Litúrgico */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#8B1E22]/25 via-transparent to-transparent pointer-events-none" />
 

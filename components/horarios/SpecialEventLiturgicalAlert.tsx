@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Calendar, ChevronRight, Sparkles } from 'lucide-react';
 import { ParishSpecialEvent } from '@/types';
 import { getEventTheme, formatEventDateRange } from '@/lib/events';
+import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 
 interface SpecialEventLiturgicalAlertProps {
   event: ParishSpecialEvent;
@@ -13,6 +14,7 @@ interface SpecialEventLiturgicalAlertProps {
 export function SpecialEventLiturgicalAlert({ event }: SpecialEventLiturgicalAlertProps) {
   const theme = getEventTheme(event);
   const dates = formatEventDateRange(event.start_date, event.end_date);
+  const { theme: liturgicalTheme } = useLiturgicalContext();
 
   const primaryColor = theme.primary || '#1E3A8A';
   const secondaryColor = theme.secondary || '#38BDF8';
@@ -84,11 +86,8 @@ export function SpecialEventLiturgicalAlert({ event }: SpecialEventLiturgicalAle
         <div className="shrink-0 flex items-center">
           <Link
             href={`/programacao/${event.slug}`}
-            className="w-full md:w-auto min-h-[44px] px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider text-slate-950 flex items-center justify-center gap-2 shadow-lg hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
-            style={{
-              backgroundColor: secondaryColor,
-              boxShadow: `0 4px 16px 0 ${secondaryColor}60`
-            }}
+            className="w-full md:w-auto min-h-[44px] px-5 py-2.5 rounded-xl border font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+            style={getLiturgicalButtonStyle(liturgicalTheme)}
           >
             <span>Ver Grade da Festa</span>
             <ChevronRight className="w-4 h-4" />

@@ -360,42 +360,15 @@ export default function AdminMarcaPage() {
         )}
 
         {activeTab === 'logos' && (
-          <div className="space-y-4">
-            <BrandLogoUploader
-              logos={identity.logos}
-              onChangeLogo={handleChangeLogo}
-              parishId={CATEDRAL_PARISH_ID}
-            />
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)]">
-              <p className="text-xs text-[var(--dash-text-secondary)]">
-                {isDirty
-                  ? 'Alterações pendentes: clique ao lado para publicar os brasões no portal público.'
-                  : 'Todos os brasões atuais já estão publicados no portal.'}
-              </p>
-              <button
-                type="button"
-                onClick={handleSave}
-                disabled={isSaving}
-                className={`px-5 py-2.5 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0 min-h-[44px] ${
-                  isDirty
-                    ? 'bg-gradient-to-r from-[#8B1E22] to-[#6E161A] text-white hover:opacity-95 ring-2 ring-[#FFA82A]/60'
-                    : 'bg-emerald-600 text-white hover:bg-emerald-500'
-                }`}
-              >
-                {isSaving ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Publicando...</span>
-                  </>
-                ) : (
-                  <>
-                    <Save className="w-4 h-4" />
-                    <span>{isDirty ? 'Salvar & Publicar Logos no Portal' : 'Publicado no Portal'}</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
+          <BrandLogoUploader
+            logos={identity.logos}
+            onChangeLogo={handleChangeLogo}
+            parishId={CATEDRAL_PARISH_ID}
+            parishName="Catedral Sagrado Coração de Jesus"
+            onSave={handleSave}
+            isSaving={isSaving}
+            isDirty={isDirty}
+          />
         )}
 
         {activeTab === 'preview' && (

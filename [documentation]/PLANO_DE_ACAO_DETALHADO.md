@@ -224,6 +224,19 @@
 - [x] **TASK-77:** [Item 01] Criar página dedicada `/folhetos` (`app/folhetos/page.tsx`) para os folhetos *«Sou do Sagrado Missa»* (próximo domingo + edições anteriores) e atualizar os links do menu principal. *(~25 a 35 min)*
 - [x] **TASK-78:** [Item 05 — Opcional] Decidir e implementar (se aprovado pelo dev) barra de progresso superior fina (`2px`) não bloqueante para transição entre rotas. *(~10 a 15 min)*
 
+---
+
+## 🎯 FASE 16: Experiência Guiada de Marca, Cor Litúrgica Sutil, Performance Mobile & Go-Live
+* **Objetivo:** Simplificar a instalação de logomarcas no Admin, reforçar a leitura intuitiva do tempo litúrgico no Design System, auditar desempenho em aparelhos antigos/internet lenta, aferir prontidão do painel Main Admin para o Go-Live e integrar redes sociais no rodapé/admin.
+
+### Tarefas Técnicas & Entregas:
+- [x] **TASK-79:** [Item 01] Criar sistema guiado (Wizard passo-a-passo) para o usuário instalar as logomarcas no `/admin/marca`, substituindo o fluxo complexo atual por instruções claras, preview em tempo real (cabeçalho/rodapé/favicon) e prevenção de erros. *(~45 a 60 min)*
+- [x] **TASK-80:** [Item 02] Auditar o Design System do portal para inserir elementos sutis e eficientes da cor litúrgica atual (`lib/liturgy.ts`), garantindo que o fiel reconheça intuitivamente o tempo litúrgico (preservando `themeOverride` de festas). *(~40 a 55 min)*
+- [x] **TASK-81:** [Item 03] Fazer auditoria técnica no código para aferir desempenho em celulares antigos/de entrada e internet lenta (bundle JS, hidratação, lazy loading, imagens/fontes e árvore DOM). *(~45 a 60 min)*
+- [x] **TASK-82:** [Item 04] Aferir a situação do painel Main Admin (`/admin` e sub-rotas) para validar se todos os fluxos operacionais estão funcionais e prontos para o Go-Live. *(~45 a 60 min)*
+- [x] **TASK-83:** [Item 05] Adicionar ao rodapé (`CathedralFooter`) as redes sociais da paróquia, com seção dedicada no painel Admin e persistência no Supabase para gerenciá-las. *(~35 a 45 min)*
+
+
 
 
 

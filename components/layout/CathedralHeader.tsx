@@ -21,7 +21,7 @@ import { usePersistentFontScale } from '@/lib/hooks/usePersistentFontScale';
 import { ResolvedEventTheme } from '@/lib/events';
 import { isPhaseActive } from '@/lib/release-config';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
-import { ParishEmblem } from '@/components/brand/BrandContext';
+import { ParishEmblem, useLiturgicalContext } from '@/components/brand/BrandContext';
 import { CathedralMobileDrawer } from './CathedralMobileDrawer';
 
 interface CathedralHeaderProps {
@@ -45,6 +45,7 @@ export function CathedralHeader({
   const { fontSizeLevel, handleFontSizeChange } = usePersistentFontScale();
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { hasAdminSession } = useAdminSession();
+  const { season, theme: liturgicalTheme } = useLiturgicalContext();
 
   // Consulta status real de transmissão ao vivo no YouTube da Catedral
   useEffect(() => {
@@ -95,7 +96,7 @@ export function CathedralHeader({
 
   const t = themeOverride;
   const headerVars = {
-    '--hdr-bg': t ? `rgba(${t.pageBgRgb}, 0.95)` : 'rgba(22, 24, 27, 0.95)',
+    '--hdr-bg': t ? `rgba(${t.pageBgRgb}, 0.95)` : 'rgba(var(--brand-contrast-dark-rgb), 0.96)',
     '--hdr-border': t ? `${t.secondary}40` : 'rgba(200, 164, 99, 0.25)',
     '--hdr-emblem-bg': t
       ? `linear-gradient(135deg, ${t.primary}, ${t.surfaceBg}, ${t.pageBg})`
@@ -104,7 +105,7 @@ export function CathedralHeader({
     '--hdr-accent': t ? t.secondary : '#FFCC36',
     '--hdr-gold-muted': t ? `${t.secondary}CC` : '#C8A463',
     '--hdr-nav-text': t ? t.textSecondary : '#EAE3D9',
-    '--hdr-dropdown-bg': t ? `rgba(${t.pageBgRgb}, 0.98)` : 'rgba(22, 24, 27, 0.98)',
+    '--hdr-dropdown-bg': t ? `rgba(${t.pageBgRgb}, 0.98)` : 'rgba(var(--brand-contrast-dark-rgb), 0.98)',
     '--hdr-item-hover': t ? `${t.primary}55` : 'rgba(139, 30, 34, 0.30)',
     '--hdr-live-bg': t ? `${t.primary}55` : 'rgba(139, 30, 34, 0.30)',
     '--hdr-live-border': t ? `${t.secondary}66` : 'rgba(211, 47, 47, 0.60)',
@@ -153,6 +154,17 @@ export function CathedralHeader({
         }}
         className="sticky top-0 z-40 w-full backdrop-blur-md border-b transition-all select-none"
       >
+        {/* Fio Litúrgico Sutil no topo do cabeçalho */}
+        {!themeOverride && (
+          <div
+            aria-hidden="true"
+            className="h-[3px] w-full"
+            style={{
+              background: `linear-gradient(90deg, transparent 0%, ${liturgicalTheme.hex} 20%, ${liturgicalTheme.hexSoft} 50%, ${liturgicalTheme.hex} 80%, transparent 100%)`,
+            }}
+            title={`${season} • Cor Litúrgica: ${liturgicalTheme.shortName}`}
+          />
+        )}
         {/* CONTAINER COM A MÉTRICA EXATA DO SITE: max-w-[1240px] mx-auto px-3 sm:px-4 xl:px-6 */}
         <div className="max-w-[1240px] mx-auto px-3 sm:px-4 xl:px-6 h-20 flex items-center justify-between gap-2 xl:gap-4 relative">
           
@@ -203,6 +215,16 @@ export function CathedralHeader({
                 aria-expanded={activeMenu === 'liturgia'}
               >
                 <span>Liturgia</span>
+                {!themeOverride && (
+                  <span
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    style={{
+                      backgroundColor: liturgicalTheme.hexSoft,
+                      boxShadow: `0 0 6px ${liturgicalTheme.hexSoft}`,
+                    }}
+                    title={`${season} • Cor Litúrgica: ${liturgicalTheme.shortName}`}
+                  />
+                )}
                 <ChevronDown
                   style={{ color: activeMenu === 'liturgia' ? 'var(--hdr-accent)' : 'var(--hdr-gold-muted)' }}
                   className={`w-3 h-3 xl:w-3.5 xl:h-3.5 transition-transform duration-200 ${activeMenu === 'liturgia' ? 'rotate-180' : ''}`}
@@ -223,9 +245,18 @@ export function CathedralHeader({
                     <span style={{ color: 'var(--hdr-gold-muted)' }} className="text-[10px] uppercase tracking-wider font-bold block">
                       Vida Comunitária & Oração
                     </span>
-                    <span className="text-xs text-[#FAF6F0]/85 font-serif">
+                    <span className="text-xs text-[#FAF6F0]/85 font-serif block">
                       Santas Missas & Sacramentos
                     </span>
+                    {!themeOverride && (
+                      <span className="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#FAF6F0]/90">
+                        <span
+                          className="w-2 h-2 rounded-full shrink-0"
+                          style={{ backgroundColor: liturgicalTheme.hexSoft, boxShadow: `0 0 6px ${liturgicalTheme.hexSoft}` }}
+                        />
+                        <span>{season} • Cor {liturgicalTheme.shortName}</span>
+                      </span>
+                    )}
                   </div>
 
                   {LITURGIA_ITEMS.map((item) => {

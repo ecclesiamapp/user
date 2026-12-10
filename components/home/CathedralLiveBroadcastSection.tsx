@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Clock,
   Video,
+  Play,
 } from 'lucide-react';
 import { YouTubeLiveItem, YouTubeLiveResponse } from '@/app/api/youtube/latest-live/route';
 
@@ -53,6 +54,7 @@ export function CathedralLiveBroadcastSection({
   const [recentVideos, setRecentVideos] = useState<YouTubeLiveItem[]>(DEFAULT_RECENT);
   const [isLiveNow, setIsLiveNow] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isPlayerActive, setIsPlayerActive] = useState(false);
 
   useEffect(() => {
     async function loadLatestBroadcast() {
@@ -80,7 +82,7 @@ export function CathedralLiveBroadcastSection({
 
   return (
     <section id="transmissao" className="w-full">
-      <div className="bg-[#16181B] rounded-3xl border border-[#C8A463]/40 shadow-2xl overflow-hidden p-6 sm:p-8 text-white relative">
+      <div className="bg-[var(--brand-contrast-dark)] rounded-3xl border border-[#C8A463]/40 shadow-2xl overflow-hidden p-6 sm:p-8 text-white relative">
         {/* Detalhe de fundo dourado sutil */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFA82A]/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -98,7 +100,7 @@ export function CathedralLiveBroadcastSection({
                   <span>Transmissão Oficial Ao Vivo</span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-2 text-[#FFCC36] bg-[#22252A] border-[#C8A463]/40 px-2 py-0.5 rounded-full">
+                <div className="inline-flex items-center gap-2 text-[#FFCC36] bg-[var(--brand-contrast-dark-deep)] border-[#C8A463]/40 px-2 py-0.5 rounded-full">
                   <Video className="w-3.5 h-3.5 text-[#FFA82A]" />
                   <span>Última Santa Missa Transmitida</span>
                 </div>
@@ -136,15 +138,42 @@ export function CathedralLiveBroadcastSection({
           </div>
         </div>
 
-        {/* Player de Vídeo em Destaque 16:9 da Catedral de Colatina */}
+        {/* Player de Vídeo em Destaque 16:9 da Catedral (Fachada leve até o clique para economizar 3G/4G) */}
         <div className="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#C8A463]/30 shadow-2xl bg-black">
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?autoplay=0&rel=0&modestbranding=1&enablejsapi=1`}
-            title={activeVideo.title}
-            className="w-full h-full border-0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
+          {isPlayerActive ? (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`}
+              title={activeVideo.title}
+              className="w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setIsPlayerActive(true)}
+              aria-label={`Reproduzir vídeo: ${activeVideo.title}`}
+              className="group relative w-full h-full flex items-center justify-center cursor-pointer focus:outline-none"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`https://i.ytimg.com/vi/${activeVideo.id}/hqdefault.jpg`}
+                alt={activeVideo.title}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-[1.02] transition-all duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20" />
+              <div className="relative z-10 flex flex-col items-center gap-3 px-4">
+                <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#8B1E22]/90 border-2 border-[#FFCC36] text-[#FFCC36] flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                  <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" />
+                </span>
+                <span className="px-3.5 py-1.5 rounded-full bg-black/75 border border-[#C8A463]/40 text-[#FAF6F0] text-xs font-bold tracking-wide">
+                  Toque para assistir à celebração
+                </span>
+              </div>
+            </button>
+          )}
         </div>
 
         {/* Barra de Seleção Dinâmica de Transmissões Recentes da Catedral */}
@@ -158,7 +187,10 @@ export function CathedralLiveBroadcastSection({
             {recentVideos.map((video) => (
               <button
                 key={video.id}
-                onClick={() => setActiveVideo(video)}
+                onClick={() => {
+                  setActiveVideo(video);
+                  setIsPlayerActive(true);
+                }}
                 type="button"
                 className={`px-3.5 py-2 rounded-xl font-bold font-sans transition-all cursor-pointer flex items-center gap-2 ${
                   activeVideo.id === video.id
