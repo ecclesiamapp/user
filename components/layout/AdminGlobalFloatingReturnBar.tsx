@@ -43,7 +43,7 @@ export function AdminGlobalFloatingReturnBar() {
   // Modo Minimizado: Apenas um Pill Flutuante Compacto
   if (isMinimized) {
     return (
-      <div className="fixed bottom-4 right-4 z-50 print:hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="fixed bottom-4 right-4 z-40 print:hidden animate-in fade-in zoom-in-95 duration-200">
         <button
           type="button"
           onClick={() => setIsMinimized(false)}
@@ -68,7 +68,7 @@ export function AdminGlobalFloatingReturnBar() {
   return (
     <aside 
       aria-label="Barra de Navegação Rápida ao Dashboard Administrativo"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 print:hidden animate-in slide-in-from-bottom-5 duration-300 max-w-md"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-40 print:hidden animate-in slide-in-from-bottom-5 duration-300 max-w-md"
     >
       <div className="p-3.5 sm:p-4 rounded-2xl bg-[#16181B]/95 backdrop-blur-xl border border-[#C8A463]/50 shadow-2xl shadow-black/80 text-white flex flex-col gap-3">
         {/* Topo do Card Flutuante */}

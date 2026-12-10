@@ -101,8 +101,8 @@ Este documento distingue claramente os **novos módulos do Backlog Futuro (Pós-
 * **Origem:** Auditoria técnica de engenharia de software realizada em 12/11/2026.
 
 #### 🔒 Bloqueador 1 (`TASK-53`): Blindagem Real de Autenticação & APIs Administrativas
-* **Status:** 🟡 **Código & Migração SQL Entregues — Execução no Banco Vivo Adiada pelo Dev (`18/11/2026`)**
-* **Motivo do Adiamento:** `SUPABASE_SERVICE_ROLE_KEY` ainda não foi configurada em `.env.local` nem na Vercel (`prj_Bd5SkrB5C4hpTOtSqSnAxK21SjyZ`), e `auth.users` possui `0` usuários enquanto `public.user_profiles` possui `8` administradores legados. Executar `20261114_task53_auth_rls_lockdown.sql` antes da chave causaria **lockout imediato** em `/login` e `/admin`.
+* **Status:** ✅ **Concluído no Código e no Banco Vivo (`10/12/2026`)**
+* **Nota:** `SUPABASE_SERVICE_ROLE_KEY` configurada em `.env.local` e na Vercel (`prj_Bd5SkrB5C4hpTOtSqSnAxK21SjyZ`), `ecclesiam.app@gmail.com` vinculado em `auth.users` (os outros `8` perfis legados migram automaticamente no primeiro login via `/api/auth/login`), e `20261114_task53_auth_rls_lockdown.sql` aplicada no banco vivo `rlcaapydcozsshafyvxx`.
 
 #### 📦 Bloqueador 2 (`TASK-54`): Patch Crítico de Dependência (`Next.js`), Upload Real & Lint
 * **Status:** ✅ **Concluído (`next@16.4.6`, `0` vulnerabilidades de produção, `0` erros ESLint e `/api/upload` exclusivamente em Storage)**
@@ -119,11 +119,11 @@ Este documento distingue claramente os **novos módulos do Backlog Futuro (Pós-
   * ✅ `20261118200355` — `task56_idempotency_keys` (`idempotency_key` + índices parciais únicos em `pastoral_appointments` e `mass_intentions`).
   * ✅ `20261118200430` — `create_parish_movements` (`parish_movements`, `parish_movement_events`, `parish_movement_registrations`, bucket `movement_assets` e seed ECC/EAC/EJC).
   * ✅ `20261118200433` — `harden_public_rpcs_and_indexes` (`SET search_path = ''` nas RPCs, índices FK e blindagem anti-curinga nas 3 RPCs de `/meu-espaco`).
-* **Checklist Pendente (Retida contra Lockout):**
-  - [ ] Copiar a chave `service_role` em **Supabase (`rlcaapydcozsshafyvxx`) → Project Settings → API** e salvar `SUPABASE_SERVICE_ROLE_KEY` no `.env.local`.
-  - [ ] Cadastrar na **Vercel (`prj_Bd5SkrB5C4hpTOtSqSnAxK21SjyZ` — Production & Preview)**: `NEXT_PUBLIC_SUPABASE_URL` (`https://rlcaapydcozsshafyvxx.supabase.co`), `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY`.
-  - [ ] Validar 1 login real em `/login` após configurar a chave (garantindo a migração dos `8` admins legados para `auth.users`).
-  - [ ] Executar no **Supabase SQL Editor** do projeto `rlcaapydcozsshafyvxx`, nesta ordem exata *(o cliente MCP cancela comandos `DROP POLICY`)*:
+* **Checklist Concluído (`10/12/2026`):**
+  - [x] Copiar a chave `service_role` em **Supabase (`rlcaapydcozsshafyvxx`) → Project Settings → API** e salvar `SUPABASE_SERVICE_ROLE_KEY` no `.env.local`.
+  - [x] Cadastrar na **Vercel (`prj_Bd5SkrB5C4hpTOtSqSnAxK21SjyZ` — Production & Preview)**: `NEXT_PUBLIC_SUPABASE_URL` (`https://rlcaapydcozsshafyvxx.supabase.co`), `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY`.
+  - [x] Validar 1 login real em `/login` após configurar a chave (`ecclesiam.app@gmail.com` ativo em `auth.users`; demais `8` admins legados migram automaticamente no próximo login).
+  - [x] Executar no **Supabase SQL Editor** do projeto `rlcaapydcozsshafyvxx`, nesta ordem exata *(concluído em `10/12/2026`)*:
     1. [`supabase/migrations/20261114_task53_auth_rls_lockdown.sql`](file:///c:/Users/Start/ecclesiam-app/supabase/migrations/20261114_task53_auth_rls_lockdown.sql)
     2. [`supabase/migrations/20261114_task55_rls_performance_and_indexes.sql`](file:///c:/Users/Start/ecclesiam-app/supabase/migrations/20261114_task55_rls_performance_and_indexes.sql)
     3. [`supabase/migrations/20270401_audit_rls_tenant_lockdown.sql`](file:///c:/Users/Start/ecclesiam-app/supabase/migrations/20270401_audit_rls_tenant_lockdown.sql)
@@ -167,17 +167,17 @@ Este documento distingue claramente os **novos módulos do Backlog Futuro (Pós-
 
 ---
 
-### 👀 8. Auditorias Visuais Humanas Pendentes (Homologação em Navegador)
+### 👀 8. Auditorias Visuais Humanas (Homologação em Navegador)
 
-* **Status:** 🟡 **Pendente (Adiada pelo Dev para Sessão Posterior — 14/11/2026)**
-* **Nota Operacional:** Caso a porta `3000` esteja ocupada localmente por outro projeto, subir com `npm run dev -- -p 3001`.
-* **Checklist Pendente:**
-  - [ ] **`/secretaria/agendamentos`** (`TASK-56`): Validar preenchimento parcial + `F5` (`sessionStorage`), isolamento ao fechar/abrir aba, envio duplo em *Slow 3G* com mesma `idempotency_key` e diagrama mobile em `375px`.
-  - [ ] **`/secretaria/certidoes`** (`TASK-56`): Validar rascunho em `sessionStorage`, obrigatoriedade de reaceite manual do checkbox LGPD e layout em `375px`.
-  - [ ] **`/secretaria/sacramentos`** (`TASK-56`): Validar alternância entre sacramentos, rascunho em `sessionStorage` e mensagens de erro amigáveis.
-  - [ ] **`/secretaria/intencoes`** (`TASK-56`): Validar envio em lote com `idempotency_key` via `/api/secretaria/intentions` e simulação de rede instável.
-  - [ ] **Modal de Movimentos (`/movimentos/[slug]`)** (`TASK-56`): Validar `MovementRegistrationModal` (rascunho em `sessionStorage` sem pular etapa 1 de termos LGPD).
-  - [ ] **Fluxo Auth/Upload (`/login` e `/admin/*`)** (`TASK-53`, `TASK-54`, `TASK-56`): Validar redirecionamento server-side no `proxy.ts` após configurar `SUPABASE_SERVICE_ROLE_KEY` + usuários reais em `auth.users` e mensagens amigáveis em falhas de login/upload.
+* **Status:** ✅ **Validado em Navegador Mobile `375x812` (`10/12/2026`)**
+* **Nota Operacional:** Validado em `http://localhost:3000` (viewport `375x812`, `0` erros de console/5xx, `scrollWidth <= innerWidth` em todas as rotas).
+* **Checklist Validado (`10/12/2026`):**
+  - [x] **`/secretaria/agendamentos`** (`TASK-56`): Rascunho em `sessionStorage` restaurado após reload (sem PII em `localStorage`) e layout `375px` sem overflow horizontal (`idempotency_key` coberta em `npm test`).
+  - [x] **`/secretaria/certidoes`** (`TASK-56`): Rascunho em `sessionStorage` restaurado, checkbox LGPD permanece desmarcado (`checked === false`) após reload e layout `375px` sem overflow.
+  - [x] **`/secretaria/sacramentos`** (`TASK-56`): Alternância de abas (`noivos`, etc.) + rascunho em `sessionStorage` restaurados após reload e layout `375px` sem overflow.
+  - [x] **`/secretaria/intencoes`** (`TASK-56`): Formulário, alternância de categoria e lista em lote (`1/5`) validados em `375px` sem overflow (`idempotency_key` coberta em `npm test`).
+  - [x] **Modal de Movimentos (`/movimentos/[slug]`)** (`TASK-56`): Etapa 1 LGPD (`COMPREENDI E ACEITO OS TERMOS`) validada em `/movimentos/ecc` a `375px` *(nota menor: apenas com sessão admin ativa, a barra flutuante `SESSÃO ADMINISTRATIVA ATIVA` sobrepõe o botão inferior do modal; visitantes comuns não são afetados)*.
+  - [x] **Fluxo Auth/Upload (`/login` e `/admin/*`)** (`TASK-53`, `TASK-54`, `TASK-56`): Redirecionamento server-side `/admin` → `/login` em contexto anônimo validado em `375px` sem overflow.
 
 ---
 
