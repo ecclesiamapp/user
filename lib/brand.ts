@@ -24,6 +24,7 @@ export interface BrandLogos {
   main_url: string;
   negative_url: string;
   favicon_url: string;
+  header_size?: 'default' | 'highlight';
 }
 
 export type BrandPresetKey = 

@@ -21,6 +21,7 @@ import { usePersistentFontScale } from '@/lib/hooks/usePersistentFontScale';
 import { ResolvedEventTheme } from '@/lib/events';
 import { isPhaseActive } from '@/lib/release-config';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { ParishEmblem } from '@/components/brand/BrandContext';
 import { CathedralMobileDrawer } from './CathedralMobileDrawer';
 
 interface CathedralHeaderProps {
@@ -161,21 +162,20 @@ export function CathedralHeader({
             onClick={closeAllMenus}
             className="flex items-center gap-2 sm:gap-2.5 xl:gap-3 group text-decoration-none shrink-0 z-20"
           >
-            <div
-              style={{
+            <ParishEmblem
+              alt={parishName}
+              variant="header"
+              fallbackBoxStyle={{
                 background: 'var(--hdr-emblem-bg)',
                 borderColor: 'var(--hdr-emblem-border)',
                 color: 'var(--hdr-accent)',
               }}
-              className="w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-xl border flex items-center justify-center shadow-md shadow-black/40 group-hover:brightness-110 transition-all shrink-0"
-            >
-              <span className="font-serif text-base sm:text-lg xl:text-xl font-bold leading-none select-none">✝</span>
-            </div>
+            />
             <div className="shrink-0 flex flex-col justify-center">
-              <span className="block font-cinzel text-xs sm:text-sm font-bold tracking-[0.03em] xl:tracking-[0.04em] text-[#FAF6F0] uppercase leading-tight group-hover:text-[var(--hdr-accent)] transition-colors whitespace-nowrap">
+              <span className="block font-cinzel text-sm sm:text-base xl:text-lg font-bold tracking-[0.04em] xl:tracking-[0.06em] text-[#FAF6F0] uppercase leading-tight group-hover:text-[var(--hdr-accent)] transition-colors whitespace-nowrap">
                 Catedral
               </span>
-              <span className="block font-serif italic text-[10px] sm:text-[11px] xl:text-xs text-[#FFCC36] tracking-wide leading-tight mt-0.5 whitespace-nowrap">
+              <span className="block font-serif italic text-[11px] sm:text-xs xl:text-sm text-[#FFCC36] tracking-wide leading-tight mt-0.5 whitespace-nowrap">
                 Sagrado Coração de Jesus
               </span>
             </div>

@@ -22,6 +22,7 @@ import {
 import { ResolvedEventTheme } from '@/lib/events';
 import { isPhaseActive } from '@/lib/release-config';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { ParishEmblem } from '@/components/brand/BrandContext';
 
 interface CathedralMobileDrawerProps {
   isOpen: boolean;
@@ -77,21 +78,22 @@ export function CathedralMobileDrawer({
             className="flex items-center justify-between pb-4 border-b"
           >
             <div className="flex items-center gap-3">
-              <div
-                style={{
+              <ParishEmblem
+                alt={parishName}
+                variant="drawer"
+                fallbackBoxStyle={{
                   background: `linear-gradient(135deg, ${primaryCol}, ${drawerBg})`,
                   borderColor: `${goldMuted}66`,
                   color: accentCol,
                 }}
-                className="w-9 h-9 rounded-xl border flex items-center justify-center"
-              >
-                <span className="font-serif text-xl font-bold">✝</span>
-              </div>
+                fallbackBoxClassName="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0"
+                fallbackTextClassName="font-serif text-xl font-bold"
+              />
               <div>
-                <span className="block font-display text-base font-bold text-[#FAF6F0] leading-tight">
+                <span className="block font-display text-lg font-bold text-[#FAF6F0] leading-tight">
                   {parishName}
                 </span>
-                <span style={{ color: goldMuted }} className="block text-[10px]">
+                <span style={{ color: goldMuted }} className="block text-xs mt-0.5">
                   Catedral Diocesana
                 </span>
               </div>

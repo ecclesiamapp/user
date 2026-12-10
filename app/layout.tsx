@@ -7,6 +7,7 @@ import { PwaServiceWorkerRegister } from "@/components/pwa/PwaServiceWorkerRegis
 import { ExtensionErrorSuppressor } from "@/components/layout/ExtensionErrorSuppressor";
 import { AdminGlobalFloatingReturnBar } from "@/components/layout/AdminGlobalFloatingReturnBar";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { BrandProvider } from "@/components/brand/BrandContext";
 import { RouteProgressBar } from "@/components/layout/RouteProgressBar";
 import { getParishBrandIdentity } from "@/lib/brand";
 
@@ -47,41 +48,54 @@ export const viewport: Viewport = {
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://catedraldecolatina.org.br").replace(/\/$/, "");
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: "Catedral do Sagrado Coração de Jesus • Diocese de Colatina",
-  description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Horários de Missas, CEBs, Confissões e Dízimo PIX.",
-  alternates: {
-    canonical: "./",
-  },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    siteName: "Catedral do Sagrado Coração de Jesus",
+export async function generateMetadata(): Promise<Metadata> {
+  const brandIdentity = await getCachedParishBrandIdentity();
+  const faviconUrl =
+    brandIdentity.logos?.favicon_url ||
+    brandIdentity.logos?.main_url ||
+    "/icon-192.png";
+
+  return {
+    metadataBase: new URL(SITE_URL),
     title: "Catedral do Sagrado Coração de Jesus • Diocese de Colatina",
-    description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Horários de Missas, CEBs, Confissões, Avisos e Secretaria On-line.",
-    images: [
-      {
-        url: "/images/home/catedral-panoramica-elevada.webp",
-        width: 1200,
-        height: 630,
-        alt: "Catedral do Sagrado Coração de Jesus - Diocese de Colatina",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Catedral do Sagrado Coração de Jesus • Diocese de Colatina",
-    description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Horários de Missas, CEBs, Confissões e Secretaria On-line.",
-    images: ["/images/home/catedral-panoramica-elevada.webp"],
-  },
-  manifest: "/manifest.webmanifest",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "Catedral",
-  },
-};
+    description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Horários de Missas, CEBs, Confissões e Dízimo PIX.",
+    alternates: {
+      canonical: "./",
+    },
+    icons: {
+      icon: faviconUrl,
+      shortcut: faviconUrl,
+      apple: faviconUrl,
+    },
+    openGraph: {
+      type: "website",
+      locale: "pt_BR",
+      siteName: "Catedral do Sagrado Coração de Jesus",
+      title: "Catedral do Sagrado Coração de Jesus • Diocese de Colatina",
+      description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Horários de Missas, CEBs, Confissões, Avisos e Secretaria On-line.",
+      images: [
+        {
+          url: "/images/home/catedral-panoramica-elevada.webp",
+          width: 1200,
+          height: 630,
+          alt: "Catedral do Sagrado Coração de Jesus - Diocese de Colatina",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Catedral do Sagrado Coração de Jesus • Diocese de Colatina",
+      description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Horários de Missas, CEBs, Confissões e Secretaria On-line.",
+      images: ["/images/home/catedral-panoramica-elevada.webp"],
+    },
+    manifest: "/manifest.webmanifest",
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "default",
+      title: "Catedral",
+    },
+  };
+}
 
 function safeHexColor(value: string | undefined | null, fallback: string): string {
   const trimmed = (value || '').trim();
@@ -142,12 +156,14 @@ export default async function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans overflow-x-clip">
         <ThemeProvider>
-          <RouteProgressBar />
-          <ExtensionErrorSuppressor />
-          {children}
-          <AdminGlobalFloatingReturnBar />
-          <PwaInstallPrompt />
-          <PwaServiceWorkerRegister />
+          <BrandProvider logos={brandIdentity.logos}>
+            <RouteProgressBar />
+            <ExtensionErrorSuppressor />
+            {children}
+            <AdminGlobalFloatingReturnBar />
+            <PwaInstallPrompt />
+            <PwaServiceWorkerRegister />
+          </BrandProvider>
         </ThemeProvider>
       </body>
     </html>

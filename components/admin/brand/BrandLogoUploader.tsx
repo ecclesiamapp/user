@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { Shield, Upload, Link as LinkIcon, Eye, Check, Loader2, X } from 'lucide-react';
 import { BrandLogos, CATEDRAL_PARISH_ID } from '@/lib/brand';
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from '@/utils/supabase/client';
+import { trimTransparentImage } from '@/lib/media/trimLogo';
 
 interface BrandLogoUploaderProps {
   logos: BrandLogos;
@@ -59,18 +60,17 @@ export function BrandLogoUploader({
   const handleFileUpload = async (key: keyof BrandLogos, file: File) => {
     try {
       setUploadingKey(key);
-      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-      const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+      const processedFile = await trimTransparentImage(file);
+      const supabase = createClient();
 
-      const ext = file.name.split('.').pop() || 'png';
-      const cleanName = file.name.replace(/[^a-zA-Z0-9]/g, '_');
+      const ext = processedFile.name.split('.').pop() || 'png';
+      const cleanName = processedFile.name.replace(/[^a-zA-Z0-9]/g, '_');
       const filePath = `${parishId}/logos/${Date.now()}_${key}_${cleanName}.${ext}`;
 
       const { error: uploadError } = await supabase.storage
         .from('brand_assets')
-        .upload(filePath, file, {
-          contentType: file.type || 'image/png',
+        .upload(filePath, processedFile, {
+          contentType: processedFile.type || 'image/png',
           upsert: true,
         });
 
@@ -106,12 +106,42 @@ export function BrandLogoUploader({
             <span>Brasões e Variações de Logotipo</span>
           </h3>
           <p className="text-xs text-[var(--dash-text-secondary)] mt-0.5">
-            Cadastre as variações do brasão oficial. O portal adapta a versão automaticamente de acordo com o fundo.
+            Cadastre as variações do brasão oficial. Margens transparentes extras são recortadas automaticamente no envio.
           </p>
         </div>
 
-        {/* Alternador de Fundo de Inspeção */}
-        <div className="flex items-center gap-1 bg-[var(--dash-surface-hover)] p-1 rounded-xl border border-[var(--dash-border)] self-start sm:self-auto">
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          {/* Seletor de Tamanho do Brasão no Cabeçalho */}
+          <div className="flex items-center gap-1 bg-[var(--dash-surface-hover)] p-1 rounded-xl border border-[var(--dash-border)]">
+            <span className="text-[10px] text-[var(--dash-text-muted)] font-semibold px-2">
+              Cabeçalho:
+            </span>
+            <button
+              type="button"
+              onClick={() => onChangeLogo('header_size', 'default')}
+              className={`px-2 py-1 text-[10px] rounded-lg font-medium transition-all cursor-pointer ${
+                (logos.header_size || 'default') === 'default'
+                  ? 'bg-[#FFA82A] text-[var(--dash-text-primary)] font-bold'
+                  : 'text-[var(--dash-text-secondary)]'
+              }`}
+            >
+              Padrão
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeLogo('header_size', 'highlight')}
+              className={`px-2 py-1 text-[10px] rounded-lg font-medium transition-all cursor-pointer ${
+                logos.header_size === 'highlight'
+                  ? 'bg-[#FFA82A] text-[var(--dash-text-primary)] font-bold'
+                  : 'text-[var(--dash-text-secondary)]'
+              }`}
+            >
+              Destaque
+            </button>
+          </div>
+
+          {/* Alternador de Fundo de Inspeção */}
+          <div className="flex items-center gap-1 bg-[var(--dash-surface-hover)] p-1 rounded-xl border border-[var(--dash-border)]">
           <span className="text-[10px] text-[var(--dash-text-muted)] font-semibold px-2">
             Fundo do Preview:
           </span>
@@ -142,6 +172,7 @@ export function BrandLogoUploader({
           >
             Escuro
           </button>
+          </div>
         </div>
       </div>
 

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Smartphone } from 'lucide-react';
 import { ResolvedEventTheme } from '@/lib/events';
+import { ParishEmblem } from '@/components/brand/BrandContext';
 
 interface CathedralFooterProps {
   parishName?: string;
@@ -51,10 +52,14 @@ export function CathedralFooter({
         >
           {/* Coluna 1: Dados da Catedral */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xl font-bold" style={{ color: accentGold }}>
-                ✝
-              </span>
+            <div className="flex items-center gap-3">
+              <ParishEmblem
+                alt={parishName}
+                variant="footer"
+                fallbackBoxStyle={{ color: accentGold }}
+                fallbackBoxClassName="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
+                fallbackTextClassName="text-xl font-bold leading-none"
+              />
               <h4
                 className="font-cinzel text-base font-bold tracking-[0.08em] uppercase"
                 style={{ color: textTitle }}

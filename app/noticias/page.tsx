@@ -20,6 +20,7 @@ import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
 import { NewsFilters } from '@/components/noticias/NewsFilters';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { CathedralHeroMedal } from '@/components/brand/BrandContext';
 import { getAllNews, getFeaturedNews, NewsArticle } from '@/lib/news';
 import { Parish, Announcement } from '@/types';
 
@@ -135,9 +136,8 @@ export default async function CathedralNewsPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#1C1614]/90 via-[#2A1D1A]/90 to-[#1C1614] pointer-events-none" />
 
         <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 text-center space-y-5">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#8B1E22] via-[#5E1417] to-[#2D1A16] border-2 border-[#FFA82A] text-[#FFCC36] shadow-xl shadow-black/40">
-            <Newspaper className="w-7 h-7" />
-          </div>
+          {/* Botom Redondo Grande com Brasão da Catedral */}
+          <CathedralHeroMedal />
 
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8B1E22]/40 border border-[#C8A463]/40 text-[#FFCC36] text-xs font-bold uppercase tracking-widest">

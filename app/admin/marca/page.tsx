@@ -33,7 +33,7 @@ import {
   BrandManualExtractorCard,
   BrandTypographyEditor
 } from '@/components/admin/brand';
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from '@/utils/supabase/client';
 
 type TabKey = 'moodboard' | 'ai-manual' | 'logos' | 'preview';
 
@@ -152,9 +152,7 @@ export default function AdminMarcaPage() {
       setIsSaving(true);
       setSaveMessage(null);
 
-      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-      const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+      const supabase = createClient();
 
       const payload = {
         ...identity,
@@ -172,6 +170,9 @@ export default function AdminMarcaPage() {
         .eq('id', CATEDRAL_PARISH_ID);
 
       if (error) throw error;
+
+      // Purga cache SSR do layout/portal para aplicar o brasão imediatamente
+      await fetch('/api/admin/brand/revalidate', { method: 'POST' }).catch(() => {});
 
       setIsDirty(false);
       setSaveMessage('Identidade visual e Moodboard publicados com sucesso no portal!');
@@ -359,11 +360,42 @@ export default function AdminMarcaPage() {
         )}
 
         {activeTab === 'logos' && (
-          <BrandLogoUploader
-            logos={identity.logos}
-            onChangeLogo={handleChangeLogo}
-            parishId={CATEDRAL_PARISH_ID}
-          />
+          <div className="space-y-4">
+            <BrandLogoUploader
+              logos={identity.logos}
+              onChangeLogo={handleChangeLogo}
+              parishId={CATEDRAL_PARISH_ID}
+            />
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)]">
+              <p className="text-xs text-[var(--dash-text-secondary)]">
+                {isDirty
+                  ? 'Alterações pendentes: clique ao lado para publicar os brasões no portal público.'
+                  : 'Todos os brasões atuais já estão publicados no portal.'}
+              </p>
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={isSaving}
+                className={`px-5 py-2.5 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0 min-h-[44px] ${
+                  isDirty
+                    ? 'bg-gradient-to-r from-[#8B1E22] to-[#6E161A] text-white hover:opacity-95 ring-2 ring-[#FFA82A]/60'
+                    : 'bg-emerald-600 text-white hover:bg-emerald-500'
+                }`}
+              >
+                {isSaving ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Publicando...</span>
+                  </>
+                ) : (
+                  <>
+                    <Save className="w-4 h-4" />
+                    <span>{isDirty ? 'Salvar & Publicar Logos no Portal' : 'Publicado no Portal'}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
         )}
 
         {activeTab === 'preview' && (
@@ -376,6 +408,34 @@ export default function AdminMarcaPage() {
           />
         )}
       </div>
+
+      {/* Barra Flutuante de Salvamento quando há alterações pendentes */}
+      {isDirty && (
+        <div className="sticky bottom-4 z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-[#FFA82A]/40 bg-[var(--dash-surface)]/95 backdrop-blur-md shadow-2xl">
+          <div className="flex items-center gap-2.5 text-xs text-[var(--dash-text-primary)] font-semibold">
+            <AlertCircle className="w-4 h-4 text-[#FFA82A] shrink-0" />
+            <span>Você tem alterações não salvas na identidade da Catedral.</span>
+          </div>
+          <button
+            type="button"
+            onClick={handleSave}
+            disabled={isSaving}
+            className="px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#8B1E22] to-[#6E161A] text-white hover:opacity-95 ring-2 ring-[#FFA82A]/60 shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer min-h-[44px]"
+          >
+            {isSaving ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Publicando...</span>
+              </>
+            ) : (
+              <>
+                <Save className="w-4 h-4" />
+                <span>Salvar & Publicar Alterações</span>
+              </>
+            )}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
