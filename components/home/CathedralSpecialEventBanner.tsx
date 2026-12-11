@@ -40,15 +40,21 @@ export function CathedralSpecialEventBanner({ event }: CathedralSpecialEventBann
   const whatsappUrl = `https://api.whatsapp.com/send?text=${generateWhatsAppShareText(event, shareEventUrl)}`;
   const bannerImage = event.banner_url || '/images/festas/copadroeira-nossa-senhora-das-gracas.webp';
 
+  const evtCssVars = {
+    '--evt-dark-bg': `linear-gradient(135deg, ${theme.pageBg} 0%, ${theme.surfaceBg} 52%, ${theme.primary}E6 100%)`,
+    '--evt-dark-border': `${theme.secondary}55`,
+    '--evt-dark-text': theme.textPrimary,
+    '--evt-dark-muted': theme.textSecondary,
+    '--evt-dark-subtle': theme.textMuted,
+    '--evt-dark-card': `rgba(${theme.pageBgRgb}, 0.65)`,
+    '--evt-dark-theme-bg': `rgba(${theme.pageBgRgb}, 0.5)`,
+  } as React.CSSProperties;
+
   return (
     <section
       aria-label="Destaque da Festividade Litúrgica"
-      className="relative overflow-hidden rounded-3xl border shadow-xl transition-all duration-300"
-      style={{
-        borderColor: `${theme.secondary}55`,
-        background: `linear-gradient(135deg, ${theme.pageBg} 0%, ${theme.surfaceBg} 52%, ${theme.primary}E6 100%)`,
-        color: theme.textPrimary,
-      }}
+      className="relative overflow-hidden rounded-3xl border border-[var(--surface-ivory-border)] dark:[border-color:var(--evt-dark-border)] bg-[var(--surface-ivory)] dark:[background:var(--evt-dark-bg)] text-[var(--surface-ivory-text)] dark:[color:var(--evt-dark-text)] shadow-xl transition-all duration-300"
+      style={evtCssVars}
     >
       {/* Iluminação atmosférica de fundo na paleta da festa */}
       <div
@@ -145,43 +151,27 @@ export function CathedralSpecialEventBanner({ event }: CathedralSpecialEventBann
             </div>
 
             <div>
-              <h2
-                className="font-cinzel text-2xl sm:text-3xl font-extrabold tracking-wide uppercase leading-tight"
-                style={{ color: theme.textPrimary }}
-              >
+              <h2 className="font-cinzel text-2xl sm:text-3xl font-extrabold tracking-wide uppercase leading-tight text-[var(--surface-ivory-text)] dark:[color:var(--evt-dark-text)]">
                 {event.title}
               </h2>
               {event.motto && (
-                <p
-                  className="text-xs sm:text-sm font-serif italic mt-1"
-                  style={{ color: theme.secondary }}
-                >
+                <p className="text-xs sm:text-sm font-serif italic mt-1 text-[#8B1E22] dark:text-[#FFCC36]">
                   &ldquo;{event.motto}&rdquo;
                 </p>
               )}
             </div>
 
             {event.theme && (
-              <div
-                className="flex items-start gap-2 text-xs sm:text-sm rounded-xl p-3 border backdrop-blur-sm"
-                style={{
-                  backgroundColor: `rgba(${theme.pageBgRgb}, 0.5)`,
-                  borderColor: `${theme.secondary}35`,
-                  color: theme.textSecondary,
-                }}
-              >
-                <span
-                  className="font-extrabold uppercase tracking-wider text-[11px] whitespace-nowrap"
-                  style={{ color: theme.secondary }}
-                >
+              <div className="flex items-start gap-2 text-xs sm:text-sm rounded-xl p-3 border border-[var(--surface-ivory-border)] dark:border-[#C8A463]/35 bg-[var(--dash-surface)]/75 dark:[background-color:var(--evt-dark-theme-bg)] text-[var(--surface-ivory-muted)] dark:[color:var(--evt-dark-muted)] backdrop-blur-sm">
+                <span className="font-extrabold uppercase tracking-wider text-[11px] whitespace-nowrap text-[#8B1E22] dark:text-[#FFCC36]">
                   Tema:
                 </span>
                 <p className="line-clamp-2 italic">{event.theme}</p>
               </div>
             )}
 
-            <div className="flex items-center gap-2 text-xs" style={{ color: theme.textSecondary }}>
-              <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: theme.secondary }} />
+            <div className="flex items-center gap-2 text-xs text-[var(--surface-ivory-muted)] dark:[color:var(--evt-dark-muted)]">
+              <MapPin className="w-3.5 h-3.5 shrink-0 text-[#8B1E22] dark:text-[#FFCC36]" />
               <span>{event.community_name || 'Catedral do Sagrado Coração de Jesus • Colatina/ES'}</span>
             </div>
           </div>
@@ -198,22 +188,18 @@ export function CathedralSpecialEventBanner({ event }: CathedralSpecialEventBann
                 ].map((unit) => (
                   <div
                     key={unit.label}
-                    className="rounded-xl px-2.5 py-1.5 min-w-[54px] border"
-                    style={{
-                      backgroundColor: `rgba(${theme.pageBgRgb}, 0.65)`,
-                      borderColor: unit.highlight ? `${theme.secondary}80` : theme.borderSubtle,
-                    }}
+                    className={`rounded-xl px-2.5 py-1.5 min-w-[54px] border bg-[var(--dash-surface)]/80 dark:[background-color:var(--evt-dark-card)] ${
+                      unit.highlight ? 'border-[#8B1E22]/50 dark:border-[#FFCC36]/60' : 'border-[var(--surface-ivory-border)] dark:border-white/15'
+                    }`}
                   >
                     <span
-                      className="block font-cinzel text-base sm:text-lg font-bold leading-none"
-                      style={{ color: unit.highlight ? theme.secondary : theme.textPrimary }}
+                      className={`block font-cinzel text-base sm:text-lg font-bold leading-none ${
+                        unit.highlight ? 'text-[#8B1E22] dark:text-[#FFCC36]' : 'text-[var(--surface-ivory-text)] dark:text-white'
+                      }`}
                     >
                       {String(unit.value).padStart(2, '0')}
                     </span>
-                    <span
-                      className="block text-[9px] uppercase font-bold mt-0.5"
-                      style={{ color: theme.textMuted }}
-                    >
+                    <span className="block text-[9px] uppercase font-bold mt-0.5 text-[var(--surface-ivory-muted)] dark:[color:var(--evt-dark-subtle)]">
                       {unit.label}
                     </span>
                   </div>

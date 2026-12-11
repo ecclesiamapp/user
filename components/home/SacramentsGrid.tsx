@@ -44,7 +44,7 @@ export function SacramentsGrid({ whatsappNumber = '552737221234' }: SacramentsGr
     <section id="secretaria" className="space-y-6 pt-4">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#03637A]/10 dark:bg-[#38BDF8]/15 text-[#03637A] dark:text-[#38BDF8] text-xs font-bold uppercase tracking-[0.12em] font-sans">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--brand-twilight)]/10 dark:bg-[#38BDF8]/15 text-[var(--brand-twilight)] dark:text-[#38BDF8] text-xs font-bold uppercase tracking-[0.12em] font-sans">
             Atendimento Paroquial
           </span>
           <h2 className="font-cinzel text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-[var(--dash-text-primary)] mt-1.5">
@@ -53,7 +53,7 @@ export function SacramentsGrid({ whatsappNumber = '552737221234' }: SacramentsGr
         </div>
         <Link 
           href="/secretaria"
-          className="text-xs sm:text-sm font-bold text-[#03637A] hover:text-[#02495A] dark:text-[#38BDF8] dark:hover:text-[#7DD3FC] inline-flex items-center gap-1 transition-colors font-sans uppercase tracking-wider min-h-[44px]"
+          className="text-xs sm:text-sm font-bold text-[var(--brand-twilight)] hover:opacity-80 dark:text-[#38BDF8] dark:hover:text-[#7DD3FC] inline-flex items-center gap-1 transition-colors font-sans uppercase tracking-wider min-h-[44px]"
         >
           <span>Acessar Balcão Digital da Secretaria</span>
           <ChevronRight className="w-4 h-4" />

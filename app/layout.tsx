@@ -10,7 +10,7 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { BrandProvider } from "@/components/brand/BrandContext";
 import { RouteProgressBar } from "@/components/layout/RouteProgressBar";
 import { getParishBrandIdentity, hexToRgbString } from "@/lib/brand";
-import { getDailyLiturgicalColorName, getLiturgicalColorTheme, inferLiturgicalSeason } from "@/lib/liturgy";
+import { getDailyLiturgicalContext, getLiturgicalColorTheme } from "@/lib/liturgy";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -114,11 +114,12 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [brandIdentity, dailyColorName] = await Promise.all([
+  const [brandIdentity, dailyLiturgy] = await Promise.all([
     getCachedParishBrandIdentity(),
-    getDailyLiturgicalColorName(),
+    getDailyLiturgicalContext(),
   ]);
-  const liturgicalSeason = inferLiturgicalSeason('', undefined, dailyColorName);
+  const dailyColorName = dailyLiturgy.colorName;
+  const liturgicalSeason = dailyLiturgy.season;
   const liturgicalTheme = getLiturgicalColorTheme(dailyColorName);
   const rawColors = brandIdentity.colors;
   // [HARDENED] SEC-010: Sanitiza cores do banco antes da interpolação em <style>
@@ -128,10 +129,11 @@ export default async function RootLayout({
     secondary: safeHexColor(rawColors.secondary, '#FFA82A'),
     contrast_dark: safeHexColor(rawColors.contrast_dark, '#3C0100'),
     action_pix: safeHexColor(rawColors.action_pix, '#FFA82A'),
-    background: safeHexColor(rawColors.background, '#FBF9F5'),
-    surface: safeHexColor(rawColors.surface, '#FFFFFF'),
+    background: safeHexColor(rawColors.background, '#FFFFFF'),
+    surface: safeHexColor(rawColors.surface, '#F6F0E4'),
     text_primary: safeHexColor(rawColors.text_primary, '#1A1D20'),
     text_secondary: safeHexColor(rawColors.text_secondary, '#5A626A'),
+    twilight: safeHexColor(rawColors.twilight, '#03637A'),
   };
   const contrastDarkRgb = hexToRgbString(colors.contrast_dark, '60, 1, 0');
 
@@ -150,6 +152,8 @@ export default async function RootLayout({
                 --primary: ${colors.primary} !important;
                 --primary-hover: ${colors.primary_hover} !important;
                 --brand-gold-500: ${colors.secondary} !important;
+                --brand-gold-400: ${colors.secondary} !important;
+                --brand-twilight: ${colors.twilight} !important;
                 --whatsapp: ${colors.action_pix} !important;
                 --brand-contrast-dark: ${colors.contrast_dark};
                 --brand-contrast-dark-rgb: ${contrastDarkRgb};
@@ -159,7 +163,9 @@ export default async function RootLayout({
               }
               :root:not(.dark) {
                 --dash-bg: ${colors.background} !important;
-                --dash-surface: ${colors.surface} !important;
+                --dash-surface: #FFFFFF !important;
+                --surface-ivory: ${colors.surface} !important;
+                --chrome-red: ${colors.primary} !important;
                 --dash-text-primary: ${colors.text_primary} !important;
                 --dash-text-secondary: ${colors.text_secondary} !important;
               }
@@ -171,7 +177,11 @@ export default async function RootLayout({
         <ThemeProvider>
           <BrandProvider
             logos={brandIdentity.logos}
-            liturgy={{ colorName: dailyColorName, season: liturgicalSeason }}
+            liturgy={{
+              colorName: dailyColorName,
+              season: liturgicalSeason,
+              celebrationName: dailyLiturgy.celebrationName,
+            }}
             socialLinks={brandIdentity.social_links}
           >
             <RouteProgressBar />

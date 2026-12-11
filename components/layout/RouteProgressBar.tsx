@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { useLiturgicalContext } from '@/components/brand/BrandContext';
 
 /**
  * Barra de progresso superior fina (2px), não bloqueante, para transição entre rotas.
@@ -9,6 +10,7 @@ import { usePathname } from 'next/navigation';
  */
 export function RouteProgressBar() {
   const pathname = usePathname();
+  const { theme: liturgicalTheme } = useLiturgicalContext();
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
   const prevPathnameRef = useRef(pathname);
@@ -89,10 +91,12 @@ export function RouteProgressBar() {
       className="fixed top-0 left-0 right-0 z-[100] h-1 bg-black/15 pointer-events-none"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#8B1E22] via-[#FFCC36] to-[#FFF3B0] shadow-[0_0_12px_rgba(255,204,54,0.9),0_1px_6px_rgba(139,30,34,0.5)] transition-[width,opacity] duration-200 ease-out"
+        className="h-full transition-[width,opacity] duration-200 ease-out"
         style={{
           width: `${progress}%`,
           opacity: visible ? 1 : 0,
+          background: `linear-gradient(90deg, ${liturgicalTheme.hex} 0%, ${liturgicalTheme.hexSoft} 75%, #FAF6F0 100%)`,
+          boxShadow: `0 0 12px ${liturgicalTheme.hexSoft}CC, 0 1px 6px ${liturgicalTheme.hex}80`,
         }}
       />
     </div>

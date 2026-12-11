@@ -14,6 +14,7 @@ export interface BrandColors {
   text_primary: string;
   text_secondary: string;
   action_pix: string;
+  twilight?: string;
 }
 
 export interface BrandFonts {
@@ -78,11 +79,12 @@ export const CANONICAL_BRAND_PRESETS: Record<BrandPresetKey, BrandPreset> = {
       primary_hover: '#6E161A',
       secondary: '#FFA82A',
       contrast_dark: '#3C0100',
-      background: '#FBF9F5',
-      surface: '#FFFFFF',
+      background: '#FFFFFF',
+      surface: '#F6F0E4',
       text_primary: '#1A1D20',
       text_secondary: '#5A626A',
       action_pix: '#FFA82A',
+      twilight: '#03637A',
     },
     fonts: {
       heading: 'Sora',

@@ -29,7 +29,7 @@ export function CommunityHeader({ community, googleMapsUrl }: CommunityHeaderPro
   return (
     <header className="sticky top-0 z-40 w-full transition-all">
       {/* 1. Top Utility Bar Discreta de Afiliação à Catedral com Controle de Acessibilidade */}
-      <div className="w-full bg-[#161210] border-b border-[#C8A463]/20 py-1.5 px-3 sm:px-6">
+      <div className="w-full bg-[var(--chrome-red)] border-b border-[var(--chrome-red-border)] py-1.5 px-3 sm:px-6 transition-colors duration-200">
         <div className="max-w-[1240px] mx-auto flex items-center justify-between gap-2 text-[11px] text-[#C8A463]">
           <div className="flex items-center gap-1.5 font-medium truncate">
             <span className="text-[#FFA82A]">✝</span>

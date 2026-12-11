@@ -31,7 +31,7 @@ export function CommunityFooter({
   )}`;
 
   return (
-    <footer className="w-full bg-[#161210] text-[#EAE3D9] border-t border-[#C8A463]/30 mt-16">
+    <footer className="w-full bg-[var(--chrome-red)] text-[#FAF6F0] border-t border-[var(--chrome-red-border)] mt-16 transition-colors duration-200">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
         {/* Bloco Sutil de Doações & Ofertas (Discreto e Pastoral) */}
         <div id="doacoes" className="scroll-mt-24 p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-[#241B18]/90 via-[#1C1513]/95 to-[#241B18]/90 border border-[#C8A463]/25 shadow-lg shadow-black/40">

@@ -65,7 +65,7 @@ export function CommunityCalendarCard({
   return (
     <>
       <div
-        className={`relative h-full flex-1 rounded-3xl bg-gradient-to-b from-[#251B18]/95 via-[#1D1614]/95 to-[#161210]/95 border ${activeTheme.cardBorderClass} p-6 sm:p-7 shadow-xl shadow-black/40 overflow-hidden flex flex-col justify-between transition-colors duration-300`}
+        className={`surface-ivory-bento relative h-full flex-1 rounded-3xl bg-gradient-to-b from-[#251B18]/95 via-[#1D1614]/95 to-[#161210]/95 border ${activeTheme.cardBorderClass} p-6 sm:p-7 shadow-xl shadow-black/40 overflow-hidden flex flex-col justify-between transition-colors duration-300`}
       >
         {/* Badge Numérico no Topo Direito (Card 3 com Acento Litúrgico Cirúrgico) */}
         <div

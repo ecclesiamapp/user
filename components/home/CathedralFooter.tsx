@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Smartphone } from 'lucide-react';
 import { ResolvedEventTheme } from '@/lib/events';
-import { ParishEmblem, LiturgicalSeasonBadge } from '@/components/brand/BrandContext';
+import { ParishEmblem } from '@/components/brand/BrandContext';
 import { FooterSocialLinks } from './FooterSocialLinks';
 
 interface CathedralFooterProps {
@@ -21,11 +21,11 @@ export function CathedralFooter({
   themeOverride,
 }: CathedralFooterProps) {
   const isThemed = Boolean(themeOverride);
-  const accentGold = themeOverride ? themeOverride.secondary : '#FFCC36';
+  const accentGold = themeOverride ? themeOverride.secondary : 'var(--brand-gold-500, #FFCC36)';
   const borderGold = themeOverride ? themeOverride.secondary : '#C8A463';
   const textTitle = themeOverride ? themeOverride.textPrimary : '#FFFFFF';
-  const textBody = themeOverride ? themeOverride.textSecondary : '#CFCAC4';
-  const textSubtle = themeOverride ? themeOverride.textMuted : '#A39E98';
+  const textBody = themeOverride ? themeOverride.textSecondary : '#FAF6F0';
+  const textSubtle = themeOverride ? themeOverride.textMuted : '#F3E6D3';
 
   return (
     <footer
@@ -38,8 +38,8 @@ export function CathedralFooter({
               borderColor: borderGold,
             }
           : {
-              backgroundColor: 'var(--brand-contrast-dark-deep)',
-              color: '#CFCAC4',
+              backgroundColor: 'var(--chrome-red)',
+              color: '#FAF6F0',
               borderColor: '#C8A463',
             }
       }
@@ -71,11 +71,6 @@ export function CathedralFooter({
             <p className="text-xs leading-relaxed font-sans" style={{ color: textSubtle }}>
               Igreja-Mãe da {dioceseName}. Um lugar de acolhimento, oração comunitária e anúncio do Evangelho de Cristo.
             </p>
-            {!isThemed && (
-              <div className="pt-0.5">
-                <LiturgicalSeasonBadge compact />
-              </div>
-            )}
             <div className="text-xs space-y-1.5 pt-1 font-sans" style={{ color: textSubtle }}>
               <p className="flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: accentGold }} />

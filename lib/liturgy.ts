@@ -236,10 +236,46 @@ export function inferLiturgicalSeason(
   return 'Tempo Comum';
 }
 
+export interface DailyLiturgicalContextData {
+  colorName: string;
+  celebrationName: string;
+  season: string;
+}
+
 /**
- * Obtém a cor litúrgica do dia no servidor com cache de 1h e fallback seguro para 'Verde'.
+ * Formata o rótulo central da faixa litúrgica:
+ * - Em festas de santos/mártires (especialmente cor vermelha) ou solenidades, exibe o nome da celebração/santo.
+ * - Nos demais dias, exibe o tempo litúrgico (ex.: "Tempo do Advento").
  */
-export async function getDailyLiturgicalColorName(): Promise<string> {
+export function getLiturgicalStripLabel(
+  season: string,
+  celebrationName?: string,
+  colorName?: string
+): string {
+  const cel = (celebrationName || '').trim();
+  const col = (colorName || '').toLowerCase();
+  const celLower = cel.toLowerCase();
+
+  const isRedFeast = col.includes('vermelh') || col.includes('red');
+  const isSpecialFeast =
+    isRedFeast ||
+    celLower.includes('mártir') ||
+    celLower.includes('martir') ||
+    celLower.includes('solenidade') ||
+    celLower.includes('festa') ||
+    celLower.includes('nossa senhora') ||
+    /^(são|santa|santo)\s/i.test(cel);
+
+  if (isSpecialFeast && cel) {
+    return cel;
+  }
+  return season || 'Tempo Comum';
+}
+
+/**
+ * Obtém cor, celebração e tempo litúrgico do dia no servidor com cache de 1h.
+ */
+export async function getDailyLiturgicalContext(): Promise<DailyLiturgicalContextData> {
   try {
     const response = await fetch('https://liturgia.up.railway.app/', {
       signal: AbortSignal.timeout(2500),
@@ -249,12 +285,36 @@ export async function getDailyLiturgicalColorName(): Promise<string> {
         'User-Agent': 'EcclesiamApp/1.0 (Catedral de Colatina)',
       },
     });
-    if (!response.ok) return 'Verde';
-    const data = (await response.json()) as { cor?: string };
-    return data.cor || 'Verde';
+    if (!response.ok) {
+      return {
+        colorName: 'Verde',
+        celebrationName: '',
+        season: inferLiturgicalSeason('', undefined, 'Verde'),
+      };
+    }
+    const data = (await response.json()) as { cor?: string; liturgia?: string };
+    const colorName = data.cor || 'Verde';
+    const celebrationName = data.liturgia || '';
+    return {
+      colorName,
+      celebrationName,
+      season: inferLiturgicalSeason(celebrationName, undefined, colorName),
+    };
   } catch {
-    return 'Verde';
+    return {
+      colorName: 'Verde',
+      celebrationName: '',
+      season: inferLiturgicalSeason('', undefined, 'Verde'),
+    };
   }
+}
+
+/**
+ * Obtém a cor litúrgica do dia no servidor com cache de 1h e fallback seguro para 'Verde'.
+ */
+export async function getDailyLiturgicalColorName(): Promise<string> {
+  const ctx = await getDailyLiturgicalContext();
+  return ctx.colorName;
 }
 
 export interface MissalBooklet {

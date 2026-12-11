@@ -82,7 +82,7 @@ export function CathedralLiveBroadcastSection({
 
   return (
     <section id="transmissao" className="w-full">
-      <div className="bg-[var(--brand-contrast-dark)] rounded-3xl border border-[#C8A463]/40 shadow-2xl overflow-hidden p-6 sm:p-8 text-white relative">
+      <div className="bg-[var(--surface-ivory)] rounded-3xl border border-[var(--surface-ivory-border)] shadow-xl overflow-hidden p-6 sm:p-8 text-[var(--surface-ivory-text)] relative transition-colors duration-200">
         {/* Detalhe de fundo dourado sutil */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFA82A]/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -90,9 +90,9 @@ export function CathedralLiveBroadcastSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 relative z-10">
           <div>
             {/* Badge de Status: Ao Vivo ou Última Transmissão */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2.5 font-sans border transition-all">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2.5 font-sans border border-[var(--surface-ivory-border)] bg-[var(--dash-surface)]/75 dark:bg-[var(--brand-contrast-dark-deep)] transition-all">
               {isLiveNow ? (
-                <div className="inline-flex items-center gap-2 bg-[#8B1E22]/40 border-[#D32F2F] text-white">
+                <div className="inline-flex items-center gap-2 text-[#8B1E22] dark:text-white">
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D32F2F] opacity-75" />
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D32F2F]" />
@@ -100,17 +100,17 @@ export function CathedralLiveBroadcastSection({
                   <span>Transmissão Oficial Ao Vivo</span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-2 text-[#FFCC36] bg-[var(--brand-contrast-dark-deep)] border-[#C8A463]/40 px-2 py-0.5 rounded-full">
-                  <Video className="w-3.5 h-3.5 text-[#FFA82A]" />
+                <div className="inline-flex items-center gap-2 text-[#8B1E22] dark:text-[#FFCC36]">
+                  <Video className="w-3.5 h-3.5 text-[#8B1E22] dark:text-[#FFA82A]" />
                   <span>Última Santa Missa Transmitida</span>
                 </div>
               )}
             </div>
 
-            <h2 className="font-cinzel text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-[0.06em] text-white">
+            <h2 className="font-cinzel text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-[0.06em] text-[var(--surface-ivory-text)]">
               {activeVideo.title ? activeVideo.title : 'Santa Missa no Altar-Mor'}
             </h2>
-            <p className="font-serif italic text-sm text-[#C8A463] mt-1.5 flex items-center gap-2">
+            <p className="font-serif italic text-sm text-[var(--surface-ivory-muted)] mt-1.5 flex items-center gap-2">
               <span>Feed Litúrgico Oficial • Catedral Sagrado Coração de Jesus • Diocese de Colatina</span>
             </p>
           </div>
@@ -120,7 +120,7 @@ export function CathedralLiveBroadcastSection({
               <button
                 onClick={onOpenTheaterModal}
                 type="button"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#8B1E22] hover:bg-[#721C24] text-white text-xs font-bold uppercase tracking-wider font-sans transition-all shadow-md cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#8B1E22] hover:bg-[#721C24] text-white text-xs font-bold uppercase tracking-wider font-sans transition-all shadow-md cursor-pointer min-h-[44px]"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
                 <span>Modo Teatro</span>
@@ -130,9 +130,9 @@ export function CathedralLiveBroadcastSection({
               href="https://www.youtube.com/@catedraldecolatina"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--dash-surface)]/10 hover:bg-[var(--dash-surface)]/20 text-[#EAE3D9] text-xs font-bold uppercase tracking-wider font-sans transition-all border border-white/10"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--dash-surface)]/80 hover:bg-[var(--dash-surface)] dark:bg-[var(--dash-surface)]/10 dark:hover:bg-[var(--dash-surface)]/20 text-[var(--surface-ivory-text)] text-xs font-bold uppercase tracking-wider font-sans transition-all border border-[var(--surface-ivory-border)] min-h-[44px]"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-[#FFA82A]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#8B1E22] dark:text-[#FFA82A]" />
               <span>Canal Catedral</span>
             </a>
           </div>

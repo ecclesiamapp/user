@@ -208,7 +208,7 @@ export function CelebrationDetailsModal({
               href={googleCalendarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#03637A] hover:bg-[#02495A] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md min-h-[44px]"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[var(--brand-twilight)] hover:brightness-90 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md min-h-[44px]"
             >
               <CalendarIcon className="w-4 h-4" />
               <span>Adicionar ao meu Google Agenda</span>

@@ -3,12 +3,7 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 import { requireAuthenticatedAdmin } from '@/lib/security/serverAuth';
 import type { UserRole } from '@/types';
 
-const BRAND_ALLOWED_ROLES: UserRole[] = [
-  'superadmin',
-  'paroco',
-  'secretaria',
-  'pascom',
-];
+const BRAND_ALLOWED_ROLES: UserRole[] = ['superadmin'];
 
 export async function POST(request: NextRequest) {
   const auth = await requireAuthenticatedAdmin({

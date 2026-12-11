@@ -14,7 +14,8 @@ import {
   Play,
   Volume2
 } from 'lucide-react';
-import { LiturgicalSeasonBadge, useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
+import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
+import { LiturgicalGradientStrip } from '@/components/liturgy/LiturgicalGradientStrip';
 
 interface HomeHeroSectionProps {
   parishName?: string;
@@ -66,17 +67,14 @@ export function HomeHeroSection({
         {/* Conteúdo Centralizado Monumental com Tipografia Sacra Cinzel & Cormorant */}
         <div className="relative z-10 max-w-4xl mx-auto space-y-6">
           <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--brand-contrast-dark)]/85 backdrop-blur-md border border-[#C8A463]/50 text-xs font-bold text-[#FFCC36] tracking-[0.18em] uppercase shadow-md font-sans">
-              <Sparkles className="w-3.5 h-3.5 text-[#FFA82A]" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--brand-contrast-dark)]/85 backdrop-blur-md border border-[#C8A463]/50 text-xs font-bold text-[var(--brand-gold-500)] tracking-[0.18em] uppercase shadow-md font-sans">
+              <Sparkles className="w-3.5 h-3.5 text-[var(--brand-gold-500)]" />
               <span>Casa de Fé, Oração e Acolhimento</span>
             </div>
-            <Link href="/agenda-liturgica" className="hover:brightness-110 transition-all">
-              <LiturgicalSeasonBadge />
-            </Link>
           </div>
 
           <h1 className="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-[0.08em] uppercase leading-[1.15] drop-shadow-xl">
-            Bem-vindo à Catedral do <span className="text-[#FFCC36]">Sagrado Coração de Jesus</span>
+            Bem-vindo à Catedral do <span className="text-[var(--brand-gold-500)]">Sagrado Coração de Jesus</span>
           </h1>
 
           <p className="font-serif italic text-base sm:text-xl text-[#F8F7F4]/90 leading-relaxed max-w-2xl mx-auto font-light drop-shadow-md">
@@ -109,25 +107,29 @@ export function HomeHeroSection({
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-[#D32F2F]" />
                 </span>
               ) : (
-                <Play className="w-4 h-4 text-[#FFCC36] shrink-0" />
+                <Play className="w-4 h-4 text-[var(--brand-gold-500)] shrink-0" />
               )}
               <span>{isLive ? 'Assistir Missa Ao Vivo' : 'Assistir Santas Missas'}</span>
             </button>
           </div>
 
           {/* Badge Informativo do Vídeo Ambiente Ativo */}
-          <div className="pt-2 flex items-center justify-center gap-2 text-xs text-[#C8A463] font-sans">
-            {isLive ? (
-              <Radio className="w-3.5 h-3.5 text-[#D32F2F] animate-pulse" />
-            ) : (
-              <Play className="w-3.5 h-3.5 text-[#FFCC36]" />
-            )}
-            <span className="font-medium tracking-wide">
-              {isLive ? 'Transmissão Ao Vivo Ativa •' : 'Canal Oficial da Catedral •'}
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs text-[#C8A463] font-sans">
+            <span className="inline-flex items-center gap-1.5 font-medium tracking-wide">
+              {isLive ? (
+                <Radio className="w-3.5 h-3.5 shrink-0 text-[#D32F2F] animate-pulse" />
+              ) : (
+                <Play className="w-3.5 h-3.5 shrink-0 text-[var(--brand-gold-500)]" />
+              )}
+              <span>
+                {isLive ? 'Transmissão Ao Vivo Ativa' : 'Canal Oficial da Catedral'}
+              </span>
+              <span className="hidden sm:inline" aria-hidden="true">•</span>
             </span>
             <button
+              type="button"
               onClick={() => setModalOpen(true)}
-              className="underline hover:text-white font-bold cursor-pointer transition-colors"
+              className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center px-2 sm:px-0 underline hover:text-white font-bold cursor-pointer transition-colors"
             >
               {isLive ? 'Abrir Transmissão com som' : 'Ver celebrações no YouTube'}
             </button>
@@ -138,11 +140,7 @@ export function HomeHeroSection({
       {/* 2. FLOATING SCHEDULE CARD (St. Patrick's "Today's Schedule" — 3 Colunas Alabastro / Modo Escuro Nobre) */}
       <div className="relative z-20 max-w-[1240px] mx-auto px-4 sm:px-6 -mt-16 sm:-mt-20">
         <div
-          style={{
-            borderColor: `${liturgicalTheme.hex}95`,
-            boxShadow: `0 22px 45px -12px rgba(0,0,0,0.32), 0 0 0 1px ${liturgicalTheme.hexSoft}35`,
-          }}
-          className="bg-[var(--dash-surface)] rounded-2xl border-2 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#E8DFD3] dark:divide-[#2E353F] transition-colors duration-200"
+          className="bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] shadow-xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#E8DFD3] dark:divide-[#2E353F] transition-colors duration-200"
         >
           
           {/* Coluna 1: Celebração de Hoje */}
@@ -173,7 +171,7 @@ export function HomeHeroSection({
 
             <Link
               href="/agenda-liturgica"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#03637A] dark:text-[#FFCC36] hover:text-[#FFA82A] transition-colors pt-2 min-h-[44px]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--brand-twilight)] dark:text-[#FFCC36] hover:text-[#FFA82A] transition-colors pt-2 min-h-[44px]"
             >
               <span>Ver agenda da semana</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -200,7 +198,7 @@ export function HomeHeroSection({
 
             <Link
               href="/agenda-liturgica"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#03637A] dark:text-[#FFCC36] hover:text-[#FFA82A] transition-colors pt-2 min-h-[44px]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--brand-twilight)] dark:text-[#FFCC36] hover:text-[#FFA82A] transition-colors pt-2 min-h-[44px]"
             >
               <span>Ver horários e orientações</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -228,7 +226,7 @@ export function HomeHeroSection({
 
             <a
               href="#secretaria"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#03637A] dark:text-[#FFCC36] hover:text-[#FFA82A] transition-colors pt-2 min-h-[44px]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--brand-twilight)] dark:text-[#FFCC36] hover:text-[#FFA82A] transition-colors pt-2 min-h-[44px]"
             >
               <span>Pedir certidão ou agendamento</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -236,6 +234,11 @@ export function HomeHeroSection({
           </div>
 
         </div>
+      </div>
+
+      {/* 2.5 FAIXA LITÚRGICA ÚNICA (10px degradê + Tempo Litúrgico / Santo Mártir ao centro) */}
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-5">
+        <LiturgicalGradientStrip />
       </div>
 
       {/* 3. MODAL DE TRANSMISSÃO AO VIVO COM VÍDEO OFICIAL DE ST. PATRICK'S */}

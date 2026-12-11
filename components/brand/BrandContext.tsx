@@ -14,12 +14,14 @@ const DEFAULT_LOGOS: BrandLogos = {
 export interface LiturgicalContextValue {
   colorName: string;
   season: string;
+  celebrationName: string;
   theme: LiturgicalColorTheme;
 }
 
 const DEFAULT_LITURGY: LiturgicalContextValue = {
   colorName: 'Verde',
   season: 'Tempo Comum',
+  celebrationName: '',
   theme: getLiturgicalColorTheme('Verde'),
 };
 
@@ -37,7 +39,7 @@ const SocialLinksContext = createContext<ParishSocialLinks>(DEFAULT_SOCIAL_LINKS
 
 interface BrandProviderProps {
   logos?: BrandLogos | null;
-  liturgy?: { colorName: string; season: string } | null;
+  liturgy?: { colorName: string; season: string; celebrationName?: string } | null;
   socialLinks?: ParishSocialLinks | null;
   children: React.ReactNode;
 }
@@ -48,6 +50,7 @@ export const LITURGY_SIM_EVENT = 'ecclesiam-liturgy-sim-changed';
 export function BrandProvider({ logos, liturgy, socialLinks, children }: BrandProviderProps) {
   const baseColorName = liturgy?.colorName || 'Verde';
   const baseSeason = liturgy?.season || 'Tempo Comum';
+  const baseCelebrationName = liturgy?.celebrationName || '';
   const [simOverride, setSimOverride] = useState<{ colorName: string; season: string } | null>(null);
 
   useEffect(() => {
@@ -92,9 +95,11 @@ export function BrandProvider({ logos, liturgy, socialLinks, children }: BrandPr
 
   const colorName = simOverride?.colorName || baseColorName;
   const season = simOverride?.season || baseSeason;
+  const celebrationName = simOverride?.colorName ? '' : baseCelebrationName;
   const liturgyValue: LiturgicalContextValue = {
     colorName,
     season,
+    celebrationName,
     theme: getLiturgicalColorTheme(colorName),
   };
 
@@ -122,16 +127,14 @@ export function useLiturgicalContext(): LiturgicalContextValue {
 }
 
 /**
- * Estilo padronizado de botões principais (CTAs) seguindo a cor litúrgica do dia,
- * com contraste automático entre texto escuro (Branco/Dourado) e claro (demais cores).
+ * Estilo padronizado de botões principais (CTAs) obedecendo exclusivamente ao esquema de cores do Admin.
  */
-export function getLiturgicalButtonStyle(theme: LiturgicalColorTheme): React.CSSProperties {
-  const isLight = theme.color === 'branco';
+export function getLiturgicalButtonStyle(_theme?: LiturgicalColorTheme): React.CSSProperties {
   return {
-    background: `linear-gradient(135deg, ${theme.hex} 0%, ${theme.hexSoft} 100%)`,
-    borderColor: `${theme.hexSoft}90`,
-    color: isLight ? '#2D1A16' : '#FAF6F0',
-    boxShadow: `0 12px 28px -8px ${theme.hex}80`,
+    background: 'linear-gradient(135deg, var(--primary, #8B1E22) 0%, var(--primary-hover, #6E161A) 100%)',
+    borderColor: 'rgba(200, 164, 99, 0.40)',
+    color: '#FAF6F0',
+    boxShadow: '0 12px 24px -10px rgba(45, 26, 22, 0.45)',
   };
 }
 

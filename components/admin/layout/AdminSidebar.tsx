@@ -85,7 +85,6 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: '/admin/emails', label: 'E-mails & Caixas Postais', icon: Mail, badge: 'SaaS' },
       { href: '/admin/usuarios', label: 'Gestão de Usuários', icon: ShieldCheck, badge: 'RBAC' },
-      { href: '/admin/marca', label: 'Hub de Marca & Moodboard', icon: Palette, badge: 'Novo' },
       { href: '/admin/configuracoes', label: 'Dados da Paróquia', icon: Settings },
       { href: '/admin/aparencia', label: 'Tema Litúrgico', icon: Sparkles },
     ],

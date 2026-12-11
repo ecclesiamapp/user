@@ -22,7 +22,7 @@ import {
 import { ResolvedEventTheme } from '@/lib/events';
 import { isPhaseActive } from '@/lib/release-config';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
-import { ParishEmblem, LiturgicalSeasonBadge } from '@/components/brand/BrandContext';
+import { ParishEmblem } from '@/components/brand/BrandContext';
 
 interface CathedralMobileDrawerProps {
   isOpen: boolean;
@@ -108,12 +108,6 @@ export function CathedralMobileDrawer({
               <X className="w-5 h-5" />
             </button>
           </div>
-
-          {!themeOverride && (
-            <div className="pt-1">
-              <LiturgicalSeasonBadge compact />
-            </div>
-          )}
 
           {hasAdminSession && (
             <Link

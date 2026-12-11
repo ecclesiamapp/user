@@ -204,19 +204,12 @@ export default async function CommunityDetailPage({ params }: Props) {
 
   return (
     <CommunityAccessibilityProvider>
-      <div className="min-h-screen bg-[#F6F2EB] text-[#2D1A16] flex flex-col justify-between selection:bg-[#FFA82A] selection:text-[#2D1A16]">
+      <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col justify-between selection:bg-[#FFA82A] selection:text-[#2D1A16] transition-colors duration-200">
         {/* 0. SEO Estruturado Schema.org */}
         <CommunityJsonLd community={community} parishName={parish?.name} />
 
         {/* 1. Header Minimalista & Exclusivo da Comunidade */}
         <CommunityHeader community={community} googleMapsUrl={googleMapsUrl} />
-
-        {/* 1.1. Faixa Litúrgica Sutil (Cor e Comemoração do Dia - TASK-41B) */}
-        <CommunityLiturgicalBanner
-          liturgicalTheme={liturgicalTheme}
-          celebrationTitle={liturgicalTitle}
-          celebrationDay={liturgicalDay}
-        />
 
       {/* 2. Hero Monumental com Card Flutuante da Próxima Celebração */}
       <CommunityHero
@@ -226,6 +219,15 @@ export default async function CommunityDetailPage({ params }: Props) {
         wazeUrl={wazeUrl}
         liturgicalTheme={liturgicalTheme}
       />
+
+      {/* 2.5 Faixa Litúrgica Única (10px degradê + Tempo Litúrgico / Santo Mártir ao centro) */}
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-6 w-full">
+        <CommunityLiturgicalBanner
+          liturgicalTheme={liturgicalTheme}
+          celebrationTitle={liturgicalTitle}
+          celebrationDay={liturgicalDay}
+        />
+      </div>
 
       {/* 3. Grade Principal de 5 Cards Numerados (Diagramação Exata do Mockup) */}
       <main className="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 sm:py-14 w-full flex-1">
@@ -282,10 +284,10 @@ export default async function CommunityDetailPage({ params }: Props) {
             <div className="flex items-center gap-2 pb-3 border-b border-[#C8A463]/30">
               <ImageIcon className="w-5 h-5 text-amber-600" />
               <div>
-                <h2 className="font-serif text-2xl font-bold tracking-tight text-[#2D1A16]">
+                <h2 className="font-serif text-2xl font-bold tracking-tight text-[var(--dash-text-primary)]">
                   Álbuns & Momentos da Comunidade
                 </h2>
-                <p className="text-xs text-[#6A5A50]">
+                <p className="text-xs text-[var(--dash-text-secondary)]">
                   Registros fotográficos de festas de padroeiros, sacramentos e confraternizações.
                 </p>
               </div>
@@ -295,10 +297,10 @@ export default async function CommunityDetailPage({ params }: Props) {
               {galleries.map((album) => {
                 const photos = Array.isArray(album.photos) ? album.photos : [];
                 return (
-                  <Card key={album.id} className="overflow-hidden p-0 flex flex-col justify-between rounded-2xl bg-[#1D1614] border border-[#C8A463]/30">
+                  <Card key={album.id} className="overflow-hidden p-0 flex flex-col justify-between rounded-2xl surface-ivory-bento bg-[#1D1614] border border-[#C8A463]/30">
                     <div>
                       {album.cover_image_url && (
-                        <div className="h-44 w-full bg-[#251B18] overflow-hidden">
+                        <div className="h-44 w-full bg-[var(--dash-surface-secondary)] overflow-hidden">
                           <img
                             src={album.cover_image_url}
                             alt={album.title}

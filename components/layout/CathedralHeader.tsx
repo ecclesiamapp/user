@@ -96,16 +96,16 @@ export function CathedralHeader({
 
   const t = themeOverride;
   const headerVars = {
-    '--hdr-bg': t ? `rgba(${t.pageBgRgb}, 0.95)` : 'rgba(var(--brand-contrast-dark-rgb), 0.96)',
-    '--hdr-border': t ? `${t.secondary}40` : 'rgba(200, 164, 99, 0.25)',
+    '--hdr-bg': t ? `rgba(${t.pageBgRgb}, 0.95)` : 'var(--chrome-red)',
+    '--hdr-border': t ? `${t.secondary}40` : 'var(--chrome-red-border)',
     '--hdr-emblem-bg': t
       ? `linear-gradient(135deg, ${t.primary}, ${t.surfaceBg}, ${t.pageBg})`
       : 'linear-gradient(135deg, #8B1E22, #5E1417, #2D1A16)',
     '--hdr-emblem-border': t ? `${t.secondary}70` : 'rgba(200, 164, 99, 0.40)',
-    '--hdr-accent': t ? t.secondary : '#FFCC36',
+    '--hdr-accent': t ? t.secondary : 'var(--brand-gold-500, #FFCC36)',
     '--hdr-gold-muted': t ? `${t.secondary}CC` : '#C8A463',
     '--hdr-nav-text': t ? t.textSecondary : '#EAE3D9',
-    '--hdr-dropdown-bg': t ? `rgba(${t.pageBgRgb}, 0.98)` : 'rgba(var(--brand-contrast-dark-rgb), 0.98)',
+    '--hdr-dropdown-bg': t ? `rgba(${t.pageBgRgb}, 0.98)` : 'var(--chrome-red)',
     '--hdr-item-hover': t ? `${t.primary}55` : 'rgba(139, 30, 34, 0.30)',
     '--hdr-live-bg': t ? `${t.primary}55` : 'rgba(139, 30, 34, 0.30)',
     '--hdr-live-border': t ? `${t.secondary}66` : 'rgba(211, 47, 47, 0.60)',
@@ -154,17 +154,6 @@ export function CathedralHeader({
         }}
         className="sticky top-0 z-40 w-full backdrop-blur-md border-b transition-all select-none"
       >
-        {/* Fio Litúrgico Sutil no topo do cabeçalho */}
-        {!themeOverride && (
-          <div
-            aria-hidden="true"
-            className="h-[3px] w-full"
-            style={{
-              background: `linear-gradient(90deg, transparent 0%, ${liturgicalTheme.hex} 20%, ${liturgicalTheme.hexSoft} 50%, ${liturgicalTheme.hex} 80%, transparent 100%)`,
-            }}
-            title={`${season} • Cor Litúrgica: ${liturgicalTheme.shortName}`}
-          />
-        )}
         {/* CONTAINER COM A MÉTRICA EXATA DO SITE: max-w-[1240px] mx-auto px-3 sm:px-4 xl:px-6 */}
         <div className="max-w-[1240px] mx-auto px-3 sm:px-4 xl:px-6 h-20 flex items-center justify-between gap-2 xl:gap-4 relative">
           
@@ -187,7 +176,7 @@ export function CathedralHeader({
               <span className="block font-cinzel text-sm sm:text-base xl:text-lg font-bold tracking-[0.04em] xl:tracking-[0.06em] text-[#FAF6F0] uppercase leading-tight group-hover:text-[var(--hdr-accent)] transition-colors whitespace-nowrap">
                 Catedral
               </span>
-              <span className="block font-serif italic text-[11px] sm:text-xs xl:text-sm text-[#FFCC36] tracking-wide leading-tight mt-0.5 whitespace-nowrap">
+              <span className="block font-serif italic text-[11px] sm:text-xs xl:text-sm text-[var(--brand-gold-500)] tracking-wide leading-tight mt-0.5 whitespace-nowrap">
                 Sagrado Coração de Jesus
               </span>
             </div>
@@ -421,7 +410,7 @@ export function CathedralHeader({
               <Link
                 href="/meu-espaco"
                 onClick={closeAllMenus}
-                className="whitespace-nowrap hover:text-[var(--hdr-accent)] hover:bg-[var(--dash-surface)]/5 transition-all py-1 px-1.5 xl:py-2 xl:px-2.5 rounded-lg flex items-center gap-1 text-[#FFCC36] text-[11px] xl:text-xs font-bold"
+                className="whitespace-nowrap hover:text-[var(--hdr-accent)] hover:bg-[var(--dash-surface)]/5 transition-all py-1 px-1.5 xl:py-2 xl:px-2.5 rounded-lg flex items-center gap-1 text-[var(--brand-gold-500)] text-[11px] xl:text-xs font-bold"
               >
                 <User className="w-3 h-3 xl:w-3.5 xl:h-3.5 shrink-0" />
                 <span>Meu Espaço</span>

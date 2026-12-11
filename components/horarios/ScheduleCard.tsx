@@ -109,7 +109,7 @@ export function ScheduleCard({ schedule, community }: ScheduleCardProps) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--dash-text-secondary)] hover:text-[#8B1E22] dark:hover:text-[#FFA82A] transition-colors py-1.5"
         >
-          <Navigation className="w-3.5 h-3.5 text-[#03637A] dark:text-[#41B8D5]" />
+          <Navigation className="w-3.5 h-3.5 text-[var(--brand-twilight)] dark:text-[#41B8D5]" />
           <span>Como Chegar</span>
         </a>
 

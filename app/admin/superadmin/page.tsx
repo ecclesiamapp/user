@@ -10,6 +10,7 @@ import {
   Plus,
   Users,
   Activity,
+  Palette,
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import {
@@ -31,8 +32,9 @@ import {
   CredentialsSupportTab,
   SecurityAuditTab,
 } from '@/components/admin/superadmin';
+import { BrandStudioPanel } from '@/components/admin/brand';
 
-type SuperadminTab = 'parishes' | 'credentials' | 'security';
+type SuperadminTab = 'parishes' | 'brand' | 'credentials' | 'security';
 
 export default function SuperadminHubPage() {
   const supabase = createClient();
@@ -380,6 +382,12 @@ export default function SuperadminHubPage() {
               count: parishes.length,
             },
             {
+              key: 'brand' as SuperadminTab,
+              label: 'Marca & Cores (Studio)',
+              icon: Palette,
+              count: parishes.length,
+            },
+            {
               key: 'credentials' as SuperadminTab,
               label: 'Suporte de Senhas & Credenciais',
               icon: KeyRound,
@@ -437,6 +445,33 @@ export default function SuperadminHubPage() {
             onUpdateParish={handleUpdateParish}
             onOpenProvisionModal={() => setProvisionOpen(true)}
           />
+        )}
+
+        {activeTab === 'brand' && (
+          <div className="space-y-4">
+            {parishes.length > 1 && (
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)]">
+                  Paróquia em edição:
+                </span>
+                <select
+                  value={activeParish?.id || 'c0000000-0000-0000-0000-000000000001'}
+                  onChange={(e) => setActiveParishId(e.target.value)}
+                  className="dash-select rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-hover)] pl-3.5 pr-10 py-2 text-xs font-bold text-[var(--dash-text-primary)]"
+                >
+                  {parishes.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+            <BrandStudioPanel
+              parishId={activeParish?.id || 'c0000000-0000-0000-0000-000000000001'}
+              parishName={activeParish?.name || 'Catedral do Sagrado Coração de Jesus'}
+            />
+          </div>
         )}
 
         {activeTab === 'credentials' && (

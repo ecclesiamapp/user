@@ -26,7 +26,7 @@ export function PastorSpotlight({ whatsappNumber = '552737221234' }: PastorSpotl
         </div>
         <a 
           href="#comunidades"
-          className="text-xs sm:text-sm font-bold text-[#03637A] hover:text-[#02495A] dark:text-[#38BDF8] dark:hover:text-[#7DD3FC] inline-flex items-center gap-1 transition-colors min-h-[44px]"
+          className="text-xs sm:text-sm font-bold text-[var(--brand-twilight)] hover:opacity-80 dark:text-[#38BDF8] dark:hover:text-[#7DD3FC] inline-flex items-center gap-1 transition-colors min-h-[44px]"
         >
           <span>Conhecer nossas 12 comunidades</span>
           <ChevronRight className="w-4 h-4" />

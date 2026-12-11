@@ -33,6 +33,14 @@
   --primary: #8B1E22;                   /* Vermelho Sagrado Coração */
   --primary-foreground: #FFFFFF;
   --primary-hover: #721C24;
+
+  /* Tema Claro: Fundo Branco + Blocos Marfim + Menu/Rodapé Vermelho */
+  --surface-ivory: #F6F0E4;
+  --surface-ivory-border: #E5D9C3;
+  --surface-ivory-text: #2B1810;
+  --surface-ivory-muted: #5C4438;
+  --chrome-red: var(--primary, #8B1E22);
+  --chrome-red-border: rgba(200, 164, 99, 0.35);
   
   --whatsapp: #25D366;
   --live: #D32F2F;
@@ -56,6 +64,13 @@
 
   --dash-border: #2E353F;               /* Borda discreta escura */
   --dash-border-subtle: #22272E;
+
+  --surface-ivory: var(--brand-contrast-dark, #16181B);
+  --surface-ivory-border: rgba(200, 164, 99, 0.35);
+  --surface-ivory-text: #FAF6F0;
+  --surface-ivory-muted: #CBD5E1;
+  --chrome-red: var(--brand-contrast-dark-deep, #16181B);
+  --chrome-red-border: rgba(200, 164, 99, 0.25);
 }
 
 @theme inline {
@@ -82,6 +97,36 @@
   --font-display: var(--font-cinzel), 'Cinzel', serif;
   --font-cinzel: var(--font-cinzel), 'Cinzel', serif;
   --font-cormorant: var(--font-cormorant), Georgia, serif;
+}
+
+/* Cards Bento dos Mini-sites (Marfim #F6F0E4 no Tema Claro, Escuro Solene no Tema Escuro) */
+:root:not(.dark) .surface-ivory-bento {
+  background: var(--surface-ivory) !important;
+  border-color: var(--surface-ivory-border) !important;
+  color: var(--surface-ivory-text) !important;
+  box-shadow: 0 12px 30px -12px rgba(43, 24, 16, 0.14) !important;
+}
+
+:root:not(.dark) .surface-ivory-bento h2,
+:root:not(.dark) .surface-ivory-bento h3 {
+  color: var(--surface-ivory-text) !important;
+}
+
+:root:not(.dark) .surface-ivory-bento p {
+  color: var(--surface-ivory-muted) !important;
+}
+
+:root:not(.dark) .surface-ivory-bento .ivory-inner-tile,
+:root:not(.dark) .surface-ivory-bento [class*="bg-[#2D211D"] {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: var(--surface-ivory-border) !important;
+  color: var(--surface-ivory-text) !important;
+}
+
+:root:not(.dark) .surface-ivory-bento [class*="text-white"]:not([class*="bg-[#8B1E22]"]):not([class*="bg-[#E53935]"]):not([class*="bg-emerald"]),
+:root:not(.dark) .surface-ivory-bento [class*="text-[#FFF3E3]"],
+:root:not(.dark) .surface-ivory-bento [class*="text-[#EAE3D9]"] {
+  color: var(--surface-ivory-text) !important;
 }
 
 /* Tipografia Sacra Monumental (St. Patrick's Cathedral NYC) */
