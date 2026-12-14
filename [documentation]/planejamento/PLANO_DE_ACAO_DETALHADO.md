@@ -244,6 +244,15 @@
 ### Tarefas Técnicas & Entregas:
 - [ ] **TASK-84:** Depurar e validar ponta-a-ponta a simulação de cores litúrgicas e da Coroa do Advento entre `/admin/aparencia` e o portal público (`Ver no Portal Público`), garantindo que a pré-visualização funcione de forma confiável sem afetar visitantes comuns. *(~45 a 60 min)*
 
+---
+
+## 🔒 FASE 18: Blindagem de Segurança & Conformidade Pré-Go-Live
+* **Objetivo:** Fechar pendências de RLS, autenticação em duas etapas (2FA/MFA) e conformidade LGPD levantadas na auditoria pré-lançamento.
+
+### Tarefas Técnicas & Entregas:
+- [ ] **TASK-85:** Criar migração SQL de Row Level Security (RLS) para a tabela `parish_mailboxes` em `supabase/migrations/`, garantindo isolamento estrito por `parish_id` no banco de dados (complementando a blindagem de `app/api/admin/emails/route.ts`). *(~10 a 15 min)*
+- [ ] **TASK-86:** Ativar 2FA (MFA) no Supabase Auth para contas `superadmin` e `paroco`, e executar diagnóstico LGPD (`lgpd-audit`) para validar DSAR, audit logging e plano de resposta a incidentes antes do Go-Live. *(~20 a 30 min)*
+
 
 
 

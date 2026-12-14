@@ -2,8 +2,24 @@ import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { requireAuthenticatedAdmin } from "@/lib/security/serverAuth";
 import { createClient as createServerSupabaseClient } from "@/utils/supabase/server";
+import type { UserRole } from "@/types";
 
 export const dynamic = "force-dynamic";
+
+const EMAILS_ALLOWED_ROLES: UserRole[] = ["superadmin", "paroco", "secretaria"];
+
+function resolveTenantScope(auth: { role: UserRole; parishId: string | null }) {
+  if (auth.role !== "superadmin" && !auth.parishId) {
+    return {
+      ok: false as const,
+      response: NextResponse.json(
+        { error: "Paróquia vinculada não identificada para esta operação." },
+        { status: 403 }
+      ),
+    };
+  }
+  return { ok: true as const, parishId: auth.parishId };
+}
 
 async function getSupabase() {
   const cookieStore = await cookies();
@@ -15,8 +31,14 @@ async function getSupabase() {
  * Lista todas as caixas postais da paróquia ativa.
  */
 export async function GET(req: NextRequest) {
-  const auth = await requireAuthenticatedAdmin({ request: req });
+  const auth = await requireAuthenticatedAdmin({
+    request: req,
+    allowedRoles: EMAILS_ALLOWED_ROLES,
+  });
   if (!auth.ok) return auth.response;
+
+  const scope = resolveTenantScope(auth);
+  if (!scope.ok) return scope.response;
 
   try {
     const supabase = await getSupabase();
@@ -26,9 +48,9 @@ export async function GET(req: NextRequest) {
       .select("*")
       .order("created_at", { ascending: true });
 
-    // Se não for superadmin, restringe à paróquia do usuário
-    if (auth.role !== "superadmin" && auth.parishId) {
-      query = query.eq("parish_id", auth.parishId);
+    // Se não for superadmin, restringe obrigatoriamente à paróquia do usuário
+    if (auth.role !== "superadmin" && scope.parishId) {
+      query = query.eq("parish_id", scope.parishId);
     }
 
     const { data: mailboxes, error } = await query;
@@ -70,8 +92,14 @@ export async function GET(req: NextRequest) {
  * Cria uma nova caixa postal corporativa gerenciada.
  */
 export async function POST(req: NextRequest) {
-  const auth = await requireAuthenticatedAdmin({ request: req });
+  const auth = await requireAuthenticatedAdmin({
+    request: req,
+    allowedRoles: EMAILS_ALLOWED_ROLES,
+  });
   if (!auth.ok) return auth.response;
+
+  const scope = resolveTenantScope(auth);
+  if (!scope.ok) return scope.response;
 
   try {
     const body = await req.json();
@@ -81,6 +109,7 @@ export async function POST(req: NextRequest) {
       storageAllocatedMb = 5120,
       provider = "zoho",
       domain = "catedraldecolatina.org.br",
+      parishId: requestedParishId,
     } = body;
 
     // Validação de formato do username
@@ -97,7 +126,17 @@ export async function POST(req: NextRequest) {
 
     const cleanDisplayName = String(displayName || cleanUsername).trim();
     const emailAddress = `${cleanUsername}@${domain}`;
-    const targetParishId = auth.parishId || "c0000000-0000-0000-0000-000000000001";
+    const targetParishId =
+      auth.role === "superadmin"
+        ? scope.parishId || (typeof requestedParishId === "string" ? requestedParishId.trim() : "")
+        : scope.parishId;
+
+    if (!targetParishId) {
+      return NextResponse.json(
+        { error: "Paróquia de destino não identificada para criação da caixa postal." },
+        { status: 400 }
+      );
+    }
 
     const supabase = await getSupabase();
 
@@ -167,8 +206,14 @@ export async function POST(req: NextRequest) {
  * Atualiza status, nome ou redefinição de senha de uma caixa.
  */
 export async function PATCH(req: NextRequest) {
-  const auth = await requireAuthenticatedAdmin({ request: req });
+  const auth = await requireAuthenticatedAdmin({
+    request: req,
+    allowedRoles: EMAILS_ALLOWED_ROLES,
+  });
   if (!auth.ok) return auth.response;
+
+  const scope = resolveTenantScope(auth);
+  if (!scope.ok) return scope.response;
 
   try {
     const body = await req.json();
@@ -191,18 +236,29 @@ export async function PATCH(req: NextRequest) {
       updates.status = status;
     }
 
-    const { data: updated, error } = await supabase
+    let updateQuery = supabase
       .from("parish_mailboxes")
       .update(updates)
-      .eq("id", id)
-      .select()
-      .single();
+      .eq("id", id);
+
+    if (auth.role !== "superadmin" && scope.parishId) {
+      updateQuery = updateQuery.eq("parish_id", scope.parishId);
+    }
+
+    const { data: updated, error } = await updateQuery.select().maybeSingle();
 
     if (error) {
       console.error("[API_EMAILS_PATCH_ERROR]", error);
       return NextResponse.json(
         { error: "Falha ao atualizar dados da caixa postal." },
         { status: 500 }
+      );
+    }
+
+    if (!updated) {
+      return NextResponse.json(
+        { error: "Caixa postal não encontrada ou sem permissão nesta paróquia." },
+        { status: 404 }
       );
     }
 
@@ -224,8 +280,14 @@ export async function PATCH(req: NextRequest) {
  * Remove uma caixa postal da paróquia.
  */
 export async function DELETE(req: NextRequest) {
-  const auth = await requireAuthenticatedAdmin({ request: req });
+  const auth = await requireAuthenticatedAdmin({
+    request: req,
+    allowedRoles: EMAILS_ALLOWED_ROLES,
+  });
   if (!auth.ok) return auth.response;
+
+  const scope = resolveTenantScope(auth);
+  if (!scope.ok) return scope.response;
 
   try {
     const { searchParams } = new URL(req.url);
@@ -239,10 +301,16 @@ export async function DELETE(req: NextRequest) {
     }
 
     const supabase = await getSupabase();
-    const { error } = await supabase
+    let deleteQuery = supabase
       .from("parish_mailboxes")
       .delete()
       .eq("id", id);
+
+    if (auth.role !== "superadmin" && scope.parishId) {
+      deleteQuery = deleteQuery.eq("parish_id", scope.parishId);
+    }
+
+    const { error } = await deleteQuery;
 
     if (error) {
       return NextResponse.json(

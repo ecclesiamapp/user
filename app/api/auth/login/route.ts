@@ -1,10 +1,9 @@
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import {
-  checkServerRateLimit,
+  checkDistributedRateLimit,
   extractClientIp,
-  recordServerRateLimitFailure,
-  resetServerRateLimit,
+  resetDistributedRateLimit,
 } from '@/lib/security/rateLimit';
 import {
   recordServerAuditEvent,
@@ -49,24 +48,44 @@ export async function POST(request: NextRequest) {
     const clientIp = extractClientIp(request.headers);
     const userAgent = request.headers.get('user-agent');
     const rateKey = `login:${cleanEmail}::${clientIp}`;
-    const rateStatus = checkServerRateLimit(rateKey);
+    const accountRateKey = `login-account:${cleanEmail}`;
 
-    if (!rateStatus.allowed) {
+    // Reserva atômica simultânea (IP+conta e conta isolada) antes de consultar o Supabase Auth,
+    // evitando race condition por requisições paralelas e bypass por rotação de IPs/IPv6.
+    const [ipRate, accountRate] = await Promise.all([
+      checkDistributedRateLimit(rateKey),
+      checkDistributedRateLimit(accountRateKey),
+    ]);
+
+    const blockedStatus = !accountRate.allowed
+      ? accountRate
+      : !ipRate.allowed
+      ? ipRate
+      : null;
+    const remainingAttempts = Math.min(
+      ipRate.remainingAttempts,
+      accountRate.remainingAttempts
+    );
+
+    if (blockedStatus) {
       await recordServerAuditEvent({
         email: cleanEmail,
         eventType: 'login_blocked_rate_limit',
         ipHint: clientIp,
         userAgent,
-        metadata: { retryAfterSeconds: rateStatus.retryAfterSeconds },
+        metadata: {
+          retryAfterSeconds: blockedStatus.retryAfterSeconds,
+          scope: !accountRate.allowed ? 'account' : 'ip_and_account',
+        },
       });
 
       return NextResponse.json(
         {
           ok: false,
           lockedOut: true,
-          retryAfterSeconds: rateStatus.retryAfterSeconds,
+          retryAfterSeconds: blockedStatus.retryAfterSeconds,
           error: `Muitas tentativas de login. Aguarde ${Math.ceil(
-            rateStatus.retryAfterSeconds / 60
+            blockedStatus.retryAfterSeconds / 60
           )} minuto(s) e tente novamente.`,
         },
         { status: 429 }
@@ -143,7 +162,10 @@ export async function POST(request: NextRequest) {
         .update({ last_sign_in_at: new Date().toISOString() })
         .eq('id', profile.id);
 
-      resetServerRateLimit(rateKey);
+      await Promise.all([
+        resetDistributedRateLimit(rateKey),
+        resetDistributedRateLimit(accountRateKey),
+      ]);
       await recordServerAuditEvent({
         email: cleanEmail,
         eventType: 'login_success',
@@ -175,11 +197,10 @@ export async function POST(request: NextRequest) {
         const typedProfile = legacyProfile as UserProfile;
 
         if (typedProfile.status === 'pendente') {
-          const nextLimit = recordServerRateLimitFailure(rateKey);
           return NextResponse.json(
             {
               ok: false,
-              remainingAttempts: nextLimit.remainingAttempts,
+              remainingAttempts,
               error:
                 'Seu pedido de acesso ainda aguarda aprovação do Administrador da Paróquia.',
             },
@@ -188,11 +209,10 @@ export async function POST(request: NextRequest) {
         }
 
         if (typedProfile.status === 'bloqueado') {
-          const nextLimit = recordServerRateLimitFailure(rateKey);
           return NextResponse.json(
             {
               ok: false,
-              remainingAttempts: nextLimit.remainingAttempts,
+              remainingAttempts,
               error: 'Este acesso foi bloqueado pela administração.',
             },
             { status: 403 }
@@ -257,7 +277,10 @@ export async function POST(request: NextRequest) {
               });
 
             if (!secondSignInErr && signedInAfterMigration.user) {
-              resetServerRateLimit(rateKey);
+              await Promise.all([
+                resetDistributedRateLimit(rateKey),
+                resetDistributedRateLimit(accountRateKey),
+              ]);
               await recordServerAuditEvent({
                 email: cleanEmail,
                 eventType: 'login_success',
@@ -287,21 +310,25 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const updatedRate = recordServerRateLimitFailure(rateKey);
     await recordServerAuditEvent({
       email: cleanEmail,
       eventType: 'login_failed',
       ipHint: clientIp,
       userAgent,
-      metadata: { remainingAttempts: updatedRate.remainingAttempts },
+      metadata: { remainingAttempts },
     });
 
-    if (!updatedRate.allowed) {
+    if (remainingAttempts <= 0) {
+      const retryAfterSeconds = Math.max(
+        ipRate.retryAfterSeconds,
+        accountRate.retryAfterSeconds,
+        180
+      );
       return NextResponse.json(
         {
           ok: false,
           lockedOut: true,
-          retryAfterSeconds: updatedRate.retryAfterSeconds,
+          retryAfterSeconds,
           remainingAttempts: 0,
           error:
             'Muitas tentativas incorretas. Acesso temporariamente bloqueado por 3 minutos.',
@@ -313,7 +340,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
-        remainingAttempts: updatedRate.remainingAttempts,
+        remainingAttempts,
         error: 'E-mail ou senha de acesso incorretos.',
       },
       { status: 401 }

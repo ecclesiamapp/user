@@ -50,6 +50,10 @@ function cleanupExpiredBuckets(now: number, windowMs: number): void {
 }
 
 export function extractClientIp(headers: Headers): string {
+  // Prioriza o cabeçalho confiável de borda da Cloudflare (Proxy Nuvem Laranja)
+  const cfConnectingIp = headers.get("cf-connecting-ip")?.trim();
+  if (cfConnectingIp) return cfConnectingIp;
+
   const forwarded = headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim();
@@ -131,5 +135,88 @@ export function recordServerRateLimitFailure(
 
 export function resetServerRateLimit(key: string): void {
   buckets.delete(key);
+}
+
+/**
+ * Rate limiter distribuído opcional via Upstash Redis REST API.
+ * Quando UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN não estão configurados
+ * (ou em caso de timeout de rede), faz fallback seguro para o limiter em memória.
+ */
+export async function checkDistributedRateLimit(
+  key: string,
+  config: RateLimitConfig = {}
+): Promise<RateLimitStatus> {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+
+  if (!upstashUrl || !upstashToken) {
+    const local = checkServerRateLimit(key, config);
+    if (!local.allowed) return local;
+    return recordServerRateLimitFailure(key, config);
+  }
+
+  const maxAttempts = config.maxAttempts ?? DEFAULT_MAX_ATTEMPTS;
+  const windowSeconds = Math.max(
+    1,
+    Math.ceil((config.windowMs ?? DEFAULT_WINDOW_MS) / 1000)
+  );
+  const redisKey = `ecclesiam:rl:${key}`;
+
+  try {
+    const res = await fetch(`${upstashUrl}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${upstashToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([
+        ["INCR", redisKey],
+        ["EXPIRE", redisKey, windowSeconds, "NX"],
+        ["TTL", redisKey],
+      ]),
+      signal: AbortSignal.timeout(1500),
+    });
+
+    if (!res.ok) {
+      return checkServerRateLimit(key, config);
+    }
+
+    const data = (await res.json()) as Array<{ result?: number }>;
+    const count = Number(data?.[0]?.result ?? 1);
+    const ttl = Math.max(1, Number(data?.[2]?.result ?? windowSeconds));
+
+    if (count > maxAttempts) {
+      return {
+        allowed: false,
+        remainingAttempts: 0,
+        retryAfterSeconds: ttl,
+      };
+    }
+
+    return {
+      allowed: true,
+      remainingAttempts: Math.max(0, maxAttempts - count),
+      retryAfterSeconds: 0,
+    };
+  } catch {
+    return checkServerRateLimit(key, config);
+  }
+}
+
+export async function resetDistributedRateLimit(key: string): Promise<void> {
+  resetServerRateLimit(key);
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!upstashUrl || !upstashToken) return;
+
+  try {
+    await fetch(`${upstashUrl}/del/${encodeURIComponent(`ecclesiam:rl:${key}`)}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${upstashToken}` },
+      signal: AbortSignal.timeout(1500),
+    });
+  } catch {
+    // Falha silenciosa no reset remoto não bloqueia autenticação bem-sucedida
+  }
 }
 
