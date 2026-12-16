@@ -8,7 +8,7 @@ import {
   Share2,
   Navigation,
   Maximize2,
-  Sparkles,
+  CalendarDays,
   ChevronRight,
   Church,
   FileDown,
@@ -92,7 +92,7 @@ export function EventHeroSection({
                 background: `radial-gradient(ellipse at 50% 40%, ${eventTheme.primary}75 0%, ${eventTheme.pageBg} 75%)`,
               }}
             >
-              <Sparkles className="w-20 h-20 opacity-25" style={{ color: eventTheme.secondary }} />
+              <Church className="w-20 h-20 opacity-25" style={{ color: eventTheme.secondary }} />
             </div>
           )}
 
@@ -151,14 +151,14 @@ export function EventHeroSection({
 
               <div>
                 <span
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider border backdrop-blur-md shadow-lg"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider border shadow-lg"
                   style={{
-                    backgroundColor: `${eventTheme.primary}E0`,
+                    backgroundColor: `${eventTheme.primary}F0`,
                     color: eventTheme.accent,
                     borderColor: `${eventTheme.secondary}80`,
                   }}
                 >
-                  <Sparkles className="w-3.5 h-3.5" style={{ color: eventTheme.secondary }} />
+                  <CalendarDays className="w-3.5 h-3.5" style={{ color: eventTheme.secondary }} />
                   <span>{badgeLabel}</span>
                 </span>
               </div>
@@ -168,9 +168,9 @@ export function EventHeroSection({
             <div className="flex flex-col items-end gap-2 text-right">
               <div className="inline-flex items-center gap-2 flex-wrap justify-end">
                 <div
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border backdrop-blur-md shadow-lg min-h-[38px]"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border shadow-lg min-h-[38px]"
                   style={{
-                    backgroundColor: `rgba(${rgb}, 0.68)`,
+                    backgroundColor: `rgba(${rgb}, 0.85)`,
                     borderColor: `${eventTheme.secondary}45`,
                     color: eventTheme.secondary,
                   }}
@@ -184,9 +184,9 @@ export function EventHeroSection({
                     type="button"
                     onClick={() => setLightboxOpen(true)}
                     title="Contemplar arte limpa em tela cheia"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border backdrop-blur-md transition-all hover:brightness-115 shadow-lg min-h-[38px] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all hover:brightness-115 shadow-lg min-h-[38px] cursor-pointer"
                     style={{
-                      backgroundColor: `rgba(${rgb}, 0.68)`,
+                      backgroundColor: `rgba(${rgb}, 0.85)`,
                       color: eventTheme.textPrimary,
                       borderColor: `${eventTheme.secondary}45`,
                     }}
@@ -198,9 +198,9 @@ export function EventHeroSection({
               </div>
 
               <div
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border backdrop-blur-sm text-xs drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
                 style={{
-                  backgroundColor: `rgba(${rgb}, 0.52)`,
+                  backgroundColor: `rgba(${rgb}, 0.78)`,
                   borderColor: `${eventTheme.secondary}28`,
                   color: eventTheme.textSecondary,
                 }}

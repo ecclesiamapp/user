@@ -8,7 +8,6 @@ import {
   Lock,
   UserCheck,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 import { ParishMovement } from '@/types/movements';
 
@@ -33,8 +32,8 @@ export function MovementLegalTermsStep({
           <ShieldCheck className="w-5 h-5" />
         </div>
         <div className="space-y-1">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FFCC36]">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FFCC36]">
+            <Lock className="w-3.5 h-3.5" />
             Compromisso de Privacidade da Catedral de Colatina
           </div>
           <h4 className="text-sm font-serif font-bold text-[#FAF6F0]">

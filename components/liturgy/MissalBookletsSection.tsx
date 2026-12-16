@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { FileText, Download, Eye, Calendar, Sparkles, CheckCircle2 } from 'lucide-react';
+import { FileText, Download, Eye, Calendar, CheckCircle2 } from 'lucide-react';
 import { Card, Badge, Button, Modal } from '@/components/ui';
 import { sampleMissalBooklets, MissalBooklet } from '@/lib/liturgy';
 import { createClient } from '@/utils/supabase/client';
@@ -153,7 +153,7 @@ export function MissalBookletsSection() {
         >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--dash-text-secondary)]">
             <div className="p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] space-y-2 text-center">
-              <Sparkles className="w-8 h-8 text-amber-400 mx-auto" />
+              <FileText className="w-8 h-8 text-amber-400 mx-auto" />
               <h4 className="font-bold text-sm text-[var(--dash-text-primary)]">
                 {selectedBooklet.theme}
               </h4>

@@ -9,7 +9,6 @@ import {
   Send, 
   CheckCircle2, 
   Loader2, 
-  Sparkles, 
   MessageCircle, 
   Calendar, 
   User, 
@@ -110,7 +109,7 @@ export function DizimoRegistrationForm({ parish, communities }: DizimoRegistrati
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--dash-border)] pb-4">
         <div>
           <span className="text-xs font-bold text-[#FFA82A] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
+            <HeartHandshake className="w-3.5 h-3.5" />
             Faça Parte da Nossa Família
           </span>
           <h2 className="font-cinzel text-xl sm:text-2xl font-bold uppercase tracking-wide text-[var(--dash-text-primary)] mt-1">

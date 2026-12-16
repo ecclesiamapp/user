@@ -2,7 +2,8 @@
 
 > **Documento Vivo de Controle de Tarefas e Próximos Passos**  
 > **Fonte Oficial de Verdade:** [`[documentation]/planejamento/PLANO_DESENVOLVIMENTO_NATAL_2026.md`](file:///c:/Users/Start/ecclesiam-app/%5Bdocumentation%5D/planejamento/PLANO_DESENVOLVIMENTO_NATAL_2026.md)  
-> **Atualização Contínua:** Mantido e escaneado pela skill `project_manager`
+> **Atualização Contínua:** Mantido e escaneado pela skill `project_manager`  
+> **Gate Obrigatório de Escopo (`/grill-me`):** Toda tarefa de implementação (`TASK-*`) **DEVE** passar por alinhamento interativo de escopo via **`/grill-me`** (perguntas diretas para fechar requisitos, fluxos, permissões e critérios de pronto) **antes** do início da codificação.
 
 ---
 
@@ -235,6 +236,35 @@
 - [x] **TASK-81:** [Item 03] Fazer auditoria técnica no código para aferir desempenho em celulares antigos/de entrada e internet lenta (bundle JS, hidratação, lazy loading, imagens/fontes e árvore DOM). *(~45 a 60 min)*
 - [x] **TASK-82:** [Item 04] Aferir a situação do painel Main Admin (`/admin` e sub-rotas) para validar se todos os fluxos operacionais estão funcionais e prontos para o Go-Live. *(~45 a 60 min)*
 - [x] **TASK-83:** [Item 05] Adicionar ao rodapé (`CathedralFooter`) as redes sociais da paróquia, com seção dedicada no painel Admin e persistência no Supabase para gerenciá-las. *(~35 a 45 min)*
+
+---
+
+## 🧪 FASE 17: Ajustes Pós-Homologação & Simulador Litúrgico
+* **Objetivo:** Depurar e finalizar recursos de homologação visual entre o painel administrativo e o portal público.
+
+### Tarefas Técnicas & Entregas:
+- [x] **TASK-84:** Depurar e validar ponta-a-ponta a simulação de cores litúrgicas e da Coroa do Advento entre `/admin/aparencia` e o portal público (`Ver no Portal Público`), garantindo que a pré-visualização funcione de forma confiável sem afetar visitantes comuns. *(~45 a 60 min)*
+
+---
+
+## 🔒 FASE 18: Blindagem de Segurança & Conformidade Pré-Go-Live
+* **Objetivo:** Fechar pendências de RLS, autenticação em duas etapas (2FA/MFA) e conformidade LGPD levantadas na auditoria pré-lançamento.
+
+### Tarefas Técnicas & Entregas:
+- [x] **TASK-85:** Criar migração SQL de Row Level Security (RLS) para a tabela `parish_mailboxes` em `supabase/migrations/`, garantindo isolamento estrito por `parish_id` no banco de dados (complementando a blindagem de `app/api/admin/emails/route.ts`). *(~10 a 15 min)*
+- [x] **TASK-86:** Ativar 2FA (MFA) no Supabase Auth para contas `superadmin` e `paroco`, e executar diagnóstico LGPD (`lgpd-audit`) para validar DSAR, audit logging e plano de resposta a incidentes antes do Go-Live. *(~20 a 30 min)*
+
+---
+
+## 📋 FASE 19: Acervo do Clero, Santo do Dia & Avisos das Comunidades
+* **Objetivo:** Completar o acervo fotográfico histórico dos párocos, criar gestão dinâmica do clero no Admin e ampliar o conteúdo pastoral com Santo do Dia e Avisos da Comunidade.
+* **Pré-requisito Obrigatório:** Passar cada tarefa de implementação pelo fluxo **`/grill-me`** para fechamento de escopo antes de codificar.
+
+### Tarefas Técnicas & Entregas:
+- [x] **TASK-87:** Auditoria de pesquisa nas fotos que faltam dos párocos históricos da Catedral (levantamento de acervo diocesano/paroquial, padronização `600x750` WebP e atualização em `parish_pastors_succession`). *(~45 a 60 min)*
+- [x] **TASK-88:** Implementar sistema de adição, edição e remoção de padres da paróquia no painel Admin (integrado a `clergy` / `parish_pastors_succession` com isolamento por `parish_id`). *(~45 a 60 min)*
+- [ ] **TASK-89:** Implementar o módulo **Santo do Dia** no portal público (integração/fallback litúrgico + card editorial e modal de leitura). *(~40 a 55 min)*
+- [ ] **TASK-90:** Implementar e consolidar o fluxo completo de **Avisos da Comunidade** (portal público das 12 CEBs + painel Admin/Coordenador CEB + folha Púlpito A4). *(~45 a 60 min)*
 
 
 

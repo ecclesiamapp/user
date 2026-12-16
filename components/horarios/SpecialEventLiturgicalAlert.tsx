@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Calendar, ChevronRight, Sparkles } from 'lucide-react';
+import { Calendar, ChevronRight } from 'lucide-react';
 import { ParishSpecialEvent } from '@/types';
 import { getEventTheme, formatEventDateRange } from '@/lib/events';
 import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
@@ -41,24 +41,17 @@ export function SpecialEventLiturgicalAlert({ event }: SpecialEventLiturgicalAle
               color: secondaryColor
             }}
           >
-            <Sparkles className="w-5 h-5 animate-pulse" />
+            <Calendar className="w-5 h-5" />
           </div>
 
           <div className="space-y-1.5 min-w-0">
-            {/* Linha de Badges: Aviso + Data */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span 
-                className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border shadow-xs"
-                style={{
-                  backgroundColor: `${primaryColor}95`,
-                  color: '#FFFFFF',
-                  borderColor: `${secondaryColor}90`
-                }}
-              >
+            {/* Linha editorial: Aviso + Data */}
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-white">
                 Aviso Litúrgico Especial
               </span>
 
-              <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5 bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-400/40 shadow-xs">
+              <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-amber-400" />
                 <span>{dates}</span>
               </span>

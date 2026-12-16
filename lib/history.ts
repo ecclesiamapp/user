@@ -237,6 +237,7 @@ export const PARISH_PRIESTS_SUCCESSION: PastorSuccession[] = [
     period: '2017 – 2024',
     description:
       'Conduziu a Catedral do Sagrado Coração de Jesus com zelo pastoral exemplar, dedicação à Sagrada Liturgia e às Santas Missas e dinamização das pastorais urbanas e das comunidades de base.',
+    imageUrl: '/images/pastores/pe-jose-valdecy-romao.webp',
     isCurrent: false,
     inMemoriam: false,
   },
@@ -258,6 +259,7 @@ export const PARISH_PRIESTS_SUCCESSION: PastorSuccession[] = [
     period: '1965 – 1985',
     description:
       'Figura de proa na história da fé colatinense. Liderou a mobilização de fé e comunidade para a consolidação material e espiritual do templo da Catedral.',
+    imageUrl: '/images/pastores/pe-rubens-duque.webp',
     isCurrent: false,
     inMemoriam: true,
     deceasedYear: '2018',
@@ -269,6 +271,7 @@ export const PARISH_PRIESTS_SUCCESSION: PastorSuccession[] = [
     period: '1945 – 1965',
     description:
       'Sacerdote de origem alemã que dedicou sua vida a Colatina. Idealizou e iniciou a construção da monumental Matriz em 1952 após o desabamento da antiga capela. Em honra ao seu legado perpétuo, repousa solenemente na Cripta da própria Catedral.',
+    imageUrl: '/images/pastores/conego-geraldo-meyers.webp',
     isCurrent: false,
     inMemoriam: true,
     deceasedYear: '1994',

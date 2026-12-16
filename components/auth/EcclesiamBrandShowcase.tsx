@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ShieldCheck, Lock, Building2, CheckCircle2, Sparkles, Globe } from 'lucide-react';
+import { ShieldCheck, Lock, Building2, CheckCircle2, Globe } from 'lucide-react';
 
 export function EcclesiamBrandShowcase() {
   const securityPillars = [
@@ -99,14 +99,10 @@ export function EcclesiamBrandShowcase() {
       <div className="relative z-10 space-y-8 my-auto py-8 max-w-xl">
         <div className="space-y-3">
           <div
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-bold uppercase tracking-widest"
-            style={{
-              backgroundColor: 'rgba(200, 164, 99, 0.12)',
-              borderColor: 'rgba(200, 164, 99, 0.35)',
-              color: '#E5C158',
-            }}
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest"
+            style={{ color: '#E5C158' }}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Building2 className="w-3.5 h-3.5" />
             <span>Portal Exclusivo para Paróquias Clientes</span>
           </div>
 

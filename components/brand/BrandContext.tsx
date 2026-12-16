@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { BrandLogos, ParishSocialLinks } from '@/lib/brand';
 import { getLiturgicalColorTheme, LiturgicalColorTheme } from '@/lib/liturgy';
 
@@ -16,6 +17,8 @@ export interface LiturgicalContextValue {
   season: string;
   celebrationName: string;
   theme: LiturgicalColorTheme;
+  isSimulating?: boolean;
+  clearSimulation?: () => void;
 }
 
 const DEFAULT_LITURGY: LiturgicalContextValue = {
@@ -48,6 +51,7 @@ export const LITURGY_SIM_STORAGE_KEY = 'ecclesiam_liturgy_simulation';
 export const LITURGY_SIM_EVENT = 'ecclesiam-liturgy-sim-changed';
 
 export function BrandProvider({ logos, liturgy, socialLinks, children }: BrandProviderProps) {
+  const pathname = usePathname();
   const baseColorName = liturgy?.colorName || 'Verde';
   const baseSeason = liturgy?.season || 'Tempo Comum';
   const baseCelebrationName = liturgy?.celebrationName || '';
@@ -93,14 +97,28 @@ export function BrandProvider({ logos, liturgy, socialLinks, children }: BrandPr
     };
   }, []);
 
+  const clearSimulation = () => {
+    try {
+      localStorage.removeItem(LITURGY_SIM_STORAGE_KEY);
+      localStorage.removeItem('ecclesiam_advent_sim_mode');
+      window.dispatchEvent(new Event(LITURGY_SIM_EVENT));
+    } catch {
+      // ignore storage errors
+    }
+    setSimOverride(null);
+  };
+
   const colorName = simOverride?.colorName || baseColorName;
   const season = simOverride?.season || baseSeason;
   const celebrationName = simOverride?.colorName ? '' : baseCelebrationName;
+  const isSimulating = Boolean(simOverride);
   const liturgyValue: LiturgicalContextValue = {
     colorName,
     season,
     celebrationName,
     theme: getLiturgicalColorTheme(colorName),
+    isSimulating,
+    clearSimulation,
   };
 
   return (
@@ -108,6 +126,24 @@ export function BrandProvider({ logos, liturgy, socialLinks, children }: BrandPr
       <LiturgicalContext.Provider value={liturgyValue}>
         <SocialLinksContext.Provider value={socialLinks || DEFAULT_SOCIAL_LINKS}>
           {children}
+          {isSimulating && !pathname.startsWith('/admin') && (
+            <div className="fixed bottom-4 left-4 z-50 print:hidden flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[#16181B] text-[#FAF6F0] border border-[#FFA82A]/50 shadow-2xl text-xs">
+              <span
+                className="w-2.5 h-2.5 rounded-full shrink-0"
+                style={{ backgroundColor: liturgyValue.theme.hexSoft }}
+              />
+              <span className="font-semibold truncate max-w-[200px] sm:max-w-xs">
+                Simulação: {season} ({liturgyValue.theme.shortName})
+              </span>
+              <button
+                type="button"
+                onClick={clearSimulation}
+                className="px-2.5 py-1 rounded-xl bg-[#8B1E22] hover:bg-[#721C24] text-white font-bold cursor-pointer transition-colors shrink-0 min-h-[32px]"
+              >
+                Sair
+              </button>
+            </div>
+          )}
         </SocialLinksContext.Provider>
       </LiturgicalContext.Provider>
     </BrandContext.Provider>

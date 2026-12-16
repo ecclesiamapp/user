@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { HeartHandshake, Sparkles } from 'lucide-react';
+import { HeartHandshake } from 'lucide-react';
 
 interface DizimoHeroProps {
   parishName?: string;
@@ -25,9 +25,9 @@ export function DizimoHero({
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#8B1E22]/25 via-transparent to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-3xl space-y-6">
-        {/* Badge Canônico */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--dash-surface)]/10 border border-[#FFCC36]/40 text-xs font-bold text-[#FFCC36] uppercase tracking-wider backdrop-blur-xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#FFCC36]" />
+        {/* Rótulo Editorial */}
+        <div className="inline-flex items-center gap-2 text-xs font-bold text-[#FFCC36] uppercase tracking-wider">
+          <HeartHandshake className="w-3.5 h-3.5 text-[#FFCC36]" />
           <span>Campanha Pastoral • Sou do Sagrado</span>
         </div>
 
@@ -37,7 +37,7 @@ export function DizimoHero({
         </h1>
 
         {/* Citação Bíblica em Itálico Nobre */}
-        <div className="p-4 rounded-2xl bg-[var(--dash-surface)]/10 border-l-4 border-[#FFA82A] backdrop-blur-xs">
+        <div className="p-4 rounded-2xl bg-[var(--dash-surface)]/10 border-l-4 border-[#FFA82A]">
           <p className="font-serif italic text-sm sm:text-base text-[#F5EFE7] leading-relaxed">
             "Cada um dê conforme determinou em seu coração, não com tristeza ou por obrigação, pois Deus ama quem dá com alegria."
           </p>

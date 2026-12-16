@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Sparkles, ChevronRight, MessageCircle } from 'lucide-react';
+import { ChevronRight, MessageCircle } from 'lucide-react';
 import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
 
 interface PastorSpotlightProps {
@@ -17,7 +17,7 @@ export function PastorSpotlight({ whatsappNumber = '552737221234' }: PastorSpotl
     <section id="paroco" className="space-y-6 pt-4">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8B1E22]/10 dark:bg-[#F87171]/15 text-[#8B1E22] dark:text-[#F87171] text-xs font-bold uppercase tracking-wider">
+          <span className="text-[#8B1E22] dark:text-[#F87171] text-xs font-bold uppercase tracking-wider block">
             Pastor da Nossa Comunidade
           </span>
           <h2 className="font-cinzel text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[var(--dash-text-primary)] mt-1.5">
@@ -39,13 +39,10 @@ export function PastorSpotlight({ whatsappNumber = '552737221234' }: PastorSpotl
           <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl bg-gradient-to-br from-[#8B1E22] via-[#211A14] to-[#121314] border-4 border-[#FFA82A] shadow-xl overflow-hidden">
             <img
               src="/images/pastores/pe-irineu-claudino-sales.webp"
-              alt="Pe. Irineu Claudino Sales — Pároco e Cura da Catedral"
+              alt="Pe. Irineu Claudino Sales, Pároco e Cura da Catedral"
               loading="lazy"
               className="w-full h-full object-cover object-top"
             />
-          </div>
-          <div className="absolute -bottom-2 -right-2 bg-[#8B1E22] text-white p-2 rounded-xl border-2 border-white shadow-md">
-            <Sparkles className="w-4 h-4 text-[#FFCC36]" />
           </div>
         </div>
 

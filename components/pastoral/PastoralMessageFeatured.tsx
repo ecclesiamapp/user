@@ -6,7 +6,6 @@ import {
   Quote,
   BookOpen,
   ChevronRight,
-  Sparkles,
   UserCheck,
   Crown,
   Share2,
@@ -176,7 +175,7 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
                   </div>
                 )}
               </div>
-              <div className="absolute -bottom-2 -right-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFA82A] text-[#2D1A16] shadow-xs uppercase tracking-wider">
+              <div className="absolute -bottom-2 -right-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFA82A] text-[#2D1A16] shadow-xs uppercase tracking-wider">
                 {isBispo ? 'Episcopal' : 'Pároco'}
               </div>
             </div>
@@ -193,14 +192,14 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
 
           {/* Conteúdo da Mensagem */}
           <div className="flex-1 space-y-3.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#8B1E22]/10 text-[#8B1E22] dark:text-[#FFA82A] border border-[#8B1E22]/20">
-                <Sparkles className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8B1E22] dark:text-[#FFA82A]">
+                <BookOpen className="w-3.5 h-3.5" />
                 {isBispo ? 'Carta Episcopal' : 'Palavra do Pastor'}
               </span>
               {current.liturgical_season && (
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--dash-bg)] text-[var(--dash-text-secondary)] border border-[var(--dash-border)] font-medium">
-                  {current.liturgical_season}
+                <span className="text-xs text-[var(--dash-text-muted)] font-medium">
+                  • {current.liturgical_season}
                 </span>
               )}
             </div>

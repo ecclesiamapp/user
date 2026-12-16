@@ -8,7 +8,6 @@ import {
   MessageCircle,
   FileCheck,
   Calendar,
-  Sparkles,
 } from 'lucide-react';
 import { ParishMovement } from '@/types/movements';
 
@@ -46,15 +45,14 @@ export function MovementHero({ movement, onOpenModal }: MovementHeroProps) {
         {/* Hero Card */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-4 max-w-2xl">
-            {/* Badges */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8A463]/15 border border-[#C8A463]/40 text-[#FFCC36] text-xs font-bold font-serif tracking-wider uppercase">
-                <Sparkles className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 text-[#FFCC36] text-xs font-bold font-serif tracking-wider uppercase">
+                <Shield className="w-3.5 h-3.5" />
                 Movimento Paroquial Oficial
               </span>
               {movement.patron_saint && (
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#22262B] border border-[#C8A463]/25 text-[#FAF6F0]/80 text-xs font-medium">
-                  Patrono(a): {movement.patron_saint}
+                <span className="text-[#FAF6F0]/80 text-xs font-medium">
+                  • Patrono(a): {movement.patron_saint}
                 </span>
               )}
             </div>

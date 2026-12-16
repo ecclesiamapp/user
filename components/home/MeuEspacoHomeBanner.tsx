@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   Church,
   UserCheck,
-  Sparkles,
+  BookOpen,
   Calendar,
   ArrowRight,
   ShieldCheck,
@@ -25,8 +25,8 @@ export function MeuEspacoHomeBanner() {
 
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
         <div className="space-y-4 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8B1E22]/10 dark:bg-[#C8A463]/15 text-[#8B1E22] dark:text-[#FFCC36] border border-[#8B1E22]/25 dark:border-[#C8A463]/30 text-xs font-bold uppercase tracking-wider font-serif">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-1.5 text-[#8B1E22] dark:text-[#FFCC36] text-xs font-bold uppercase tracking-wider font-serif">
+            <Church className="w-3.5 h-3.5" />
             Portal do Paroquiano • Catedral de Colatina
           </div>
 
@@ -47,7 +47,7 @@ export function MeuEspacoHomeBanner() {
               Agendamentos com os Padres
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--dash-surface)]/80 dark:bg-[var(--brand-contrast-dark-deep)] border border-[var(--surface-ivory-border)] text-[var(--surface-ivory-text)]">
-              <Sparkles className="w-3.5 h-3.5 text-[#8B1E22] dark:text-[#C8A463]" />
+              <BookOpen className="w-3.5 h-3.5 text-[#8B1E22] dark:text-[#C8A463]" />
               Intenções (Púlpito A4)
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--dash-surface)]/80 dark:bg-[var(--brand-contrast-dark-deep)] border border-[var(--surface-ivory-border)] text-[var(--surface-ivory-text)]">
@@ -71,7 +71,7 @@ export function MeuEspacoHomeBanner() {
             <span>Acessar Meu Espaço</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-          <span className="text-[11px] text-[var(--surface-ivory-muted)] text-center lg:text-right">
+          <span className="text-xs text-[var(--surface-ivory-muted)] text-center lg:text-right">
             Disponível para todos os paroquianos
           </span>
         </div>

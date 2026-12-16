@@ -7,7 +7,6 @@ import {
   Calendar, 
   Share2, 
   UserCheck, 
-  Sparkles, 
   MessageCircle,
   BookOpen
 } from 'lucide-react';
@@ -103,8 +102,8 @@ export default async function MensagemDetalhePage({ params }: PageProps) {
         {/* Identificação do Autor e Metadados */}
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="tag-gold text-xs gap-1">
-              <Sparkles className="w-3 h-3 text-[var(--brand-gold-500)]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+              <BookOpen className="w-3.5 h-3.5" />
               {isBispo ? 'Mensagem Episcopal' : 'Mensagem Paroquial'}
             </span>
             {message.liturgical_season && (

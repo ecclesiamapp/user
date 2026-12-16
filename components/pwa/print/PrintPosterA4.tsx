@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Clock, BookOpen, Smartphone } from 'lucide-react';
+import { Clock, BookOpen, Smartphone } from 'lucide-react';
 
 interface PrintPosterA4Props {
   qrCodeUrl: string;
@@ -45,8 +45,8 @@ export function PrintPosterA4({ qrCodeUrl, logoUrl }: PrintPosterA4Props) {
 
       {/* 2. BLOCO DE CHAMADA HEROICA (TENHA A CATEDRAL NO SEU CELULAR) */}
       <div className="text-center space-y-3 my-auto py-2 relative z-10">
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-[#8B1E22]/10 border border-[#8B1E22]/30 text-[#8B1E22] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
-          <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C8A463]" />
+        <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[#8B1E22] text-xs font-bold uppercase tracking-wider">
+          <Smartphone className="w-3.5 h-3.5 text-[#C8A463]" />
           <span>Aplicativo Oficial da Catedral • Acesso Rápido</span>
         </div>
 

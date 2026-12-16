@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Bell, BookOpen, Users, HeartHandshake, Sparkles, ChevronRight } from 'lucide-react';
+import { Bell, BookOpen, Users, HeartHandshake, ChevronRight } from 'lucide-react';
 import { CommunityNotice, Community } from '@/types';
 import { LiturgicalColorTheme, getLiturgicalColorTheme } from '@/lib/liturgy';
 import { CommunityNoticeModal } from './CommunityNoticeModal';
@@ -108,8 +108,8 @@ export function CommunityNoticesCard({ community, notices = [], liturgicalTheme 
         {/* Barra Estilizada Inferior Alinhada com Card 1 */}
         <div className="pt-5 mt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 min-h-[46px]">
           <div className="flex items-center gap-2 text-xs text-[#EAE3D9]/70">
-            <Sparkles className="w-3.5 h-3.5 text-[#FFA82A]" />
-            <span className="text-[11px] font-medium font-serif italic">Mural atualizado semanalmente</span>
+            <BookOpen className="w-3.5 h-3.5 text-[#FFA82A]" />
+            <span className="text-xs font-medium font-serif italic">Mural atualizado semanalmente</span>
           </div>
 
           <button

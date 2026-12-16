@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Calendar, ChevronRight, Share2, Sparkles, MapPin, FileDown } from 'lucide-react';
+import { Calendar, ChevronRight, Share2, MapPin, FileDown } from 'lucide-react';
 import { ParishSpecialEvent } from '@/types';
 import {
   getEventTheme,
@@ -119,33 +119,15 @@ export function CathedralSpecialEventBanner({ event }: CathedralSpecialEventBann
         {/* Coluna 2 (lg:7): Identidade, Tema, Contagem Regressiva e CTAs */}
         <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider border shadow-sm"
-                style={{
-                  backgroundColor: `${theme.primary}CC`,
-                  color: theme.accent,
-                  borderColor: `${theme.secondary}70`,
-                }}
-              >
-                <span
-                  className="w-2 h-2 rounded-full animate-ping"
-                  style={{ backgroundColor: theme.secondary }}
-                />
-                <Sparkles className="w-3.5 h-3.5" style={{ color: theme.secondary }} />
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-[var(--surface-ivory-border)] dark:border-white/10">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#8B1E22] dark:text-[#FFCC36]">
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
                 <span>Festa da Co-Padroeira • Destaque Paroquial</span>
               </span>
 
               {countdown && (
-                <span
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border"
-                  style={{
-                    backgroundColor: `rgba(${theme.pageBgRgb}, 0.65)`,
-                    color: theme.secondary,
-                    borderColor: `${theme.secondary}45`,
-                  }}
-                >
-                  <span>{countdown.label}</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#5C4438] dark:text-[#C8A463]">
+                  {countdown.label}
                 </span>
               )}
             </div>

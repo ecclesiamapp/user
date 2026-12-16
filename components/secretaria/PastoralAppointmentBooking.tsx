@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Heart, 
-  Sparkles, 
   Compass, 
   Users, 
   Church, 
@@ -468,7 +467,7 @@ export function PastoralAppointmentBooking({
           >
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                <Sparkles className="w-5 h-5" />
+                <UserCheck className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="font-bold text-sm text-[var(--dash-text-primary)]">

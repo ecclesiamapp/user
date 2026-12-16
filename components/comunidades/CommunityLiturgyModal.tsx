@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { X, Clock, Calendar, Sparkles, HeartHandshake, BookOpen, Compass, ShieldCheck } from 'lucide-react';
+import { X, Clock, Calendar, HeartHandshake, BookOpen, Compass, ShieldCheck } from 'lucide-react';
 import { MassSchedule, Community } from '@/types';
 import { LiturgicalColorTheme, getLiturgicalColorTheme } from '@/lib/liturgy';
 
@@ -59,8 +59,8 @@ export function CommunityLiturgyModal({
               <span className="font-serif text-2xl font-bold">✝</span>
             </div>
             <div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[#FFCC36] text-[10px] font-bold uppercase tracking-wider">
-                <Sparkles className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1.5 text-[#FFCC36] text-xs font-bold uppercase tracking-wider">
+                <BookOpen className="w-3.5 h-3.5" />
                 <span>Vida Sacramental & Liturgia</span>
               </span>
               <h2 id="modal-liturgy-title" className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight mt-0.5">

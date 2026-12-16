@@ -8,7 +8,7 @@ import {
   Share2,
   Navigation,
   Maximize2,
-  Sparkles,
+  CalendarDays,
   ChevronRight,
   Church,
 } from 'lucide-react';
@@ -78,14 +78,14 @@ export function EventHeroMobileView({
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider border"
             style={{
               backgroundColor: `${eventTheme.primary}E6`,
               color: eventTheme.accent,
               borderColor: `${eventTheme.secondary}75`,
             }}
           >
-            <Sparkles className="w-3 h-3" style={{ color: eventTheme.secondary }} />
+            <CalendarDays className="w-3.5 h-3.5" style={{ color: eventTheme.secondary }} />
             <span>{badgeLabel}</span>
           </span>
 
@@ -151,7 +151,7 @@ export function EventHeroMobileView({
               background: `radial-gradient(ellipse at center, ${eventTheme.primary}65 0%, ${eventTheme.pageBg} 75%)`,
             }}
           >
-            <Sparkles className="w-12 h-12 opacity-40" style={{ color: eventTheme.secondary }} />
+            <Church className="w-12 h-12 opacity-40" style={{ color: eventTheme.secondary }} />
           </div>
         )}
       </div>

@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Crown, User, Award, ShieldCheck, Heart, Maximize2, Landmark } from 'lucide-react';
+import { Crown, User, Award, ShieldCheck, Heart, Maximize2, Landmark, MessageSquarePlus } from 'lucide-react';
 import { BISHOPS_SUCCESSION, PARISH_PRIESTS_SUCCESSION, BishopSuccession, PastorSuccession } from '@/lib/history';
 import { BishopDetailModal } from './BishopDetailModal';
 import { CathedralCurrentClergyGrid } from './CathedralCurrentClergyGrid';
 import { ParishImage } from '@/components/ui/ParishImage';
+import { useBrandLogos } from '@/components/brand/BrandContext';
+import { HistorySuggestionModal } from './HistorySuggestionModal';
 
 interface BishopsAndPastorsGalleryProps {
   initialBishops?: BishopSuccession[];
@@ -15,6 +17,26 @@ interface BishopsAndPastorsGalleryProps {
 export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: BishopsAndPastorsGalleryProps) {
   const [activeTab, setActiveTab] = useState<'bishops' | 'pastors'>('bishops');
   const [selectedBishop, setSelectedBishop] = useState<BishopSuccession | null>(null);
+  const [suggestTarget, setSuggestTarget] = useState<{ id: string; title: string } | null>(null);
+  const logos = useBrandLogos();
+
+  const renderPortraitFallback = (alt: string) =>
+    logos.main_url ? (
+      <img
+        src={logos.main_url}
+        alt={alt}
+        loading="lazy"
+        className="w-full h-full object-contain p-2.5 opacity-45 brightness-115"
+      />
+    ) : (
+      <ParishImage
+        src={null}
+        alt={alt}
+        variant="portrait"
+        loading="lazy"
+        className="w-full h-full object-cover object-center"
+      />
+    );
 
   const bishopsList = initialBishops && initialBishops.length > 0
     ? initialBishops
@@ -29,7 +51,7 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
       {/* Cabeçalho da Seção */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8B1E22]/10 text-[#8B1E22] dark:text-[#FFA82A] text-xs font-bold uppercase tracking-wider">
+          <span className="text-[#8B1E22] dark:text-[#FFA82A] text-xs font-bold uppercase tracking-wider block">
             Sucessão Apostólica & Governo Pastoral
           </span>
           <h2 className="font-cinzel text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[var(--dash-text-primary)] mt-1.5">
@@ -124,13 +146,7 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
                     </button>
                   ) : (
                     <div className="w-24 sm:w-28 aspect-[4/5] rounded-xl overflow-hidden border border-[#C8A463]/35 shadow-xs bg-[var(--dash-surface-secondary)] shrink-0 relative">
-                      <ParishImage
-                        src={null}
-                        alt={bishop.name}
-                        variant="portrait"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center"
-                      />
+                      {renderPortraitFallback(bishop.name)}
                     </div>
                   )}
 
@@ -184,9 +200,16 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
                 </div>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-[var(--dash-border)] flex items-center justify-between text-[11px] text-[var(--dash-text-secondary)]">
-                <span>Diocese de Colatina</span>
-                <span className="font-semibold text-[#8B1E22] dark:text-[#FFA82A]">Cátedra Episcopal</span>
+              <div className="pt-4 mt-4 border-t border-[var(--dash-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--dash-text-secondary)]">
+                <span>Diocese de Colatina • Cátedra Episcopal</span>
+                <button
+                  type="button"
+                  onClick={() => setSuggestTarget({ id: bishop.id, title: bishop.name })}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B1E22] dark:text-[#FFA82A] hover:underline cursor-pointer min-h-[36px]"
+                >
+                  <MessageSquarePlus className="w-3.5 h-3.5" />
+                  <span>Sugerir correção</span>
+                </button>
               </div>
             </div>
           ))}
@@ -236,13 +259,17 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
                           : 'border border-[#C8A463]/35 shadow-xs bg-[var(--dash-surface-secondary)]'
                       }`}
                     >
-                      <ParishImage
-                        src={pastor.imageUrl}
-                        alt={pastor.name}
-                        variant="portrait"
-                        loading="lazy"
-                        className={`w-full h-full object-cover ${pastor.imageUrl ? 'object-top' : 'object-center'}`}
-                      />
+                      {pastor.imageUrl ? (
+                        <ParishImage
+                          src={pastor.imageUrl}
+                          alt={pastor.name}
+                          variant="portrait"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top"
+                        />
+                      ) : (
+                        renderPortraitFallback(pastor.name)
+                      )}
                     </div>
 
                     <div className="flex-1 min-w-0">
@@ -268,9 +295,19 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
                   </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-[var(--dash-border)] flex items-center gap-1.5 text-xs text-[var(--dash-text-secondary)]">
-                  <Heart className="w-3.5 h-3.5 text-[#8B1E22] dark:text-[#FFA82A] shrink-0" />
-                  <span className="truncate">Zelo pastoral pelo rebanho do Sagrado Coração</span>
+                <div className="pt-4 mt-4 border-t border-[var(--dash-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--dash-text-secondary)]">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <Heart className="w-3.5 h-3.5 text-[#8B1E22] dark:text-[#FFA82A] shrink-0" />
+                    <span className="truncate">Zelo pastoral pelo Sagrado Coração</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSuggestTarget({ id: pastor.id, title: pastor.name })}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B1E22] dark:text-[#FFA82A] hover:underline cursor-pointer shrink-0 min-h-[36px]"
+                  >
+                    <MessageSquarePlus className="w-3.5 h-3.5" />
+                    <span>Sugerir correção</span>
+                  </button>
                 </div>
               </div>
             ))}
@@ -285,6 +322,14 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
       <BishopDetailModal
         bishop={selectedBishop}
         onClose={() => setSelectedBishop(null)}
+      />
+
+      <HistorySuggestionModal
+        isOpen={Boolean(suggestTarget)}
+        onClose={() => setSuggestTarget(null)}
+        initialCategory="pastor_bispo"
+        initialTargetId={suggestTarget?.id || ''}
+        initialTargetTitle={suggestTarget?.title || ''}
       />
     </section>
   );

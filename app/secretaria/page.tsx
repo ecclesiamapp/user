@@ -14,7 +14,6 @@ import {
   ArrowLeft,
   ArrowRight,
   History,
-  Sparkles,
   FileText,
   BookOpen
 } from 'lucide-react';
@@ -123,8 +122,7 @@ export default async function SecretariaInstitucionalPage() {
 
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col justify-between">
-      {/* Header com Glassmorphism */}
-      <header className="sticky top-0 z-30 bg-[var(--dash-surface)]/80 backdrop-blur-md border-b border-[var(--dash-border)]">
+      <header className="sticky top-0 z-30 bg-[var(--dash-surface)] border-b border-[var(--dash-border)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)] transition-colors">
             <ArrowLeft className="w-4 h-4" />
@@ -169,9 +167,9 @@ export default async function SecretariaInstitucionalPage() {
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
                     <div className="p-2.5 rounded-xl bg-[var(--primary)] text-white">
-                      <Sparkles className="w-5 h-5" />
+                      <Heart className="w-5 h-5" />
                     </div>
-                    <Badge variant="matriz" className="text-[10px] uppercase font-bold tracking-wider">
+                    <Badge variant="matriz" className="text-xs uppercase font-bold tracking-wider">
                       Santa Missa
                     </Badge>
                   </div>
@@ -197,7 +195,7 @@ export default async function SecretariaInstitucionalPage() {
                     <div className="p-2.5 rounded-xl bg-[var(--dash-surface-secondary)] text-[var(--dash-text-primary)]">
                       <BookOpen className="w-5 h-5" />
                     </div>
-                    <Badge variant="ceb" className="text-[10px] uppercase font-bold tracking-wider">
+                    <Badge variant="ceb" className="text-xs uppercase font-bold tracking-wider">
                       Livros Tombo
                     </Badge>
                   </div>
@@ -223,7 +221,7 @@ export default async function SecretariaInstitucionalPage() {
                     <div className="p-2.5 rounded-xl bg-[var(--dash-surface-secondary)] text-[var(--dash-text-primary)]">
                       <Calendar className="w-5 h-5" />
                     </div>
-                    <Badge variant="matriz" className="text-[10px] uppercase font-bold tracking-wider">
+                    <Badge variant="matriz" className="text-xs uppercase font-bold tracking-wider">
                       Com os Padres
                     </Badge>
                   </div>
@@ -249,7 +247,7 @@ export default async function SecretariaInstitucionalPage() {
                     <div className="p-2.5 rounded-xl bg-[var(--dash-surface-secondary)] text-[var(--dash-text-primary)]">
                       <FileText className="w-5 h-5" />
                     </div>
-                    <Badge variant="ceb" className="text-[10px] uppercase font-bold tracking-wider">
+                    <Badge variant="ceb" className="text-xs uppercase font-bold tracking-wider">
                       Inscrições
                     </Badge>
                   </div>
@@ -302,7 +300,7 @@ export default async function SecretariaInstitucionalPage() {
                     )}
                     {priest.ordination_date && (
                       <p className="flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                        <Church className="w-3.5 h-3.5 text-amber-500" />
                         <span>Ordenação: <strong>{priest.ordination_date}</strong></span>
                       </p>
                     )}
@@ -367,7 +365,7 @@ export default async function SecretariaInstitucionalPage() {
                   <div key={idx} className="p-2.5 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] text-xs flex items-center justify-between gap-2">
                     <div>
                       <span className="font-bold text-[var(--dash-text-primary)] block">{item.label}</span>
-                      <span className="text-[var(--dash-text-secondary)] text-[11px]">{item.desc}</span>
+                      <span className="text-[var(--dash-text-secondary)] text-xs">{item.desc}</span>
                     </div>
                     <a href={`tel:${item.phone.replace(/\D/g, '')}`} className="shrink-0 font-bold text-[var(--primary)] hover:underline">
                       {item.phone}

@@ -86,7 +86,7 @@ const NAV_GROUPS: NavGroup[] = [
       { href: '/admin/emails', label: 'E-mails & Caixas Postais', icon: Mail, badge: 'SaaS' },
       { href: '/admin/usuarios', label: 'Gestão de Usuários', icon: ShieldCheck, badge: 'RBAC' },
       { href: '/admin/configuracoes', label: 'Dados da Paróquia', icon: Settings },
-      { href: '/admin/aparencia', label: 'Tema Litúrgico', icon: Sparkles },
+      { href: '/admin/aparencia', label: 'Tema Litúrgico', icon: Palette },
     ],
   },
 ];
@@ -142,7 +142,6 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
             { href: '/admin/mensagens', label: 'Palavra do Pároco/Bispo', icon: BookOpen },
             { href: '/admin/historia', label: 'História & Memória', icon: Scroll },
             { href: '/admin/materiais-impressao', label: 'Cartazes & Bancos', icon: QrCode, badge: 'PWA' },
-            { href: '/admin/marca', label: 'Hub de Marca & Moodboard', icon: Palette },
             { href: '/admin/assistente-ia', label: 'Assistente IA & RAG', icon: Sparkles, badge: 'IA' },
           ],
         },
@@ -253,7 +252,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] text-[#A39E98] max-w-[175px]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                   <span className="text-emerald-400 font-medium truncate">
                     ecclesiamapp.com.br
                   </span>
@@ -287,7 +286,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
                   {parishDisplayTitle}
                 </h2>
                 <div className="flex items-center gap-1.5 text-[11px] text-[#A39E98] max-w-[175px]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                   <span className="text-[#C8A463] font-medium truncate">
                     {selectedCommunity
                       ? selectedCommunity.name

@@ -156,6 +156,23 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      if (profile.role === 'superadmin' || profile.role === 'paroco') {
+        const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (aalData?.nextLevel === 'aal2' && aalData?.currentLevel !== 'aal2') {
+          const { data: factors } = await supabase.auth.mfa.listFactors();
+          const verifiedFactor = factors?.totp?.find((f) => f.status === 'verified');
+          if (verifiedFactor) {
+            return NextResponse.json({
+              ok: true,
+              mfaRequired: true,
+              factorId: verifiedFactor.id,
+              profile: sanitizeUserProfile(profile),
+              parish,
+            });
+          }
+        }
+      }
+
       const writer = hasServiceRoleKey() ? createAdminClient() : supabase;
       await writer
         .from('user_profiles')

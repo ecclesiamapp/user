@@ -205,6 +205,7 @@ export function AdminAppearanceProvider({ children }: { children: React.ReactNod
     setActiveLiturgy(canonicalLiturgy);
     try {
       localStorage.removeItem(LITURGY_SIM_STORAGE_KEY);
+      localStorage.removeItem('ecclesiam_advent_sim_mode');
       window.dispatchEvent(new Event(LITURGY_SIM_EVENT));
     } catch {
       // ignore storage errors

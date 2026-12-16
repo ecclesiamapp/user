@@ -158,6 +158,8 @@ export interface AuthResult {
   user?: UserProfile;
   parish?: Parish | null;
   rateLimited?: boolean;
+  mfaRequired?: boolean;
+  factorId?: string;
 }
 
 export async function authenticateEcclesiamUser(
@@ -178,6 +180,8 @@ export async function authenticateEcclesiamUser(
       error?: string;
       lockedOut?: boolean;
       retryAfterSeconds?: number;
+      mfaRequired?: boolean;
+      factorId?: string;
       profile?: UserProfile;
       parish?: Parish | null;
     } | null;
@@ -195,6 +199,16 @@ export async function authenticateEcclesiamUser(
       };
     }
 
+    if (data.mfaRequired && data.factorId) {
+      return {
+        success: true,
+        mfaRequired: true,
+        factorId: data.factorId,
+        user: data.profile,
+        parish: data.parish ?? null,
+      };
+    }
+
     clearRateLimit();
     establishAdminSession(data.profile, data.parish);
 
@@ -207,6 +221,47 @@ export async function authenticateEcclesiamUser(
     return {
       success: false,
       error: 'Erro de comunicação com o servidor de autenticação.',
+    };
+  }
+}
+
+export async function verifyEcclesiamMfa(
+  factorId: string,
+  code: string
+): Promise<AuthResult> {
+  try {
+    const res = await fetch('/api/auth/mfa/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ factorId, code }),
+    });
+
+    const data = (await res.json().catch(() => null)) as {
+      ok?: boolean;
+      error?: string;
+      profile?: UserProfile;
+      parish?: Parish | null;
+    } | null;
+
+    if (!res.ok || !data?.ok || !data.profile) {
+      return {
+        success: false,
+        error: data?.error || 'Código 2FA inválido ou expirado.',
+      };
+    }
+
+    clearRateLimit();
+    establishAdminSession(data.profile, data.parish);
+
+    return {
+      success: true,
+      user: data.profile,
+      parish: data.parish ?? null,
+    };
+  } catch {
+    return {
+      success: false,
+      error: 'Erro de comunicação ao verificar código 2FA.',
     };
   }
 }

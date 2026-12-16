@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, Sparkles, Clock } from 'lucide-react';
+import { Calendar, Clock } from 'lucide-react';
 import { ParishEventDay, ParishSpecialEvent } from '@/types';
 import {
   formatDayDisplay,
@@ -89,8 +89,8 @@ export function EventTimelineSection({ days, event }: EventTimelineSectionProps)
             }}
           >
             <div className="space-y-1.5 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest" style={{ color: eventTheme.accentOnLight }}>
-                <Sparkles className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest" style={{ color: eventTheme.accentOnLight }}>
+                <Calendar className="w-3.5 h-3.5" />
                 <span>
                   {isMarianFeast
                     ? 'Jaculatória & Devoção Mariana'
@@ -111,7 +111,7 @@ export function EventTimelineSection({ days, event }: EventTimelineSectionProps)
             {countdown && countdown.status !== 'ended' && (
               <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-2.5 shrink-0">
                 <div
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border"
                   style={{
                     backgroundColor: eventTheme.cardHighlightBg,
                     color: eventTheme.accentOnLight,
@@ -168,14 +168,12 @@ export function EventTimelineSection({ days, event }: EventTimelineSectionProps)
         {/* Cabeçalho da Seção sobre Fundo Branco */}
         <div className="text-center space-y-2">
           <div
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
             style={{
-              backgroundColor: eventTheme.cardSubtleBg,
               color: eventTheme.primary,
-              borderColor: eventTheme.cardBorder,
             }}
           >
-            <Sparkles className="w-3.5 h-3.5" style={{ color: eventTheme.accentOnLight }} />
+            <Calendar className="w-3.5 h-3.5" style={{ color: eventTheme.accentOnLight }} />
             <span>Grade Oficial Dia a Dia</span>
           </div>
           <h2

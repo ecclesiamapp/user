@@ -25,6 +25,7 @@ import {
   UserInviteModal
 } from '@/components/admin/usuarios';
 import { AdminRoleGuard } from '@/components/admin/auth/AdminRoleGuard';
+import { TwoFactorSecurityCard } from '@/components/admin/security/TwoFactorSecurityCard';
 import { useAdminCommunity } from '@/components/admin/context/AdminCommunityContext';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
 import { USER_PROFILE_SAFE_COLUMNS } from '@/lib/security/userColumns';
@@ -277,6 +278,9 @@ export default function UsuariosAdminPage() {
 
         {/* Banner de Estatísticas Consolidadas */}
         <UserStatsBanner users={users} communities={communities} />
+
+        {/* Segurança 2FA (TOTP) para Superadmin e Pároco */}
+        <TwoFactorSecurityCard />
 
         {/* Abas Superiores */}
         <div className="flex items-center gap-2 border-b border-[var(--dash-border)] pb-px">

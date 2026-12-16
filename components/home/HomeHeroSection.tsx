@@ -6,7 +6,7 @@ import {
   Clock, 
   Radio, 
   HeartHandshake, 
-  Sparkles, 
+  Church, 
   X, 
   ChevronRight, 
   ShieldCheck, 
@@ -67,8 +67,8 @@ export function HomeHeroSection({
         {/* Conteúdo Centralizado Monumental com Tipografia Sacra Cinzel & Cormorant */}
         <div className="relative z-10 max-w-4xl mx-auto space-y-6">
           <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--brand-contrast-dark)]/85 backdrop-blur-md border border-[#C8A463]/50 text-xs font-bold text-[var(--brand-gold-500)] tracking-[0.18em] uppercase shadow-md font-sans">
-              <Sparkles className="w-3.5 h-3.5 text-[var(--brand-gold-500)]" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand-gold-500)] tracking-[0.18em] uppercase font-sans drop-shadow-sm">
+              <Church className="w-3.5 h-3.5 text-[var(--brand-gold-500)]" />
               <span>Casa de Fé, Oração e Acolhimento</span>
             </div>
           </div>
@@ -95,7 +95,7 @@ export function HomeHeroSection({
             <button
               onClick={() => setModalOpen(true)}
               type="button"
-              className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[var(--brand-contrast-dark)]/90 backdrop-blur-md text-white font-bold text-xs sm:text-sm uppercase tracking-wider border shadow-lg transition-all cursor-pointer group min-h-[44px] ${
+              className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[var(--brand-contrast-dark)]/95 text-white font-bold text-xs sm:text-sm uppercase tracking-wider border shadow-lg transition-all cursor-pointer group min-h-[44px] ${
                 isLive
                   ? 'hover:bg-[#8B1E22]/60 border-[#D32F2F]'
                   : 'hover:bg-[#8B1E22]/40 border-[#C8A463]/50'
@@ -147,11 +147,11 @@ export function HomeHeroSection({
           <div className="flex flex-col justify-between space-y-3 md:pr-6">
             <div>
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#8B1E22]/10 text-[#8B1E22] dark:bg-[#8B1E22]/30 dark:text-[#FFCC36] text-[11px] font-bold uppercase tracking-wider border border-[#8B1E22]/20 dark:border-[#FFCC36]/30">
+                <span className="inline-flex items-center gap-1.5 text-[#8B1E22] dark:text-[#FFCC36] text-xs font-bold uppercase tracking-wider">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#8B1E22] dark:bg-[#FFCC36]" />
                   Celebração de Hoje
                 </span>
-                <span className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                   Confirmada
                 </span>
               </div>
@@ -164,7 +164,7 @@ export function HomeHeroSection({
               <p className="text-xs text-[var(--dash-text-secondary)] mt-1.5 leading-snug">
                 <strong>Domingos:</strong> 07:00 • 09:00 • 19:00
               </p>
-              <p className="text-[11px] text-[var(--dash-text-muted)] mt-0.5">
+              <p className="text-xs text-[var(--dash-text-muted)] mt-0.5">
                 Sexta-feira também às 12:00 (Missa do Meio-Dia)
               </p>
             </div>
@@ -181,7 +181,7 @@ export function HomeHeroSection({
           {/* Coluna 2: Sacramento do Perdão (Confissões) */}
           <div className="flex flex-col justify-between space-y-3 pt-6 md:pt-0 md:px-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFA82A]/15 text-[#B75319] dark:text-[#FFA82A] text-[11px] font-bold uppercase tracking-wider border border-[#FFA82A]/20 dark:border-[#FFA82A]/30">
+              <span className="inline-flex items-center gap-1.5 text-[#B75319] dark:text-[#FFA82A] text-xs font-bold uppercase tracking-wider">
                 <HeartHandshake className="w-3 h-3 text-[#B75319] dark:text-[#FFA82A]" />
                 Sacramento do Perdão
               </span>
@@ -208,7 +208,7 @@ export function HomeHeroSection({
           {/* Coluna 3: Expediente Paroquial */}
           <div className="flex flex-col justify-between space-y-3 pt-6 md:pt-0 md:pl-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#356B58]/10 text-[#356B58] dark:bg-emerald-500/20 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider border border-[#356B58]/20 dark:border-emerald-500/30">
+              <span className="inline-flex items-center gap-1.5 text-[#356B58] dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
                 <CheckCircle2 className="w-3 h-3 text-[#356B58] dark:text-emerald-400" />
                 Expediente Paroquial
               </span>
