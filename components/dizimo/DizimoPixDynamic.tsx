@@ -7,7 +7,6 @@ import {
   Check, 
   Building2, 
   ShieldCheck, 
-  Sparkles, 
   Church, 
   MessageCircle,
   Heart,
@@ -41,7 +40,7 @@ export function DizimoPixDynamic({ parish }: DizimoPixDynamicProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--dash-border)] pb-4">
         <div>
           <span className="text-xs font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Heart className="w-3.5 h-3.5" />
             Canal Direto de Fé & Gratidão
           </span>
           <h2 className="font-cinzel text-xl sm:text-2xl font-bold uppercase tracking-wide text-[var(--dash-text-primary)] mt-1">

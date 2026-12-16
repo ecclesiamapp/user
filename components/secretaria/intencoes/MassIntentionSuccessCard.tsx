@@ -10,7 +10,6 @@ import {
   Copy, 
   Check, 
   Heart,
-  Sparkles,
   Lock
 } from 'lucide-react';
 import { Card, Button, Badge } from '@/components/ui';
@@ -133,7 +132,7 @@ export function MassIntentionSuccessCard({
 
       {/* Protocolo Unificado */}
       <div className="inline-block px-5 py-2.5 rounded-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)] shadow-xs">
-        <span className="text-[11px] font-semibold text-[var(--dash-text-muted)] block uppercase tracking-wider">
+        <span className="text-xs font-semibold text-[var(--dash-text-muted)] block uppercase tracking-wider">
           Número do Protocolo
         </span>
         <span className="font-mono text-lg font-bold text-[var(--primary)]">{protocol}</span>
@@ -146,7 +145,7 @@ export function MassIntentionSuccessCard({
             Detalhes da Celebração
           </span>
           <span className="text-xs font-semibold text-[var(--primary)] flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Church className="w-3.5 h-3.5" />
             Santa Missa
           </span>
         </div>

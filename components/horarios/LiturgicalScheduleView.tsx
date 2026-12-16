@@ -6,7 +6,6 @@ import {
   Clock,
   Calendar as CalendarIcon,
   Search,
-  Sparkles,
   HeartHandshake,
   Flame,
   RotateCcw,
@@ -115,8 +114,8 @@ export function LiturgicalScheduleView({
       {/* 1. HERO MONUMENTAL DA CATEDRAL */}
       <section className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#16181B] via-[#2A1215] to-[#16181B] text-white p-6 sm:p-10 border border-[#C8A463]/40 shadow-2xl">
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[var(--dash-surface)]/10 border border-[#FFCC36]/40 text-xs font-bold text-[#FFCC36] uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#FFCC36] uppercase tracking-wider">
+            <Church className="w-3.5 h-3.5" />
             <span>Casa Mãe da Diocese de Colatina</span>
           </div>
 

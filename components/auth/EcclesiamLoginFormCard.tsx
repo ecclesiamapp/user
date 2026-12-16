@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import {
   authenticateEcclesiamUser,
+  verifyEcclesiamMfa,
   getRateLimitState,
 } from '@/lib/security/authSecurity';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
@@ -35,6 +36,8 @@ export function EcclesiamLoginFormCard() {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [requestModalOpen, setRequestModalOpen] = useState(false);
   const [lockoutSeconds, setLockoutSeconds] = useState<number>(0);
+  const [mfaChallenge, setMfaChallenge] = useState<{ factorId: string } | null>(null);
+  const [mfaCode, setMfaCode] = useState('');
 
   useEffect(() => {
     const syncRateLimit = () => {
@@ -79,6 +82,13 @@ export function EcclesiamLoginFormCard() {
         return;
       }
 
+      if (result.mfaRequired && result.factorId) {
+        setMfaChallenge({ factorId: result.factorId });
+        setMfaCode('');
+        setLoading(false);
+        return;
+      }
+
       setSuccessMsg(
         `Credencial validada! Abrindo painel${
           result.parish?.name ? ` • ${result.parish.name}` : ''
@@ -89,6 +99,34 @@ export function EcclesiamLoginFormCard() {
     } catch (err: unknown) {
       setErrorMsg(
         toFriendlyErrorMessage(err, 'Erro de comunicação com o servidor de segurança.')
+      );
+      setLoading(false);
+    }
+  };
+
+  const handleMfaVerify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mfaChallenge) return;
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setLoading(true);
+    try {
+      const result = await verifyEcclesiamMfa(mfaChallenge.factorId, mfaCode);
+      if (!result.success) {
+        setErrorMsg(result.error || 'Código 2FA inválido.');
+        setLoading(false);
+        return;
+      }
+      setSuccessMsg(
+        `2FA validado! Abrindo painel${
+          result.parish?.name ? ` • ${result.parish.name}` : ''
+        }...`
+      );
+      router.push(nextPath);
+      router.refresh();
+    } catch (err: unknown) {
+      setErrorMsg(
+        toFriendlyErrorMessage(err, 'Erro de comunicação ao verificar código 2FA.')
       );
       setLoading(false);
     }
@@ -216,6 +254,67 @@ export function EcclesiamLoginFormCard() {
             </div>
           )}
 
+          {mfaChallenge ? (
+            <form onSubmit={handleMfaVerify} className="space-y-4">
+              <div className="p-3.5 rounded-xl border border-[#C8A463]/40 bg-[#C8A463]/10 text-xs space-y-1">
+                <p className="font-bold flex items-center gap-1.5" style={{ color: '#2D1A16' }}>
+                  <ShieldCheck className="w-4 h-4 text-[#8B1E22]" />
+                  <span>Verificação em Duas Etapas (2FA)</span>
+                </p>
+                <p style={{ color: '#514D4B' }}>
+                  Informe o código de 6 dígitos do seu aplicativo autenticador.
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="ecclesiam-mfa-code"
+                  className="text-xs font-bold block"
+                  style={{ color: '#2D1A16' }}
+                >
+                  Código do Autenticador (6 dígitos)
+                </label>
+                <input
+                  id="ecclesiam-mfa-code"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  required
+                  autoFocus
+                  value={mfaCode}
+                  onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, ''))}
+                  placeholder="000000"
+                  className="w-full rounded-xl border px-4 py-3 text-center font-mono text-lg font-bold tracking-[0.35em] min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/25"
+                  style={inputStyle}
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading || mfaCode.length !== 6}
+                className="w-full py-3.5 px-5 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider min-h-[48px] flex items-center justify-center gap-2 transition-all hover:brightness-105 disabled:opacity-50 cursor-pointer shadow-md"
+                style={{
+                  background: 'linear-gradient(90deg, #FFA82A 0%, #FFCC36 50%, #FFA82A 100%)',
+                  color: '#2D1A16',
+                }}
+              >
+                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Verificar Código 2FA</span>}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMfaChallenge(null);
+                  setMfaCode('');
+                  setErrorMsg(null);
+                }}
+                className="w-full py-2 text-xs font-bold text-center hover:underline cursor-pointer"
+                style={{ color: '#514D4B' }}
+              >
+                ← Voltar para e-mail e senha
+              </button>
+            </form>
+          ) : (
           <form
             onSubmit={mode === 'password' ? handlePasswordLogin : handleMagicOrReset}
             className="space-y-4"
@@ -332,6 +431,7 @@ export function EcclesiamLoginFormCard() {
               </button>
             )}
           </form>
+          )}
 
           {/* Divisória + Botão do Modal de Cadastro / Solicitação de Credencial */}
           <div

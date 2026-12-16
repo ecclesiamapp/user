@@ -140,7 +140,7 @@ export function CathedralHeader({
   const CATEDRAL_ITEMS = [
     { href: '/historia', icon: BookOpen, title: 'História & Fé Centenária', sub: 'Linha do tempo histórica da fundação até hoje' },
     { href: '/historia#parocos', icon: User, title: 'Pároco & Bispos Diocesanos', sub: 'Pe. Irineu Sales e sucessão apostólica' },
-    { href: '/historia#patrimonio', icon: Sparkles, title: 'Patrimônio Sacro & Vitrais', sub: 'Vitrais Casa Conrado de 1957 e sinos históricos' },
+    { href: '/historia#patrimonio', icon: Church, title: 'Patrimônio Sacro & Vitrais', sub: 'Vitrais Casa Conrado de 1957 e sinos históricos' },
     { href: '/dizimo', icon: Heart, title: 'Dízimo Sou do Sagrado', sub: 'Dimensões do dízimo e transparência pastoral' },
   ];
 
@@ -152,7 +152,7 @@ export function CathedralHeader({
           backgroundColor: 'var(--hdr-bg)',
           borderColor: 'var(--hdr-border)',
         }}
-        className="sticky top-0 z-40 w-full backdrop-blur-md border-b transition-all select-none"
+        className="sticky top-0 z-40 w-full border-b transition-all select-none"
       >
         {/* CONTAINER COM A MÉTRICA EXATA DO SITE: max-w-[1240px] mx-auto px-3 sm:px-4 xl:px-6 */}
         <div className="max-w-[1240px] mx-auto px-3 sm:px-4 xl:px-6 h-20 flex items-center justify-between gap-2 xl:gap-4 relative">
@@ -228,7 +228,7 @@ export function CathedralHeader({
                     backgroundColor: 'var(--hdr-dropdown-bg)',
                     borderColor: 'var(--hdr-border)',
                   }}
-                  className="absolute top-full left-0 mt-2 w-72 rounded-2xl backdrop-blur-xl border shadow-2xl shadow-black/80 p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150 before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']"
+                  className="absolute top-full left-0 mt-2 w-72 rounded-2xl border shadow-2xl shadow-black/80 p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150 before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']"
                 >
                   <div style={{ borderColor: 'var(--hdr-border)' }} className="px-3 py-2 border-b mb-1">
                     <span style={{ color: 'var(--hdr-gold-muted)' }} className="text-[10px] uppercase tracking-wider font-bold block">

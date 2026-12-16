@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { useAdminAppearance } from '@/components/admin/context/AdminAppearanceContext';
 import { Card, Badge } from '@/components/ui';
 import { 
   Palette, 
-  Sparkles, 
   Check, 
   CheckCircle2, 
   Info, 
@@ -14,7 +14,8 @@ import {
   Eye,
   Church, 
   ShieldCheck,
-  RotateCcw
+  RotateCcw,
+  ExternalLink
 } from 'lucide-react';
 import { LiturgicalColor } from '@/lib/liturgy';
 import { AdventPreviewControl } from '@/components/admin/aparencia/AdventPreviewControl';
@@ -39,7 +40,7 @@ const CANONICAL_COLORS: CanonicalColorMeta[] = [
     ringColor: 'ring-2 ring-emerald-500 border-emerald-500 shadow-md shadow-emerald-500/10',
     activeBg: 'bg-emerald-500/10',
     tempo: 'Tempo Comum (34 Semanas)',
-    celebracao: 'Liturgia das Semanas do Tempo Comum — Esperança e Caminhada Pastoral',
+    celebracao: 'Liturgia das Semanas do Tempo Comum: Esperança e Caminhada Pastoral',
   },
   {
     color: 'roxo',
@@ -159,20 +160,31 @@ export default function AdminAparenciaPage() {
                 Modo de Simulação Litúrgica Ativo
               </span>
               <p className="text-xs font-semibold text-[var(--dash-text-primary)]">
-                Visualizando tema de: <span className="capitalize font-bold text-amber-400">{liturgy.tempoLiturgico} ({liturgy.corLiturgica})</span>. As cores do painel foram adaptadas para demonstração.
+                Visualizando tema de: <span className="capitalize font-bold text-amber-400">{liturgy.tempoLiturgico} ({liturgy.corLiturgica})</span> na Sidebar do Admin, Faixa Litúrgica e Preloader do Portal.
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={resetToCanonical}
-            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#8B1E22] to-[#6E161A] text-white text-xs font-bold shadow-xs hover:opacity-95 flex items-center gap-1.5 cursor-pointer shrink-0 transition-all self-start sm:self-auto"
-            title="Retornar para o tempo litúrgico oficial de hoje"
-          >
-            <RotateCcw className="w-3.5 h-3.5 text-[#FFA82A]" />
-            <span>Restaurar Liturgia de Hoje</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <Link
+              href="/"
+              target="_blank"
+              className="px-3.5 py-2 rounded-xl border border-amber-500/40 bg-[var(--dash-surface)] hover:bg-[var(--dash-surface-hover)] text-xs font-bold text-[var(--dash-text-primary)] flex items-center gap-1.5 shrink-0 transition-all"
+            >
+              <span>Ver no Portal Público</span>
+              <ExternalLink className="w-3.5 h-3.5 text-amber-500" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={resetToCanonical}
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#8B1E22] to-[#6E161A] text-white text-xs font-bold shadow-xs hover:opacity-95 flex items-center gap-1.5 cursor-pointer shrink-0 transition-all"
+              title="Retornar para o tempo litúrgico oficial de hoje"
+            >
+              <RotateCcw className="w-3.5 h-3.5 text-[#FFA82A]" />
+              <span>Restaurar Liturgia de Hoje</span>
+            </button>
+          </div>
         </div>
       )}
 
@@ -203,7 +215,7 @@ export default function AdminAparenciaPage() {
                 ? 'bg-[#FFFFFF] text-slate-800 border-2 border-[#FFA82A] shadow-xs'
                 : `${currentMeta.bg} text-white`
             } flex items-center justify-center font-bold shadow-sm`}>
-              <Sparkles className={`w-5 h-5 ${liturgy.corLiturgica === 'branco' ? 'text-[#FFA82A]' : ''}`} />
+              <Sun className={`w-5 h-5 ${liturgy.corLiturgica === 'branco' ? 'text-[#FFA82A]' : ''}`} />
             </div>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--dash-text-muted)]">
@@ -220,7 +232,7 @@ export default function AdminAparenciaPage() {
               ? 'bg-[#FFFFFF] text-slate-800 border-2 border-[#FFA82A] shadow-xs'
               : `${currentMeta.bg} text-white`
           } text-xs font-bold shadow-xs flex items-center gap-1.5`}>
-            <span className={`w-2 h-2 rounded-full ${liturgy.corLiturgica === 'branco' ? 'bg-[#FFA82A]' : 'bg-[var(--dash-surface)]'} animate-pulse`} />
+            <span className={`w-2 h-2 rounded-full ${liturgy.corLiturgica === 'branco' ? 'bg-[#FFA82A]' : 'bg-[var(--dash-surface)]'}`} />
             <span className="capitalize">{liturgy.corLiturgica === 'branco' ? 'Branco / Dourado' : liturgy.corLiturgica}</span>
           </div>
         </div>
@@ -345,7 +357,7 @@ export default function AdminAparenciaPage() {
               <span>Ciclo Canônico de Cores Litúrgicas</span>
             </h4>
             <p className="text-xs text-[var(--dash-text-secondary)] mt-0.5">
-              Clique em qualquer cor litúrgica para simular e inspecionar como o painel responde visualmente em cada tempo litúrgico.
+              Clique em qualquer cor litúrgica para simular na Sidebar do Admin e na Faixa Litúrgica / Preloader do Portal Público (apenas neste navegador).
             </p>
           </div>
 
@@ -375,7 +387,7 @@ export default function AdminAparenciaPage() {
               >
                 <div className="flex items-center justify-between gap-1.5">
                   <div className={`flex items-center gap-1.5 font-bold ${isWhiteActive ? 'text-slate-800 font-extrabold' : item.textColor}`}>
-                    <span className={`w-2.5 h-2.5 rounded-full ${item.dotColor} ${isCurrentlyActive ? 'animate-ping' : ''}`} />
+                    <span className={`w-2.5 h-2.5 rounded-full ${item.dotColor}`} />
                     <span>{item.name}</span>
                   </div>
 

@@ -8,7 +8,7 @@ import {
   Crown, 
   Sparkles, 
   ExternalLink,
-  BookOpen
+  MessageSquareHeart
 } from 'lucide-react';
 import { 
   Parish, 
@@ -19,6 +19,7 @@ import {
 import { MilestonesTab } from './MilestonesTab';
 import { PastorsTab } from './PastorsTab';
 import { HeritageTab } from './HeritageTab';
+import { HistorySuggestionsTab } from './HistorySuggestionsTab';
 
 interface HistoryAdminClientProps {
   parish: Parish;
@@ -33,7 +34,8 @@ export function HistoryAdminClient({
   pastors,
   heritage,
 }: HistoryAdminClientProps) {
-  const [activeTab, setActiveTab] = useState<'linha_tempo' | 'pastores' | 'patrimonio'>('linha_tempo');
+  const [activeTab, setActiveTab] = useState<'linha_tempo' | 'pastores' | 'patrimonio' | 'sugestoes'>('linha_tempo');
+  const [pendingSuggestionsCount, setPendingSuggestionsCount] = useState<number>(0);
 
   return (
     <div className="space-y-6">
@@ -115,6 +117,23 @@ export function HistoryAdminClient({
             {heritage.length}
           </span>
         </button>
+
+        <button
+          onClick={() => setActiveTab('sugestoes')}
+          className={`flex items-center gap-2 px-4 py-3 border-b-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap min-h-[44px] ${
+            activeTab === 'sugestoes'
+              ? 'border-[#FFA82A] text-[#FFA82A]'
+              : 'border-transparent text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
+          }`}
+        >
+          <MessageSquareHeart className="w-4 h-4" />
+          <span>Sugestões dos Fiéis</span>
+          {pendingSuggestionsCount > 0 && (
+            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+              {pendingSuggestionsCount}
+            </span>
+          )}
+        </button>
       </div>
 
       {/* Conteúdo da Aba Ativa */}
@@ -128,6 +147,18 @@ export function HistoryAdminClient({
 
       {activeTab === 'patrimonio' && (
         <HeritageTab initialHeritage={heritage} parishId={parish.id} />
+      )}
+
+      {activeTab === 'sugestoes' && (
+        <HistorySuggestionsTab
+          parishId={parish.id}
+          onPendingCountChange={setPendingSuggestionsCount}
+          onJumpToCategoryTab={(cat) => {
+            if (cat === 'marco_historico') setActiveTab('linha_tempo');
+            else if (cat === 'pastor_bispo') setActiveTab('pastores');
+            else if (cat === 'patrimonio') setActiveTab('patrimonio');
+          }}
+        />
       )}
     </div>
   );

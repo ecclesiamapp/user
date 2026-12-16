@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
-import { ArrowLeft, Sparkles, Heart, Church, Flame } from 'lucide-react';
+import { ArrowLeft, Heart, Church, Flame } from 'lucide-react';
 import { createClient } from '@/utils/supabase/server';
 import { Badge, Card } from '@/components/ui';
 import { Parish, Community } from '@/types';
@@ -64,8 +64,8 @@ export default async function IntencoesSecretariaPage() {
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-8 w-full">
         {/* Banner Pastoral */}
         <div className="space-y-2 text-center sm:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-1.5 text-[var(--primary)] text-xs font-bold uppercase tracking-wider">
+            <Flame className="w-3.5 h-3.5" />
             <span>Oração & Liturgia</span>
           </div>
           <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight">

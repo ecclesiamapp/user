@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calendar, Clock, MapPin, Sparkles, ChevronRight, BookOpen } from 'lucide-react';
+import { Calendar, Clock, MapPin, ChevronRight, BookOpen } from 'lucide-react';
 import { Community, CommunityActivity } from '@/types';
 import { LiturgicalColorTheme, getLiturgicalColorTheme } from '@/lib/liturgy';
 import { CommunityCalendarModal } from './CommunityCalendarModal';
@@ -156,7 +156,7 @@ export function CommunityCalendarCard({
             onClick={() => setIsModalOpen(true)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2D211D] hover:bg-[#3D2C27] border border-[#C8A463]/30 text-white font-medium text-xs transition-colors min-h-[44px] cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#FFA82A]" />
+            <Calendar className="w-3.5 h-3.5 text-[#FFA82A]" />
             <span>Ver Agenda Completa ({displayActivities.length})</span>
           </button>
         </div>

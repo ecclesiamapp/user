@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Clock, Sparkles, BookOpen, ChevronRight } from 'lucide-react';
+import { Clock, BookOpen, ChevronRight } from 'lucide-react';
 import { MassSchedule, Community } from '@/types';
 import { LiturgicalColorTheme, getLiturgicalColorTheme } from '@/lib/liturgy';
 import { CommunityLiturgyModal } from './CommunityLiturgyModal';
@@ -94,7 +94,7 @@ export function CommunityLiturgyCard({ community, schedules = [], liturgicalThem
             {/* Bloco Terço / Oração */}
             <div className="rounded-2xl bg-[#2D211D]/80 group-hover:bg-[#382621] border border-[#C8A463]/30 group-hover:border-[#FFA82A]/70 p-3.5 text-center flex flex-col justify-between min-h-[125px] transition-all shadow-xs group-hover:scale-[1.02]">
               <div className="flex items-center justify-center text-[#FFA82A] pt-0.5">
-                <Sparkles className="w-4 h-4" />
+                <BookOpen className="w-4 h-4" />
               </div>
               <div className="font-serif font-bold text-sm text-white my-auto">
                 Santo Terço

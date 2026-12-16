@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Armchair, Sun, Flame, Bell, Shield, Sparkles, Scroll, Maximize2, X } from 'lucide-react';
+import { Armchair, Sun, Flame, Bell, Shield, Church, Scroll, Maximize2, X, MessageSquarePlus } from 'lucide-react';
 import { SACRED_HERITAGE_ITEMS, SacredHeritageItem } from '@/lib/history';
 import { ParishImage } from '@/components/ui/ParishImage';
 import { resolveMediaUrl } from '@/lib/media/fallback';
+import { HistorySuggestionModal } from './HistorySuggestionModal';
 
 interface HistoryHeritageGalleryProps {
   initialItems?: SacredHeritageItem[];
@@ -12,6 +13,7 @@ interface HistoryHeritageGalleryProps {
 
 export function HistoryHeritageGallery({ initialItems }: HistoryHeritageGalleryProps) {
   const [selectedPhoto, setSelectedPhoto] = useState<{ src: string; caption: string; title: string } | null>(null);
+  const [suggestTarget, setSuggestTarget] = useState<{ id: string; title: string } | null>(null);
 
   const itemsList = initialItems && initialItems.length > 0
     ? initialItems
@@ -32,7 +34,7 @@ export function HistoryHeritageGallery({ initialItems }: HistoryHeritageGalleryP
       case 'scroll':
         return <Scroll className="w-5 h-5" />;
       default:
-        return <Sparkles className="w-5 h-5" />;
+        return <Church className="w-5 h-5" />;
     }
   };
 
@@ -41,7 +43,7 @@ export function HistoryHeritageGallery({ initialItems }: HistoryHeritageGalleryP
       {/* Cabeçalho da Seção */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8B1E22]/10 text-[#8B1E22] text-xs font-bold uppercase tracking-wider">
+          <span className="text-[#8B1E22] text-xs font-bold uppercase tracking-wider block">
             Arquitetura & Simbolismo Sacro
           </span>
           <h2 className="font-cinzel text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[var(--dash-text-primary)] mt-1.5">
@@ -123,9 +125,16 @@ export function HistoryHeritageGallery({ initialItems }: HistoryHeritageGalleryP
                 </div>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-[var(--dash-border)] text-[11px] text-[var(--dash-text-secondary)] flex items-center justify-between">
+              <div className="pt-3 mt-3 border-t border-[var(--dash-border)] text-xs text-[var(--dash-text-secondary)] flex flex-wrap items-center justify-between gap-2">
                 <span>Acervo Catedral de Colatina</span>
-                <span className="font-semibold text-[#C8A463]">Patrimônio Sacro</span>
+                <button
+                  type="button"
+                  onClick={() => setSuggestTarget({ id: item.id, title: item.title })}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B1E22] dark:text-[#FFA82A] hover:underline cursor-pointer min-h-[36px]"
+                >
+                  <MessageSquarePlus className="w-3.5 h-3.5" />
+                  <span>Sugerir correção</span>
+                </button>
               </div>
             </div>
           </div>
@@ -172,6 +181,13 @@ export function HistoryHeritageGallery({ initialItems }: HistoryHeritageGalleryP
           </div>
         </div>
       )}
+      <HistorySuggestionModal
+        isOpen={Boolean(suggestTarget)}
+        onClose={() => setSuggestTarget(null)}
+        initialCategory="patrimonio"
+        initialTargetId={suggestTarget?.id || ''}
+        initialTargetTitle={suggestTarget?.title || ''}
+      />
     </section>
   );
 }

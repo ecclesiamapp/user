@@ -6,7 +6,6 @@ import {
   Calendar,
   Clock,
   MapPin,
-  Sparkles,
   Share2,
   Check,
   ChevronRight,
@@ -77,8 +76,8 @@ export function YearEndLiturgySection() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#1C1614]/95 via-[#2A1D1A]/90 to-transparent pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8B1E22]/60 border border-[#C8A463]/50 text-[#FFCC36] text-xs font-bold uppercase tracking-widest shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#FFA82A]" />
+          <div className="inline-flex items-center gap-2 text-[#FFCC36] text-xs font-bold uppercase tracking-widest">
+            <Calendar className="w-3.5 h-3.5 text-[#FFA82A]" />
             <span>Tempo do Advento & Solenidade do Natal</span>
           </div>
 

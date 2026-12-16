@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { 
   Calendar, 
   MapPin, 
-  Sparkles, 
   CalendarDays, 
   ChevronRight, 
   ArrowRight,
@@ -82,8 +81,8 @@ export default async function ProgramacoesIndexPage() {
             </nav>
 
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8B1E22] text-[#FFCC36] text-[11px] font-bold uppercase tracking-wider border border-[#FFA82A]/40">
-                <Sparkles className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-1.5 text-[#FFCC36] text-xs font-bold uppercase tracking-wider">
+                <CalendarDays className="w-3.5 h-3.5" />
                 <span>Calendário Festivo Paroquial</span>
               </div>
               <h1 className="font-cinzel text-2xl sm:text-4xl font-extrabold text-white">
@@ -121,7 +120,7 @@ export default async function ProgramacoesIndexPage() {
                       />
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#1E2127] to-[#121417]">
-                        <Sparkles className="w-8 h-8 text-[#FFCC36] mb-2" />
+                        <Church className="w-8 h-8 text-[#FFCC36] mb-2" />
                         <span className="text-xs text-[#A39E98] font-bold">Catedral de Colatina</span>
                       </div>
                     )}
@@ -134,9 +133,9 @@ export default async function ProgramacoesIndexPage() {
 
                     <div className="absolute bottom-3 left-3 right-3">
                       <div
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border backdrop-blur-md"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border"
                         style={{
-                          backgroundColor: `rgba(${evTheme.pageBgRgb}, 0.72)`,
+                          backgroundColor: `rgba(${evTheme.pageBgRgb}, 0.88)`,
                           color: evTheme.secondary,
                           borderColor: `${evTheme.secondary}55`,
                         }}

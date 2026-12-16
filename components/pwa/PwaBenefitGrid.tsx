@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Clock, BookOpen, Bell, Sparkles } from 'lucide-react';
+import { Clock, BookOpen, Bell, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui';
 
 export function PwaBenefitGrid() {
@@ -8,7 +8,7 @@ export function PwaBenefitGrid() {
     <div className="space-y-6">
       {/* Título da Seção */}
       <div className="text-center space-y-1">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-[#C8A463]">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#C8A463]">
           A Catedral no seu dia a dia
         </span>
         <h3 className="text-lg sm:text-xl font-bold text-[var(--dash-text-primary)] font-cinzel tracking-[0.04em] uppercase">
@@ -60,7 +60,7 @@ export function PwaBenefitGrid() {
         {/* Card 4 */}
         <div className="p-5 rounded-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)] space-y-2.5 shadow-xs">
           <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-            <Sparkles className="w-5 h-5" />
+            <ShieldCheck className="w-5 h-5" />
           </div>
           <h4 className="font-bold text-sm text-[var(--dash-text-primary)]">
             Ultraleve e Seguro

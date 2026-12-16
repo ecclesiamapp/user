@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, Church, Heart, Calendar, Sparkles, Landmark, Crown, Users } from 'lucide-react';
+import { ArrowLeft, Church, Heart, Calendar, Landmark, Crown, Users } from 'lucide-react';
 import { createPublicClient } from '@/utils/supabase/server';
 import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
@@ -10,6 +10,7 @@ import { CathedralHeroMedal } from '@/components/brand/BrandContext';
 import { ApostolicSuccessionTimeline } from '@/components/historia/ApostolicSuccessionTimeline';
 import { BishopsAndPastorsGallery } from '@/components/historia/BishopsAndPastorsGallery';
 import { HistoryHeritageGallery } from '@/components/historia/HistoryHeritageGallery';
+import { HistoryContributionBanner } from '@/components/historia/HistoryContributionBanner';
 import { 
   HistoricalMilestone, 
   BishopSuccession, 
@@ -197,8 +198,8 @@ export default async function CathedralHistoryPage() {
           <CathedralHeroMedal />
 
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8B1E22]/40 border border-[#C8A463]/40 text-[#FFCC36] text-xs font-bold uppercase tracking-widest">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center justify-center gap-2 text-[#FFCC36] text-xs font-bold uppercase tracking-widest">
+              <Landmark className="w-3.5 h-3.5" />
               <span>Memória & Tradição Eclesial</span>
             </div>
 
@@ -243,6 +244,9 @@ export default async function CathedralHistoryPage() {
 
         {/* Bloco 3: Arquitetura & Patrimônio Sacro da Catedral */}
         <HistoryHeritageGallery initialItems={initialHeritage} />
+
+        {/* Bloco 3.5: Colaboração Histórica dos Paroquianos */}
+        <HistoryContributionBanner parishId={parish.id} />
 
         {/* Bloco 4: Convite Pastoral para Visitação e Celebração */}
         <section className="bg-gradient-to-br from-[#8B1E22] via-[#5E1417] to-[#2D1A16] text-white rounded-2xl p-8 sm:p-10 border border-[#C8A463]/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">

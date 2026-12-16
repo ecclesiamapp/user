@@ -5,7 +5,6 @@ import {
   Cross, 
   Church, 
   Scroll, 
-  Sparkles, 
   Crown, 
   Bell, 
   Calendar,
@@ -13,9 +12,11 @@ import {
   ChevronDown,
   Camera,
   Maximize2,
-  X
+  X,
+  MessageSquarePlus
 } from 'lucide-react';
 import { CATHEDRAL_HISTORICAL_MILESTONES, HistoricalMilestone } from '@/lib/history';
+import { HistorySuggestionModal } from './HistorySuggestionModal';
 
 interface ApostolicSuccessionTimelineProps {
   initialMilestones?: HistoricalMilestone[];
@@ -30,6 +31,7 @@ export function ApostolicSuccessionTimeline({ initialMilestones }: ApostolicSucc
     milestoneList[0]?.id || null
   );
   const [lightboxMilestone, setLightboxMilestone] = useState<HistoricalMilestone | null>(null);
+  const [suggestTarget, setSuggestTarget] = useState<{ id: string; title: string } | null>(null);
 
   useEffect(() => {
     if (!lightboxMilestone) return;
@@ -53,7 +55,7 @@ export function ApostolicSuccessionTimeline({ initialMilestones }: ApostolicSucc
       case 'scroll':
         return <Scroll className="w-5 h-5" />;
       case 'sparkles':
-        return <Sparkles className="w-5 h-5" />;
+        return <Cross className="w-5 h-5" />;
       case 'crown':
         return <Crown className="w-5 h-5" />;
       case 'bell':
@@ -200,9 +202,16 @@ export function ApostolicSuccessionTimeline({ initialMilestones }: ApostolicSucc
                     </div>
                   )}
 
-                  <div className="pt-3 flex items-center justify-between text-xs text-[var(--dash-text-secondary)] border-t border-[var(--dash-border)]">
-                    <span>Paróquia Sagrado Coração de Jesus</span>
-                    <span className="font-medium text-[#B75319] dark:text-[#C8A463]">Diocese de Colatina</span>
+                  <div className="pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--dash-text-secondary)] border-t border-[var(--dash-border)]">
+                    <span>Paróquia Sagrado Coração de Jesus • Diocese de Colatina</span>
+                    <button
+                      type="button"
+                      onClick={() => setSuggestTarget({ id: milestone.id, title: `${milestone.year} — ${milestone.title}` })}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B1E22] dark:text-[#FFA82A] hover:underline cursor-pointer min-h-[36px]"
+                    >
+                      <MessageSquarePlus className="w-3.5 h-3.5" />
+                      <span>Sugerir correção</span>
+                    </button>
                   </div>
                 </div>
               )}
@@ -260,6 +269,13 @@ export function ApostolicSuccessionTimeline({ initialMilestones }: ApostolicSucc
           </div>
         </div>
       )}
+      <HistorySuggestionModal
+        isOpen={Boolean(suggestTarget)}
+        onClose={() => setSuggestTarget(null)}
+        initialCategory="marco_historico"
+        initialTargetId={suggestTarget?.id || ''}
+        initialTargetTitle={suggestTarget?.title || ''}
+      />
     </section>
   );
 }

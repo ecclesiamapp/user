@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   Church,
   MapPin,
-  Sparkles,
   Compass,
   Clock,
   Heart
@@ -130,8 +129,8 @@ export default async function ComunidadesPage() {
           <CathedralHeroMedal />
 
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8B1E22]/40 border border-[#C8A463]/40 text-[#FFCC36] text-xs font-bold uppercase tracking-widest">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center justify-center gap-2 text-[#FFCC36] text-xs font-bold uppercase tracking-widest">
+              <Church className="w-3.5 h-3.5" />
               <span>Rede Paroquial de Fé • 12 Comunidades</span>
             </div>
 

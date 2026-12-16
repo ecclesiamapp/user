@@ -4,7 +4,6 @@ import Link from 'next/link';
 import {
   Users,
   ChevronRight,
-  Sparkles,
   Calendar,
   Heart,
   Shield,
@@ -44,8 +43,8 @@ export default async function MovimentosHubPage() {
               <span className="text-[#FFCC36] font-semibold">Movimentos Paroquiais</span>
             </nav>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8A463]/15 border border-[#C8A463]/40 text-[#FFCC36] text-xs font-bold font-serif uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-1.5 text-[#FFCC36] text-xs font-bold font-serif uppercase tracking-wider">
+              <Users className="w-3.5 h-3.5" />
               Apostolado Leigo & Família
             </div>
 

@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
-  Sparkles,
   Calendar,
   Clock,
   Plus,
@@ -44,10 +43,10 @@ export function MyIntentionsSection({ intentions }: MyIntentionsSectionProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-xl bg-[#C8A463]/20 border border-[#C8A463]/40 flex items-center justify-center text-[#FFCC36] shrink-0">
-            <Sparkles className="w-4 h-4" />
+            <FileText className="w-4 h-4" />
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFCC36] block">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#FFCC36] block">
               Liturgia da Santa Missa
             </span>
             <h3 className="text-base font-serif font-bold text-[#FAF6F0]">

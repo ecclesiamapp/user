@@ -28,6 +28,19 @@ const REPLACEMENTS = [
   }
 ];
 
+const SHOW_AI_SLOP_DETAILS = process.argv.includes('--ai-slop');
+
+// Rastreador Anti-AI-Slop (sinais de UI "vibe-coded")
+const AI_SLOP_RULES = [
+  { key: 'sub_12px', label: 'Textos < 12px (acessibilidade/idosos)', regex: /\btext-\[(?:[1-9]|10|11)px\]/g },
+  { key: 'eyebrow_uppercase', label: 'Rótulos eyebrow (uppercase tracking)', regex: /\buppercase\s+tracking-(?:wider|widest|\[)/g },
+  { key: 'backdrop_blur', label: 'Glassmorphism (backdrop-blur)', regex: /\bbackdrop-blur(?:-[a-z0-9\[\]]+)?/g },
+  { key: 'sparkles_icon', label: 'Ícone <Sparkles> (verificar contexto IA)', regex: /<Sparkles\b/g },
+  { key: 'decorative_pulse', label: 'Animação animate-pulse / animate-ping', regex: /\banimate-(?:pulse|ping)\b/g },
+  { key: 'side_accent_border', label: 'Borda grossa lateral/superior (border-l/t-3/4)', regex: /\bborder-[lt]-(?:3|4|\[[34]px\])\b/g },
+  { key: 'gradient_text', label: 'Texto com gradiente (bg-clip-text)', regex: /\bbg-clip-text\s+text-transparent\b/g },
+];
+
 // Procurar arquivos recursivamente
 function walkDir(dir, callback) {
   if (!fs.existsSync(dir)) return;
@@ -51,6 +64,9 @@ console.log("==========================================\n");
 let totalFilesChecked = 0;
 let totalFixes = 0;
 let warnings = [];
+const aiSlopStats = Object.fromEntries(
+  AI_SLOP_RULES.map((r) => [r.key, { label: r.label, count: 0, files: new Map() }])
+);
 
 TARGET_DIRS.forEach(targetDir => {
   const fullPath = path.join(process.cwd(), targetDir);
@@ -76,6 +92,16 @@ TARGET_DIRS.forEach(targetDir => {
       warnings.push(`[AVISO CONTRASTE] Fallback escuro hardcoded em variável --dash-* em: ${filePath} - Remova o hex de fallback para não quebrar o Modo Claro`);
     }
 
+    // Coleta métricas Anti-AI-Slop
+    AI_SLOP_RULES.forEach((rule) => {
+      const matches = content.match(rule.regex);
+      if (matches && matches.length > 0) {
+        const entry = aiSlopStats[rule.key];
+        entry.count += matches.length;
+        entry.files.set(path.relative(process.cwd(), filePath), matches.length);
+      }
+    });
+
     if (localFixes > 0) {
       fs.writeFileSync(filePath, content, 'utf-8');
       totalFixes += localFixes;
@@ -90,6 +116,21 @@ console.log(`- Arquivos verificados: ${totalFilesChecked}`);
 console.log(`- Correções automáticas aplicadas: ${totalFixes}`);
 console.log(`- Avisos pendentes: ${warnings.length}`);
 console.log("==========================================\n");
+
+console.log("🎨 RADAR ANTI-AI-SLOP (Padrões Vibe-Coded):");
+AI_SLOP_RULES.forEach((rule) => {
+  const entry = aiSlopStats[rule.key];
+  const badge = entry.count === 0 ? '✅' : '⚠️';
+  console.log(`${badge} ${entry.label}: ${entry.count} ocorrência(s) em ${entry.files.size} arquivo(s)`);
+  if (SHOW_AI_SLOP_DETAILS && entry.files.size > 0) {
+    const topFiles = [...entry.files.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    topFiles.forEach(([f, c]) => console.log(`   - ${f} (${c})`));
+  }
+});
+if (!SHOW_AI_SLOP_DETAILS) {
+  console.log("   (Dica: rode com --ai-slop para listar os arquivos com mais ocorrências)");
+}
+console.log("");
 
 if (warnings.length > 0) {
   console.log("🚨 AVISOS PARA CORREÇÃO MANUAL:");

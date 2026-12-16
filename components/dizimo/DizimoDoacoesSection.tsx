@@ -9,7 +9,6 @@ import {
   Church, 
   Cross, 
   HelpCircle, 
-  Sparkles,
   Building2,
   Info
 } from 'lucide-react';
@@ -147,7 +146,7 @@ export function DizimoDoacoesSection({ parish }: DizimoDoacoesSectionProps) {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
+                <HeartHandshake className="w-3.5 h-3.5" />
                 Doações & Ofertas
               </span>
               <Badge variant="active" icon={<QrCode className="w-3 h-3" />}>

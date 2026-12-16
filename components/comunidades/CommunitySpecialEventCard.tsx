@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, Calendar, ChevronRight, Share2, MapPin } from 'lucide-react';
+import { Calendar, ChevronRight, Share2, MapPin } from 'lucide-react';
 import { ParishSpecialEvent, Community } from '@/types';
 import { getEventTheme, formatEventDateRange, generateWhatsAppShareText } from '@/lib/events';
 
@@ -37,16 +37,14 @@ export function CommunitySpecialEventCard({ community, event }: CommunitySpecial
       <div className="p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
         {/* Lado Esquerdo: Identidade do Destaque Comunitário */}
         <div className="space-y-3 max-w-xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span 
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider border shadow-sm"
+          <div className="flex flex-wrap items-center gap-3">
+            <span
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
               style={{
-                backgroundColor: `${theme.primary}40`,
                 color: theme.accent === '#FFFFFF' ? '#F8FAFC' : theme.accent,
-                borderColor: `${theme.secondary}60`
               }}
             >
-              <Sparkles className="w-3.5 h-3.5" style={{ color: theme.secondary }} />
+              <Calendar className="w-3.5 h-3.5" style={{ color: theme.secondary }} />
               <span>
                 {isCommunityHost 
                   ? 'Festa Litúrgica da Nossa Comunidade' 
@@ -54,9 +52,8 @@ export function CommunitySpecialEventCard({ community, event }: CommunitySpecial
               </span>
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/40 text-zinc-300 text-[11px] border border-white/10 font-medium">
-              <Calendar className="w-3 h-3 text-zinc-400" />
-              <span>{dates}</span>
+            <span className="inline-flex items-center gap-1 text-zinc-300 text-xs font-medium">
+              <span>• {dates}</span>
             </span>
           </div>
 

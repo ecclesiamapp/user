@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   BookOpen,
-  Sparkles,
   Bookmark,
   Calendar,
   Layers,
@@ -86,7 +85,7 @@ export function LiturgicalBanner() {
               <span
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${theme.badgeClass}`}
               >
-                <span className={`w-2 h-2 rounded-full ${theme.pulseClass} animate-pulse`} />
+                <span className={`w-2 h-2 rounded-full ${theme.pulseClass}`} />
                 <span>{theme.colorLabel}</span>
               </span>
 
@@ -96,7 +95,7 @@ export function LiturgicalBanner() {
               </span>
 
               {liturgy.isLive && (
-                <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-500/30">
+                <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-500/30">
                   CNBB Oficial
                 </span>
               )}
@@ -139,7 +138,7 @@ export function LiturgicalBanner() {
           {liturgy.dia && (
             <div className="p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] space-y-1.5">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
+                <ScrollText className="w-3.5 h-3.5" />
                 Oração do Dia (Coleta)
               </span>
               <p className="text-sm text-[var(--dash-text-primary)]/90 leading-relaxed italic">
@@ -157,7 +156,7 @@ export function LiturgicalBanner() {
                   <span>1ª Leitura • {liturgy.primeiraLeitura.referencia}</span>
                 </div>
                 {liturgy.primeiraLeitura.titulo && (
-                  <span className="text-[11px] font-semibold text-[var(--dash-text-secondary)]">
+                  <span className="text-xs font-semibold text-[var(--dash-text-secondary)]">
                     {liturgy.primeiraLeitura.titulo}
                   </span>
                 )}
@@ -165,7 +164,7 @@ export function LiturgicalBanner() {
               <p className="text-sm text-[var(--dash-text-primary)]/90 leading-relaxed whitespace-pre-line">
                 {liturgy.primeiraLeitura.texto}
               </p>
-              <p className="text-[11px] font-bold text-[var(--dash-text-primary)] mt-1">
+              <p className="text-xs font-bold text-[var(--dash-text-primary)] mt-1">
                 — Palavra do Senhor. Graças a Deus.
               </p>
             </div>
@@ -175,7 +174,7 @@ export function LiturgicalBanner() {
           {liturgy.salmo && (
             <div className="space-y-2 p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)]">
               <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" />
+                <ScrollText className="w-3.5 h-3.5" />
                 <span>Salmo Responsorial • {liturgy.salmo.referencia}</span>
               </div>
               <div className="p-3 rounded-lg bg-amber-500/10 dark:bg-amber-500/15 border border-amber-600/25 dark:border-amber-500/30 text-amber-950 dark:text-amber-200 font-bold text-sm italic">
@@ -196,7 +195,7 @@ export function LiturgicalBanner() {
                   <span>2ª Leitura • {liturgy.segundaLeitura.referencia}</span>
                 </div>
                 {liturgy.segundaLeitura.titulo && (
-                  <span className="text-[11px] font-semibold text-[var(--dash-text-secondary)]">
+                  <span className="text-xs font-semibold text-[var(--dash-text-secondary)]">
                     {liturgy.segundaLeitura.titulo}
                   </span>
                 )}
@@ -204,7 +203,7 @@ export function LiturgicalBanner() {
               <p className="text-sm text-[var(--dash-text-primary)]/90 leading-relaxed whitespace-pre-line">
                 {liturgy.segundaLeitura.texto}
               </p>
-              <p className="text-[11px] font-bold text-[var(--dash-text-primary)] mt-1">
+              <p className="text-xs font-bold text-[var(--dash-text-primary)] mt-1">
                 — Palavra do Senhor. Graças a Deus.
               </p>
             </div>
@@ -221,7 +220,7 @@ export function LiturgicalBanner() {
                   <span>Santo Evangelho • {liturgy.evangelho.referencia}</span>
                 </div>
                 {liturgy.evangelho.titulo && (
-                  <span className="text-[11px] font-bold text-[var(--dash-text-primary)]">
+                  <span className="text-xs font-bold text-[var(--dash-text-primary)]">
                     {liturgy.evangelho.titulo}
                   </span>
                 )}

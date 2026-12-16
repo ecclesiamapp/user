@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import {
   Phone,
   FileSearch,
-  Sparkles,
   ShieldCheck,
   ArrowRight,
   Loader2,
@@ -98,8 +97,8 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
         <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#8B1E22] via-[#C8A463] to-[#8B1E22] flex items-center justify-center text-[#FAF6F0] shadow-lg border border-[#FFCC36]/40">
           <Church className="w-7 h-7" />
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8A463]/15 text-[#FFCC36] border border-[#C8A463]/30 text-[10px] font-bold uppercase tracking-wider">
-          <Sparkles className="w-3 h-3" />
+        <div className="inline-flex items-center justify-center gap-1.5 text-[#FFCC36] text-xs font-bold uppercase tracking-wider">
+          <Church className="w-3.5 h-3.5" />
           Catedral de Colatina
         </div>
         <h2 className="text-2xl font-serif font-bold text-[#FAF6F0]">

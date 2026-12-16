@@ -3,7 +3,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Flame, 
-  Sparkles, 
   Clock, 
   BookOpen, 
   ChevronRight, 
@@ -13,6 +12,7 @@ import { calculateAdventState, getAdventLiturgicalTheme } from '@/lib/advent';
 import { AdventCandle, AdventSimulationMode } from '@/types';
 import { AdventWreathSvg } from './AdventWreathSvg';
 import { AdventCandleModal } from './AdventCandleModal';
+import { LITURGY_SIM_EVENT } from '@/components/brand/BrandContext';
 
 interface AdventWreathBannerProps {
   initialSimulationMode?: AdventSimulationMode;
@@ -28,22 +28,34 @@ export function AdventWreathBanner({
 
   // Sincronizar com localStorage e parâmetro de URL (?adventSim=week-1, etc.)
   useEffect(() => {
-    try {
-      const urlParams = new URLSearchParams(window.location.search);
-      const querySim = urlParams.get('adventSim') as AdventSimulationMode;
-      if (querySim && ['auto', 'week-1', 'week-2', 'week-3', 'week-4', 'christmas'].includes(querySim)) {
-        setSimulationMode(querySim);
-        return;
-      }
+    const syncAdventSim = () => {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const querySim = urlParams.get('adventSim') as AdventSimulationMode;
+        if (querySim && ['auto', 'week-1', 'week-2', 'week-3', 'week-4', 'christmas'].includes(querySim)) {
+          setSimulationMode(querySim);
+          return;
+        }
 
-      const savedSim = localStorage.getItem('ecclesiam_advent_sim_mode') as AdventSimulationMode;
-      if (savedSim && ['auto', 'week-1', 'week-2', 'week-3', 'week-4', 'christmas'].includes(savedSim)) {
-        setSimulationMode(savedSim);
+        const savedSim = localStorage.getItem('ecclesiam_advent_sim_mode') as AdventSimulationMode;
+        if (savedSim && ['auto', 'week-1', 'week-2', 'week-3', 'week-4', 'christmas'].includes(savedSim)) {
+          setSimulationMode(savedSim);
+        } else {
+          setSimulationMode(initialSimulationMode);
+        }
+      } catch {
+        // Ignorar no SSR
       }
-    } catch (e) {
-      // Ignorar no SSR
-    }
-  }, []);
+    };
+
+    syncAdventSim();
+    window.addEventListener(LITURGY_SIM_EVENT, syncAdventSim);
+    window.addEventListener('storage', syncAdventSim);
+    return () => {
+      window.removeEventListener(LITURGY_SIM_EVENT, syncAdventSim);
+      window.removeEventListener('storage', syncAdventSim);
+    };
+  }, [initialSimulationMode]);
 
   // Calcular estado do Advento
   const adventState = useMemo(() => {
@@ -83,15 +95,15 @@ export function AdventWreathBanner({
       <div className="relative z-10 p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
         {/* Coluna Esquerda: Informações Litúrgicas, Textos e CTAs */}
         <div className="w-full lg:max-w-xl space-y-5 text-[#FCF7F1]">
-          {/* Pílula do Tempo Litúrgico com Efeito Vivo */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FFA82A]/15 text-[#FFCC36] border border-[#FFA82A]/30">
-              <Sparkles className="w-3.5 h-3.5 text-[#FFA82A]" />
+          {/* Cabeçalho do Tempo Litúrgico */}
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FFCC36]">
+              <Flame className="w-3.5 h-3.5 text-[#FFA82A]" />
               {adventState.seasonLabel}
             </span>
 
             {/* Contagem Regressiva para a Noite Santa de Natal */}
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--dash-surface)]/10 text-[#FCF7F1] border border-white/15">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FCF7F1]/90">
               <Clock className="w-3.5 h-3.5 text-[#FFA82A]" />
               {adventState.daysUntilChristmas > 0 ? (
                 <>

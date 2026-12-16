@@ -5,7 +5,6 @@ import { formatBrasiliaLongDate } from '@/lib/timezone';
 import { 
   ArrowLeft, 
   Newspaper, 
-  Sparkles, 
   MessageSquare, 
   Calendar, 
   Clock, 
@@ -140,8 +139,8 @@ export default async function CathedralNewsPage() {
           <CathedralHeroMedal />
 
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8B1E22]/40 border border-[#C8A463]/40 text-[#FFCC36] text-xs font-bold uppercase tracking-widest">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center justify-center gap-2 text-[#FFCC36] text-xs font-bold uppercase tracking-widest">
+              <Newspaper className="w-3.5 h-3.5" />
               <span>Pastoral da Comunicação • PASCOM</span>
             </div>
 
