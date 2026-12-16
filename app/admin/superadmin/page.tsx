@@ -11,6 +11,7 @@ import {
   Users,
   Activity,
   Palette,
+  ArrowLeft,
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import {
@@ -34,7 +35,7 @@ import {
 } from '@/components/admin/superadmin';
 import { BrandStudioPanel } from '@/components/admin/brand';
 
-type SuperadminTab = 'parishes' | 'brand' | 'credentials' | 'security';
+type SuperadminTab = 'parishes' | 'credentials' | 'security';
 
 export default function SuperadminHubPage() {
   const supabase = createClient();
@@ -47,6 +48,7 @@ export default function SuperadminHubPage() {
   } = useAdminCommunity();
 
   const [activeTab, setActiveTab] = useState<SuperadminTab>('parishes');
+  const [brandStudioParish, setBrandStudioParish] = useState<Parish | null>(null);
   const [allUsers, setAllUsers] = useState<UserProfile[]>([]);
   const [allCommunities, setAllCommunities] = useState<Community[]>([]);
   const [auditLogs, setAuditLogs] = useState<SecurityAuditLog[]>([]);
@@ -382,12 +384,6 @@ export default function SuperadminHubPage() {
               count: parishes.length,
             },
             {
-              key: 'brand' as SuperadminTab,
-              label: 'Marca & Cores (Studio)',
-              icon: Palette,
-              count: parishes.length,
-            },
-            {
               key: 'credentials' as SuperadminTab,
               label: 'Suporte de Senhas & Credenciais',
               icon: KeyRound,
@@ -406,7 +402,10 @@ export default function SuperadminHubPage() {
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => {
+                  setActiveTab(tab.key);
+                  setBrandStudioParish(null);
+                }}
                 className={`px-4 py-2.5 text-xs font-bold rounded-t-xl transition-all flex items-center gap-2 cursor-pointer border-b-2 -mb-px whitespace-nowrap ${
                   active
                     ? 'border-[var(--primary)] text-[var(--primary)] bg-[var(--primary)]/5'
@@ -424,7 +423,39 @@ export default function SuperadminHubPage() {
         </div>
 
         {/* Conteúdo da Aba Ativa */}
-        {activeTab === 'parishes' && (
+        {activeTab === 'parishes' && brandStudioParish ? (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)]">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20 flex items-center justify-center shrink-0">
+                  <Palette className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--dash-text-muted)] block">
+                    Studio de Marca Contextual (Tenant Isolado)
+                  </span>
+                  <h3 className="text-sm font-bold text-[var(--dash-text-primary)]">
+                    {brandStudioParish.name}
+                  </h3>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setBrandStudioParish(null)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] hover:bg-[var(--dash-surface-hover)] text-xs font-bold text-[var(--dash-text-primary)] transition-colors cursor-pointer min-h-[40px]"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Voltar para Paróquias</span>
+              </button>
+            </div>
+
+            <BrandStudioPanel
+              parishId={brandStudioParish.id}
+              parishName={brandStudioParish.name}
+            />
+          </div>
+        ) : activeTab === 'parishes' && (
           <ParishesTenantTab
             parishes={parishes}
             activeParishId={activeParish?.id || 'c0000000-0000-0000-0000-000000000001'}
@@ -442,36 +473,13 @@ export default function SuperadminHubPage() {
               });
               await fetchSuperadminData();
             }}
+            onOpenBrandStudio={(parish) => {
+              setActiveParishId(parish.id);
+              setBrandStudioParish(parish);
+            }}
             onUpdateParish={handleUpdateParish}
             onOpenProvisionModal={() => setProvisionOpen(true)}
           />
-        )}
-
-        {activeTab === 'brand' && (
-          <div className="space-y-4">
-            {parishes.length > 1 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)]">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)]">
-                  Paróquia em edição:
-                </span>
-                <select
-                  value={activeParish?.id || 'c0000000-0000-0000-0000-000000000001'}
-                  onChange={(e) => setActiveParishId(e.target.value)}
-                  className="dash-select rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-hover)] pl-3.5 pr-10 py-2 text-xs font-bold text-[var(--dash-text-primary)]"
-                >
-                  {parishes.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-            <BrandStudioPanel
-              parishId={activeParish?.id || 'c0000000-0000-0000-0000-000000000001'}
-              parishName={activeParish?.name || 'Catedral do Sagrado Coração de Jesus'}
-            />
-          </div>
         )}
 
         {activeTab === 'credentials' && (

@@ -114,6 +114,9 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
     logout,
   } = useAdminCommunity();
 
+  const isSuperadminRoute =
+    pathname.startsWith('/admin/superadmin') || pathname.startsWith('/admin/marca');
+
   const activeNavGroups = React.useMemo<NavGroup[]>(() => {
     if (currentUser?.role === 'coordenador_ceb') {
       const cebItems: NavGroup['items'] = [
@@ -154,7 +157,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
     }
 
     if (currentUser?.role === 'superadmin') {
-      if (pathname.startsWith('/admin/superadmin')) {
+      if (isSuperadminRoute) {
         return [
           {
             category: 'Governança SaaS Master',
@@ -201,7 +204,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
     }
 
     return NAV_GROUPS;
-  }, [currentUser, hasModulePermission, selectedCommunity]);
+  }, [currentUser, hasModulePermission, selectedCommunity, isSuperadminRoute, activeParish?.name]);
 
   const getActiveStyle = () => {
     if (!liturgicalColoringEnabled) {
@@ -230,7 +233,6 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
 
   const activeStyle = getActiveStyle();
   const parishDisplayTitle = activeParish?.name || 'Painel Paroquial';
-  const isSuperadminRoute = pathname.startsWith('/admin/superadmin');
 
   const sidebarContent = (
     <div className="h-full flex flex-col justify-between overflow-y-auto bg-[#16181B] text-[#EAE3D9] select-none">

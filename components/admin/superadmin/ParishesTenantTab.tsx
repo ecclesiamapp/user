@@ -15,6 +15,7 @@ import {
   ArrowRight,
   Users,
   MapPin,
+  Palette,
 } from 'lucide-react';
 import { Parish, ParishSubscriptionStatus } from '@/types';
 import { Button, Card, Badge } from '@/components/ui';
@@ -25,6 +26,7 @@ interface ParishesTenantTabProps {
   userCountsByParish: Record<string, number>;
   communityCountsByParish: Record<string, number>;
   onSelectActiveParish: (parishId: string) => void;
+  onOpenBrandStudio: (parish: Parish) => void;
   onUpdateParish: (parishId: string, updates: Partial<Parish>) => Promise<boolean>;
   onOpenProvisionModal: () => void;
 }
@@ -62,6 +64,7 @@ export function ParishesTenantTab({
   userCountsByParish,
   communityCountsByParish,
   onSelectActiveParish,
+  onOpenBrandStudio,
   onUpdateParish,
   onOpenProvisionModal,
 }: ParishesTenantTabProps) {
@@ -302,7 +305,18 @@ export function ParishesTenantTab({
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onOpenBrandStudio(parish)}
+                    className="rounded-xl text-xs font-bold border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] hover:bg-[var(--dash-surface-hover)] text-[var(--dash-text-primary)] flex items-center gap-1.5 min-h-[36px]"
+                    title={`Configurar Marca & Cores de ${parish.name}`}
+                  >
+                    <Palette className="w-3.5 h-3.5 text-[var(--primary)]" />
+                    <span>Marca & Cores</span>
+                  </Button>
+
                   {parish.custom_domain && (
                     <a
                       href={`https://${parish.custom_domain}`}

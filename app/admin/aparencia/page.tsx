@@ -146,7 +146,7 @@ export default function AdminAparenciaPage() {
   const currentMeta = getColorMeta(liturgy.corLiturgica);
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 w-full max-w-7xl mx-auto">
       {/* Banner de Modo Simulação Litúrgica Ativo */}
       {isSimulating && (
         <div className="p-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-[var(--dash-text-primary)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md animate-in slide-in-from-top-2 duration-200">
@@ -192,8 +192,10 @@ export default function AdminAparenciaPage() {
         </p>
       </div>
 
+      {/* 1 & 2. Status do Tempo Litúrgico Vigente + Coloração Dinâmica dos Menus */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
       {/* 1. Status do Tempo Litúrgico Vigente */}
-      <Card className="p-5 sm:p-6 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] space-y-4 shadow-xs">
+      <Card className="p-5 sm:p-6 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] space-y-4 shadow-xs h-full flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className={`w-10 h-10 rounded-xl ${
@@ -234,7 +236,7 @@ export default function AdminAparenciaPage() {
       </Card>
 
       {/* 2. Controle Principal: Coloração Dinâmica dos Menus */}
-      <Card className="p-5 sm:p-6 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] space-y-5 shadow-xs">
+      <Card className="p-5 sm:p-6 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] space-y-5 shadow-xs h-full flex flex-col justify-between">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h3 className="text-base font-bold text-[var(--dash-text-primary)] flex items-center gap-2">
@@ -332,6 +334,7 @@ export default function AdminAparenciaPage() {
           </div>
         </div>
       </Card>
+      </div>
 
       {/* 3. Guia Rápido das Cores Canônicas da Igreja (Interativo com Preview) */}
       <Card className="p-5 sm:p-6 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] space-y-4 shadow-xs">
@@ -351,7 +354,7 @@ export default function AdminAparenciaPage() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 text-xs">
           {CANONICAL_COLORS.map((item) => {
             const isCurrentlyActive = liturgy.corLiturgica === item.color;
             const isWhiteActive = isCurrentlyActive && item.color === 'branco';
