@@ -264,7 +264,17 @@
 - [x] **TASK-87:** Auditoria de pesquisa nas fotos que faltam dos párocos históricos da Catedral (levantamento de acervo diocesano/paroquial, padronização `600x750` WebP e atualização em `parish_pastors_succession`). *(~45 a 60 min)*
 - [x] **TASK-88:** Implementar sistema de adição, edição e remoção de padres da paróquia no painel Admin (integrado a `clergy` / `parish_pastors_succession` com isolamento por `parish_id`). *(~45 a 60 min)*
 - [x] **TASK-89:** Implementar o módulo **Santo do Dia** no portal público (integração/fallback litúrgico + card editorial e modal de leitura). *(~40 a 55 min)*
-- [ ] **TASK-90:** Implementar e consolidar o fluxo completo de **Avisos da Comunidade** (portal público das 12 CEBs + painel Admin/Coordenador CEB + folha Púlpito A4). *(~45 a 60 min)*
+- [x] **TASK-90:** Implementar e consolidar o fluxo completo de **Avisos da Comunidade** (portal público das 12 CEBs + painel Admin/Coordenador CEB + folha Púlpito A4). *(~45 a 60 min)*
+
+---
+
+## 📋 FASE 20: Auditoria de Avisos & Bloco do Centenário da Catedral (Próxima Sessão)
+* **Objetivo:** Realizar auditoria completa ponta a ponta do sistema de avisos (delegação Paroquial/CEB, validade e Púlpito A4) e escopar via `/grill-me` o novo bloco comemorativo do Centenário da Catedral.
+* **Pré-requisito Obrigatório:** Passar cada tarefa pelo fluxo **`/grill-me`** para fechamento de escopo antes de codificar.
+
+### Tarefas Técnicas & Entregas:
+- [ ] **TASK-91:** Auditar sistema de avisos ponta a ponta (delegação Paroquial ➔ 12 CEBs, avisos das CEBs ➔ Catedral/Púlpito A4, validade em fuso Brasília, `/avisos` e painel Admin/CEB). *(~30 a 45 min)*
+- [ ] **TASK-92:** Escopar via `/grill-me` o **Bloco do Centenário da Catedral** (arquitetura editorial, narrativa histórica, mídias e posicionamento no portal público). *(~30 a 45 min)*
 
 
 

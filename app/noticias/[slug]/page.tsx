@@ -24,6 +24,7 @@ import { CathedralFooter } from '@/components/home/CathedralFooter';
 import { NewsShareButtons } from '@/components/noticias/NewsShareButtons';
 import { NewsCard } from '@/components/noticias/NewsCard';
 import { getNewsBySlug, getRelatedNews, OFFICIAL_NEWS_DATA, NewsArticle } from '@/lib/news';
+import { stripBlockMarkers } from '@/lib/announcements/content-blocks';
 
 interface NewsDetailPageProps {
   params: Promise<{
@@ -78,7 +79,7 @@ export default async function CathedralNewsDetailPage({ params }: NewsDetailPage
         slug: dbArticle.slug || slug,
         title: dbArticle.title,
         subtitle: dbArticle.subtitle || undefined,
-        summary: dbArticle.content.substring(0, 160) + '...',
+        summary: stripBlockMarkers(dbArticle.content).substring(0, 160) + '...',
         content: dbArticle.content,
         category: dbArticle.category || 'noticia',
         categoryLabel:
@@ -231,6 +232,22 @@ export default async function CathedralNewsDetailPage({ params }: NewsDetailPage
                 >
                   {trimmed.replace('### ', '')}
                 </h3>
+              );
+            }
+
+            // Renderizar citações / destaques
+            if (trimmed.startsWith('> ')) {
+              const quoteText = trimmed
+                .split('\n')
+                .map((line) => line.replace(/^>\s?/, ''))
+                .join(' ');
+              return (
+                <blockquote
+                  key={index}
+                  className="p-4 sm:p-5 rounded-r-xl border-l-[3px] border-[#FFA82A] bg-amber-500/10 dark:bg-amber-500/10 font-serif italic text-base sm:text-lg text-[var(--dash-text-primary)] leading-relaxed"
+                >
+                  &ldquo;{quoteText}&rdquo;
+                </blockquote>
               );
             }
 

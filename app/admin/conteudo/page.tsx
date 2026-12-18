@@ -5,6 +5,10 @@ import { Plus, AlertCircle, Calendar, Edit3, Printer, RefreshCw, Loader2 } from 
 import { Announcement } from '@/types';
 import { AnnouncementModal } from '@/components/admin/conteudo/AnnouncementModal';
 import { PulpitNoticesPrintModal } from '@/components/admin/shared/PulpitNoticesPrintModal';
+import {
+  buildCatedralPulpitItems,
+  CommunityWithNotices,
+} from '@/lib/announcements/community-notices';
 import { createClient } from '@/utils/supabase/client';
 import { AdminPageSkeleton } from '@/components/admin/shared/AdminPageSkeleton';
 import { ParishImage } from '@/components/ui/ParishImage';
@@ -18,6 +22,7 @@ const DEFAULT_PARISH_ID = 'c0000000-0000-0000-0000-000000000001';
 
 export default function ConteudoAdminPage() {
   const [newsList, setNewsList] = useState<Announcement[]>([]);
+  const [communitiesWithNotices, setCommunitiesWithNotices] = useState<CommunityWithNotices[]>([]);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [pulpitOpen, setPulpitOpen] = useState(false);
@@ -27,15 +32,25 @@ export default function ConteudoAdminPage() {
     setLoading(true);
     try {
       const supabase = createClient();
-      const { data, error } = await supabase
-        .from('announcements')
-        .select('*')
-        .eq('parish_id', DEFAULT_PARISH_ID)
-        .is('community_id', null)
-        .order('published_at', { ascending: false });
+      const [{ data, error }, { data: cebsData }] = await Promise.all([
+        supabase
+          .from('announcements')
+          .select('*')
+          .eq('parish_id', DEFAULT_PARISH_ID)
+          .is('community_id', null)
+          .order('published_at', { ascending: false }),
+        supabase
+          .from('communities')
+          .select('id, name, notices')
+          .eq('parish_id', DEFAULT_PARISH_ID)
+          .eq('is_active', true),
+      ]);
 
       if (!error && data) {
         setNewsList(data as Announcement[]);
+      }
+      if (cebsData) {
+        setCommunitiesWithNotices(cebsData as CommunityWithNotices[]);
       }
     } finally {
       setLoading(false);
@@ -109,20 +124,7 @@ export default function ConteudoAdminPage() {
     if (!error) await loadAnnouncements();
   };
 
-  const pulpitItems = newsList
-    .filter(
-      (n) =>
-        (n.category === 'aviso' || n.read_at_pulpit) &&
-        n.read_at_pulpit !== false &&
-        isAnnouncementCurrentlyValid(n)
-    )
-    .map((n) => ({
-      id: n.id,
-      title: n.title,
-      content: n.content,
-      isUrgent: n.is_urgent,
-      expiresAt: n.expires_at,
-    }));
+  const pulpitItems = buildCatedralPulpitItems(newsList, communitiesWithNotices);
 
   return (
     <div className="space-y-6">

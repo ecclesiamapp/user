@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -18,9 +18,10 @@ import {
   Newspaper,
   ShieldCheck
 } from 'lucide-react';
-import { Community } from '@/types';
+import { Community, CommunityNotice } from '@/types';
 import { Button, Card, Badge } from '@/components/ui';
 import { CommunityPastoralNoticeBanner } from './CommunityPastoralNoticeBanner';
+import { CebNoticesModal } from './CebNoticesModal';
 import { useAdminCommunity } from '@/components/admin/context/AdminCommunityContext';
 
 interface CebDedicatedDashboardProps {
@@ -34,6 +35,8 @@ export function CebDedicatedDashboard({
   onEdit,
 }: CebDedicatedDashboardProps) {
   const { hasModulePermission, currentUser } = useAdminCommunity();
+  const [noticesModalOpen, setNoticesModalOpen] = useState(false);
+  const [localNotices, setLocalNotices] = useState<CommunityNotice[]>(community.notices || []);
 
   const facadeImage = community.image_url || '/images/catedral-fachada.webp';
   const patronImage = community.patron_image_url || null;
@@ -204,16 +207,15 @@ export function CebDedicatedDashboard({
                 Publique recados de mutirões, novenas, reuniões do CPC e comunicados aos fiéis da comunidade.
               </p>
             </div>
-            <Link href="/admin/conteudo">
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full rounded-xl text-xs font-semibold border-[var(--dash-border)] hover:bg-[var(--dash-surface-secondary)] min-h-[38px] flex items-center justify-center gap-1.5"
-              >
-                <Newspaper className="w-3.5 h-3.5" />
-                <span>Publicar Avisos Locais</span>
-              </Button>
-            </Link>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setNoticesModalOpen(true)}
+              className="w-full rounded-xl text-xs font-semibold border-[var(--dash-border)] hover:bg-[var(--dash-surface-secondary)] min-h-[44px] flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Newspaper className="w-3.5 h-3.5" />
+              <span>Gerenciar Avisos & Púlpito (A4)</span>
+            </Button>
           </Card>
         )}
 
@@ -271,6 +273,13 @@ export function CebDedicatedDashboard({
           </Card>
         )}
       </div>
+
+      <CebNoticesModal
+        isOpen={noticesModalOpen}
+        onClose={() => setNoticesModalOpen(false)}
+        community={{ ...community, notices: localNotices }}
+        onSaved={(updated) => setLocalNotices(updated)}
+      />
     </div>
   );
 }

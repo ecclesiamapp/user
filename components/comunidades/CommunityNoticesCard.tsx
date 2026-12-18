@@ -1,49 +1,32 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Bell, BookOpen, Users, HeartHandshake, ChevronRight } from 'lucide-react';
-import { CommunityNotice, Community } from '@/types';
+import { Announcement, CommunityNotice, Community } from '@/types';
 import { LiturgicalColorTheme, getLiturgicalColorTheme } from '@/lib/liturgy';
+import { mergeCommunityAndParishNotices } from '@/lib/announcements/community-notices';
 import { CommunityNoticeModal } from './CommunityNoticeModal';
 
 interface CommunityNoticesCardProps {
   community: Community;
   notices?: CommunityNotice[];
+  parishNotices?: Announcement[];
   liturgicalTheme?: LiturgicalColorTheme;
 }
 
-export function CommunityNoticesCard({ community, notices = [], liturgicalTheme }: CommunityNoticesCardProps) {
+export function CommunityNoticesCard({
+  community,
+  notices = [],
+  parishNotices = [],
+  liturgicalTheme,
+}: CommunityNoticesCardProps) {
   const activeTheme = liturgicalTheme || getLiturgicalColorTheme('verde');
   const [selectedNotice, setSelectedNotice] = useState<CommunityNotice | null>(null);
 
-  // Se não houver avisos dinâmicos suficientes, usamos avisos pastorais modelo
-  const displayNotices: CommunityNotice[] =
-    notices.length >= 3
-      ? notices.slice(0, 3)
-      : [
-          ...(notices || []),
-          {
-            id: 'aviso-padrao-1',
-            title: 'Inscrições de Catequese',
-            content: 'Encontros de preparação para Primeira Eucaristia e Crisma. Procure a equipe de catequistas ao final da Santa Missa para preencher a ficha de inscrição.',
-            date: '2026-10-27',
-            category: 'formacao' as const,
-          },
-          {
-            id: 'aviso-padrao-2',
-            title: 'Reunião de Jovens',
-            content: 'Espiritualidade, dinâmica e louvor com a juventude no salão comunitário. Venha viver um encontro com a Palavra e fazer novos amigos.',
-            date: '2026-10-29',
-            category: 'liturgia' as const,
-          },
-          {
-            id: 'aviso-padrao-3',
-            title: 'Doações de Alimentos',
-            content: 'Campanha de partilha fraterna e cestas para famílias necessitadas da paróquia. Traga alimentos não perecíveis na cesta da acolhida.',
-            date: '2026-11-01',
-            category: 'mutirao' as const,
-          },
-        ].slice(0, 3);
+  // Avisos vigentes da própria CEB + Avisos Paroquiais vigentes (propagados da Catedral)
+  const validNotices = mergeCommunityAndParishNotices(notices, parishNotices);
+  const displayNotices = validNotices.slice(0, 3);
 
   const getNoticeIcon = (index: number) => {
     if (index === 0) return <BookOpen className="w-5 h-5 text-[#FFA82A]" />;
@@ -69,40 +52,57 @@ export function CommunityNoticesCard({ community, notices = [], liturgicalTheme 
             </p>
           </div>
 
-          {/* Grade de 3 Cards de Avisos Clicáveis */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto py-1">
-            {displayNotices.map((notice, idx) => (
-              <button
-                key={notice.id}
-                type="button"
-                onClick={() => setSelectedNotice(notice)}
-                className="rounded-2xl bg-[#2D211D]/80 border border-[#C8A463]/30 p-3.5 flex flex-col justify-between min-h-[125px] relative overflow-hidden group hover:border-[#FFA82A] hover:bg-[#382621] hover:scale-[1.02] transition-all text-left cursor-pointer shadow-xs"
-                title={`Clique para ler o aviso: ${notice.title}`}
+          {/* Grade de Avisos Vigentes (ou Estado Vazio Limpo) */}
+          {displayNotices.length === 0 ? (
+            <div className="my-auto rounded-2xl bg-[#2D211D]/60 border border-[#C8A463]/20 p-5 text-center space-y-2">
+              <p className="font-serif text-sm font-semibold text-[#FFF3E3]">
+                Nenhum aviso vigente para esta comunidade no momento.
+              </p>
+              <p className="text-xs text-[#EAE3D9]/70">
+                Os avisos paroquiais da Catedral também ficam disponíveis no mural geral.
+              </p>
+              <Link
+                href="/avisos"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FFA82A] hover:underline pt-1"
               >
-                <div className="flex items-center justify-between w-full">
-                  <div className="p-1.5 rounded-xl bg-black/40 border border-white/10 group-hover:border-[#FFA82A]/40 transition-colors">
-                    {getNoticeIcon(idx)}
+                <span>Ver Mural Geral de Avisos</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto py-1">
+              {displayNotices.map((notice, idx) => (
+                <button
+                  key={notice.id}
+                  type="button"
+                  onClick={() => setSelectedNotice(notice)}
+                  className="rounded-2xl bg-[#2D211D]/80 border border-[#C8A463]/30 p-3.5 flex flex-col justify-between min-h-[125px] relative overflow-hidden group hover:border-[#FFA82A] hover:bg-[#382621] hover:scale-[1.02] transition-all text-left cursor-pointer shadow-xs"
+                  title={`Clique para ler o aviso: ${notice.title}`}
+                >
+                  <div className="flex items-center justify-between w-full gap-1.5">
+                    <div className="p-1.5 rounded-xl bg-black/40 border border-white/10 group-hover:border-[#FFA82A]/40 transition-colors">
+                      {getNoticeIcon(idx)}
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFA82A]/15 border border-[#FFA82A]/30 text-[#FFCC36] text-[10px] font-bold uppercase tracking-wider">
+                      {notice.scope === 'paroquial' ? 'Paroquial' : 'Comunidade'}
+                    </span>
                   </div>
-                  {/* Badge Notificação Vermelha no Canto (Estilo Mockup) */}
-                  <span className="w-5 h-5 rounded-full bg-[#E53935] text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
-                    1
-                  </span>
-                </div>
 
-                <div className="space-y-0.5 mt-2">
-                  <h3 className="font-serif font-bold text-xs text-white leading-tight line-clamp-2 group-hover:text-amber-200 transition-colors">
-                    {notice.title}
-                  </h3>
-                  <span className="block text-[10px] text-[#FFA82A]/80 font-medium">
-                    {new Date(notice.date + 'T12:00:00').toLocaleDateString('pt-BR', {
-                      day: '2-digit',
-                      month: 'short',
-                    })}
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
+                  <div className="space-y-0.5 mt-2">
+                    <h3 className="font-serif font-bold text-xs text-white leading-tight line-clamp-2 group-hover:text-amber-200 transition-colors">
+                      {notice.title}
+                    </h3>
+                    <span className="block text-[10px] text-[#FFA82A]/80 font-medium">
+                      {new Date(notice.date + 'T12:00:00').toLocaleDateString('pt-BR', {
+                        day: '2-digit',
+                        month: 'short',
+                      })}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Barra Estilizada Inferior Alinhada com Card 1 */}

@@ -6,6 +6,12 @@ import { Announcement } from '@/types';
 import { ImageUploaderField, ImagePreset } from '@/components/admin/shared/ImageUploaderField';
 import { NoticeValiditySelector } from '@/components/admin/shared/NoticeValiditySelector';
 import { computeExpirationFromPreset } from '@/lib/announcements/validity';
+import {
+  NewsContentBlock,
+  parseContentToBlocks,
+  serializeBlocksToContent,
+} from '@/lib/announcements/content-blocks';
+import { NewsBlockEditor } from './NewsBlockEditor';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
 
 const ANNOUNCEMENT_PHOTO_PRESETS: ImagePreset[] = [
@@ -29,7 +35,7 @@ export function AnnouncementModal({
   announcement,
 }: AnnouncementModalProps) {
   const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
+  const [blocks, setBlocks] = useState<NewsContentBlock[]>(() => parseContentToBlocks(''));
   const [category, setCategory] = useState<Announcement['category']>('aviso');
   const [imageUrl, setImageUrl] = useState('');
   const [isUrgent, setIsUrgent] = useState(false);
@@ -42,7 +48,7 @@ export function AnnouncementModal({
   useEffect(() => {
     if (announcement) {
       setTitle(announcement.title || '');
-      setContent(announcement.content || '');
+      setBlocks(parseContentToBlocks(announcement.content || ''));
       setCategory(announcement.category || 'aviso');
       setImageUrl(announcement.image_url || '');
       setIsUrgent(!!announcement.is_urgent);
@@ -51,7 +57,7 @@ export function AnnouncementModal({
       setReadAtPulpit(announcement.read_at_pulpit ?? true);
     } else {
       setTitle('');
-      setContent('');
+      setBlocks(parseContentToBlocks(''));
       setCategory('aviso');
       setImageUrl('');
       setIsUrgent(false);
@@ -66,8 +72,9 @@ export function AnnouncementModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || !content.trim()) {
-      setError('Por favor, informe o título e o conteúdo do comunicado.');
+    const serializedContent = serializeBlocksToContent(blocks);
+    if (!title.trim() || !serializedContent.trim()) {
+      setError('Por favor, informe o título e pelo menos um bloco de conteúdo.');
       return;
     }
 
@@ -76,7 +83,7 @@ export function AnnouncementModal({
     try {
       await onSave({
         title: title.trim(),
-        content: content.trim(),
+        content: serializedContent,
         category,
         image_url: imageUrl.trim() || undefined,
         is_urgent: isUrgent,
@@ -185,19 +192,7 @@ export function AnnouncementModal({
             placeholder="/images/historia/catedral-interior.jpg"
           />
 
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-              Conteúdo da Notícia *
-            </label>
-            <textarea
-              rows={4}
-              required
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              placeholder="Escreva as orientações, horários, recomendações pastorais e contatos..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
-            />
-          </div>
+          <NewsBlockEditor blocks={blocks} onChange={setBlocks} />
 
           <NoticeValiditySelector
             startsAt={startsAt}

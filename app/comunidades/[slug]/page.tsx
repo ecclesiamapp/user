@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Image as ImageIcon } from 'lucide-react';
 import { createPublicClient } from '@/utils/supabase/server';
 import { Card } from '@/components/ui';
-import { Community, MassSchedule, Gallery, ParishSpecialEvent } from '@/types';
+import { Community, MassSchedule, Gallery, ParishSpecialEvent, Announcement } from '@/types';
 
 import { fallbackCommunities } from '@/lib/communities';
 import { FALLBACK_SPECIAL_EVENTS } from '@/lib/events';
@@ -105,8 +105,8 @@ export default async function CommunityDetailPage({ params }: Props) {
     notFound();
   }
 
-  // 2, 3, 3.1 e 4. Buscar horários, galerias, eventos e paróquia em paralelo
-  const [massSchedulesRes, galleriesRes, communityEventsRes, parishesRes] = await Promise.all([
+  // 2, 3, 3.1 e 4. Buscar horários, galerias, eventos, paróquia e avisos paroquiais em paralelo
+  const [massSchedulesRes, galleriesRes, communityEventsRes, parishesRes, parishNoticesRes] = await Promise.all([
     supabase
       .from('mass_schedules')
       .select('*')
@@ -126,10 +126,19 @@ export default async function CommunityDetailPage({ params }: Props) {
       .eq('status', 'destaque_ativo')
       .limit(1),
     supabase.from('parishes').select('*').limit(1),
+    supabase
+      .from('announcements')
+      .select('*')
+      .eq('parish_id', community.parish_id)
+      .is('community_id', null)
+      .eq('is_active', true)
+      .order('is_urgent', { ascending: false })
+      .order('published_at', { ascending: false }),
   ]);
 
   const schedules: MassSchedule[] = massSchedulesRes.data || [];
   const galleries: Gallery[] = galleriesRes.data || [];
+  const parishNotices: Announcement[] = (parishNoticesRes.data as Announcement[]) || [];
   let featuredSpecialEvent: ParishSpecialEvent | undefined = communityEventsRes.data?.[0] as ParishSpecialEvent | undefined;
 
   // Se a comunidade não tiver festa própria ativa no momento, buscar a festividade geral da catedral/paróquia
@@ -244,7 +253,12 @@ export default async function CommunityDetailPage({ params }: Props) {
 
           {/* Card 2: Mural de Avisos da Comunidade */}
           <div id="avisos" className="scroll-mt-24 flex flex-col h-full">
-            <CommunityNoticesCard community={community} notices={community.notices} liturgicalTheme={liturgicalTheme} />
+            <CommunityNoticesCard
+              community={community}
+              notices={community.notices}
+              parishNotices={parishNotices}
+              liturgicalTheme={liturgicalTheme}
+            />
           </div>
 
           {/* Card 3: Atividades & Calendário Comunitário */}
