@@ -14,8 +14,8 @@ import { Community, Parish, PastoralMessage, ParishSpecialEvent } from '@/types'
 import { fallbackCommunitiesList, getCommunitySlug } from '@/lib/communities';
 import { OFFICIAL_NEWS_DATA } from '@/lib/news';
 import { FALLBACK_SPECIAL_EVENTS } from '@/lib/events';
-import { LiturgicalBanner } from '@/components/liturgy/LiturgicalBanner';
 import { MissalBookletsSection } from '@/components/liturgy/MissalBookletsSection';
+import { getSaintOfTheDay } from '@/lib/saint-of-the-day';
 import { PastoralMessageFeatured } from '@/components/pastoral/PastoralMessageFeatured';
 import { fallbackFeaturedMessages } from '@/lib/pastoral-messages';
 import { DizimoDoacoesSection } from '@/components/dizimo/DizimoDoacoesSection';
@@ -80,14 +80,16 @@ export default async function ParishPublicPortalPage() {
   };
 
   const recentAnnouncements = OFFICIAL_NEWS_DATA.slice(0, 3);
+  const saintOfTheDay = getSaintOfTheDay();
 
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col justify-between selection:bg-[#FFA82A] selection:text-[#2D1A16] transition-colors duration-200">
-      {/* 1. Header Translúcido & Hero Monumental com Transmissão da Live Integrada */}
+      {/* 1. Header Translúcido & Hero Monumental + Bloco Litúrgico Unificado + Live */}
       <CathedralHeroPortal
         parishName={parish.name}
         dioceseName={parish.diocese}
         whatsappNumber={parish.whatsapp_number}
+        initialSaint={saintOfTheDay}
       />
 
       {/* Conteúdo Principal do Portal com Diagramação Respiração 1240px */}
@@ -129,10 +131,7 @@ export default async function ParishPublicPortalPage() {
           </div>
         )}
 
-        {/* 3. Faixa da Liturgia Diária Oficial (CNBB) */}
-        <LiturgicalBanner />
-
-        {/* 4. Portal do Paroquiano: Meu Espaço Paroquial */}
+        {/* 3. Portal do Paroquiano: Meu Espaço Paroquial */}
         <div id="meu-espaco" className="w-full">
           <MeuEspacoHomeBanner />
         </div>

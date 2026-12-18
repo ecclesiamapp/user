@@ -263,7 +263,7 @@
 ### Tarefas Técnicas & Entregas:
 - [x] **TASK-87:** Auditoria de pesquisa nas fotos que faltam dos párocos históricos da Catedral (levantamento de acervo diocesano/paroquial, padronização `600x750` WebP e atualização em `parish_pastors_succession`). *(~45 a 60 min)*
 - [x] **TASK-88:** Implementar sistema de adição, edição e remoção de padres da paróquia no painel Admin (integrado a `clergy` / `parish_pastors_succession` com isolamento por `parish_id`). *(~45 a 60 min)*
-- [ ] **TASK-89:** Implementar o módulo **Santo do Dia** no portal público (integração/fallback litúrgico + card editorial e modal de leitura). *(~40 a 55 min)*
+- [x] **TASK-89:** Implementar o módulo **Santo do Dia** no portal público (integração/fallback litúrgico + card editorial e modal de leitura). *(~40 a 55 min)*
 - [ ] **TASK-90:** Implementar e consolidar o fluxo completo de **Avisos da Comunidade** (portal público das 12 CEBs + painel Admin/Coordenador CEB + folha Púlpito A4). *(~45 a 60 min)*
 
 

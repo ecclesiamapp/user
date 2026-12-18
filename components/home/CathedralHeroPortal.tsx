@@ -4,17 +4,21 @@ import React, { useState, useEffect } from 'react';
 import { CathedralHeader } from '@/components/layout/CathedralHeader';
 import { HomeHeroSection } from '@/components/home/HomeHeroSection';
 import { CathedralLiveBroadcastSection } from '@/components/home/CathedralLiveBroadcastSection';
+import { UnifiedLiturgicalBlock } from '@/components/liturgy/UnifiedLiturgicalBlock';
+import type { SaintOfTheDay } from '@/lib/saint-of-the-day';
 
 interface CathedralHeroPortalProps {
   parishName?: string;
   dioceseName?: string;
   whatsappNumber?: string;
+  initialSaint: SaintOfTheDay;
 }
 
 export function CathedralHeroPortal({
   parishName = 'Catedral do Sagrado Coração de Jesus',
   dioceseName = 'Diocese de Colatina',
   whatsappNumber = '552737221234',
+  initialSaint,
 }: CathedralHeroPortalProps) {
   const [isLiveModalOpen, setIsLiveModalOpen] = useState(false);
   const [isLive, setIsLive] = useState(false);
@@ -52,6 +56,9 @@ export function CathedralHeroPortal({
         isLiveModalOpen={isLiveModalOpen}
         setIsLiveModalOpen={setIsLiveModalOpen}
       />
+
+      {/* 2.5 Bloco Litúrgico Unificado: Faixa (Gaveta 01 Liturgia) + Gaveta 02 Santo do Dia */}
+      <UnifiedLiturgicalBlock initialSaint={initialSaint} />
 
       {/* 3. Seção em Destaque da Transmissão Oficial de St. Patrick's Cathedral NYC */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-10 w-full">

@@ -15,7 +15,6 @@ import {
   Volume2
 } from 'lucide-react';
 import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
-import { LiturgicalGradientStrip } from '@/components/liturgy/LiturgicalGradientStrip';
 
 interface HomeHeroSectionProps {
   parishName?: string;
@@ -234,11 +233,6 @@ export function HomeHeroSection({
           </div>
 
         </div>
-      </div>
-
-      {/* 2.5 FAIXA LITÚRGICA ÚNICA (10px degradê + Tempo Litúrgico / Santo Mártir ao centro) */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-5">
-        <LiturgicalGradientStrip />
       </div>
 
       {/* 3. MODAL DE TRANSMISSÃO AO VIVO COM VÍDEO OFICIAL DE ST. PATRICK'S */}

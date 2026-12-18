@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ChevronDown } from 'lucide-react';
 import { useLiturgicalContext } from '@/components/brand/BrandContext';
 import { getLiturgicalStripLabel, LiturgicalColorTheme } from '@/lib/liturgy';
 
@@ -9,6 +10,8 @@ interface LiturgicalGradientStripProps {
   themeOverride?: LiturgicalColorTheme;
   labelOverride?: string;
   className?: string;
+  onClick?: () => void;
+  isExpanded?: boolean;
 }
 
 /**
@@ -20,6 +23,8 @@ export function LiturgicalGradientStrip({
   themeOverride,
   labelOverride,
   className = '',
+  onClick,
+  isExpanded = false,
 }: LiturgicalGradientStripProps) {
   const { colorName, season, celebrationName, theme: contextTheme } = useLiturgicalContext();
   const theme = themeOverride || contextTheme;
@@ -42,24 +47,53 @@ export function LiturgicalGradientStrip({
       />
 
       {/* Plaquinha centralizada sobre a faixa */}
-      <Link
-        href="/agenda-liturgica"
-        className="absolute z-10 inline-flex items-center gap-2 px-4 py-1 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-md border transition-transform hover:scale-105"
-        style={{
-          background: `linear-gradient(135deg, ${theme.hex} 0%, ${theme.hexSoft} 100%)`,
-          borderColor: isLight ? '#D5C7B2' : `${theme.hexSoft}`,
-          color: isLight ? '#2D1A16' : '#FAF6F0',
-        }}
-        title="Ver Agenda Litúrgica"
-      >
-        <span
-          className="w-2 h-2 rounded-full shrink-0"
+      {onClick ? (
+        <button
+          type="button"
+          onClick={onClick}
+          aria-expanded={isExpanded}
+          aria-controls="gaveta-liturgia-diaria"
+          className="absolute z-10 inline-flex items-center gap-2 px-4 py-1.5 min-h-[36px] rounded-full text-xs font-bold uppercase tracking-wider shadow-md border transition-transform hover:scale-105 cursor-pointer"
           style={{
-            backgroundColor: isLight ? '#8B1E22' : '#FAF6F0',
+            background: `linear-gradient(135deg, ${theme.hex} 0%, ${theme.hexSoft} 100%)`,
+            borderColor: isLight ? '#D5C7B2' : `${theme.hexSoft}`,
+            color: isLight ? '#2D1A16' : '#FAF6F0',
           }}
-        />
-        <span className="truncate max-w-[260px] sm:max-w-md">{displayLabel}</span>
-      </Link>
+          title={isExpanded ? 'Recolher Liturgia Diária' : 'Abrir Liturgia Diária'}
+        >
+          <span
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{
+              backgroundColor: isLight ? '#8B1E22' : '#FAF6F0',
+            }}
+          />
+          <span className="truncate max-w-[230px] sm:max-w-md">{displayLabel}</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+              isExpanded ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+      ) : (
+        <Link
+          href="/agenda-liturgica"
+          className="absolute z-10 inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-md border transition-transform hover:scale-105"
+          style={{
+            background: `linear-gradient(135deg, ${theme.hex} 0%, ${theme.hexSoft} 100%)`,
+            borderColor: isLight ? '#D5C7B2' : `${theme.hexSoft}`,
+            color: isLight ? '#2D1A16' : '#FAF6F0',
+          }}
+          title="Ver Agenda Litúrgica"
+        >
+          <span
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{
+              backgroundColor: isLight ? '#8B1E22' : '#FAF6F0',
+            }}
+          />
+          <span className="truncate max-w-[260px] sm:max-w-md">{displayLabel}</span>
+        </Link>
+      )}
     </div>
   );
 }
