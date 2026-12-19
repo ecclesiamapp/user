@@ -33,7 +33,7 @@ export default async function ParishPublicPortalPage() {
   const supabase = createPublicClient();
 
   // Buscar dados públicos em paralelo
-  const [parishesRes, featuredEventsRes, featuredMessagesRes] = await Promise.all([
+  const [parishesRes, featuredEventsRes, featuredMessagesRes, milestonesRes] = await Promise.all([
     supabase.from('parishes').select('*').limit(1),
     supabase
       .from('parish_special_events')
@@ -48,6 +48,9 @@ export default async function ParishPublicPortalPage() {
       .eq('is_featured_home', true)
       .eq('is_active', true)
       .order('published_at', { ascending: false }),
+    supabase
+      .from('parish_history_milestones')
+      .select('*', { count: 'exact', head: true }),
   ]);
 
   const parishesData = parishesRes.data;
@@ -84,12 +87,13 @@ export default async function ParishPublicPortalPage() {
 
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col justify-between selection:bg-[#FFA82A] selection:text-[#2D1A16] transition-colors duration-200">
-      {/* 1. Header Translúcido & Hero Monumental + Bloco Litúrgico Unificado + Live */}
+      {/* 1. Header Translúcido & Hero Monumental + Bloco Litúrgico Unificado + Centenário */}
       <CathedralHeroPortal
         parishName={parish.name}
         dioceseName={parish.diocese}
         whatsappNumber={parish.whatsapp_number}
         initialSaint={saintOfTheDay}
+        milestonesCount={milestonesRes.count ?? 0}
       />
 
       {/* Conteúdo Principal do Portal com Diagramação Respiração 1240px */}

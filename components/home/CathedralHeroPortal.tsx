@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { CathedralHeader } from '@/components/layout/CathedralHeader';
 import { HomeHeroSection } from '@/components/home/HomeHeroSection';
-import { CathedralLiveBroadcastSection } from '@/components/home/CathedralLiveBroadcastSection';
+import { CathedralCentenaryBanner } from '@/components/home/CathedralCentenaryBanner';
 import { UnifiedLiturgicalBlock } from '@/components/liturgy/UnifiedLiturgicalBlock';
 import type { SaintOfTheDay } from '@/lib/saint-of-the-day';
 
@@ -12,6 +12,7 @@ interface CathedralHeroPortalProps {
   dioceseName?: string;
   whatsappNumber?: string;
   initialSaint: SaintOfTheDay;
+  milestonesCount?: number;
 }
 
 export function CathedralHeroPortal({
@@ -19,6 +20,7 @@ export function CathedralHeroPortal({
   dioceseName = 'Diocese de Colatina',
   whatsappNumber = '552737221234',
   initialSaint,
+  milestonesCount = 0,
 }: CathedralHeroPortalProps) {
   const [isLiveModalOpen, setIsLiveModalOpen] = useState(false);
   const [isLive, setIsLive] = useState(false);
@@ -60,11 +62,9 @@ export function CathedralHeroPortal({
       {/* 2.5 Bloco Litúrgico Unificado: Faixa (Gaveta 01 Liturgia) + Gaveta 02 Santo do Dia */}
       <UnifiedLiturgicalBlock initialSaint={initialSaint} />
 
-      {/* 3. Seção em Destaque da Transmissão Oficial de St. Patrick's Cathedral NYC */}
+      {/* 3. Bloco Monumental do Centenário da Catedral (100 Anos • 1 Século, 12 Comunidades) */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-10 w-full">
-        <CathedralLiveBroadcastSection
-          onOpenTheaterModal={() => setIsLiveModalOpen(true)}
-        />
+        <CathedralCentenaryBanner milestonesCount={milestonesCount} />
       </div>
     </>
   );

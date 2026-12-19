@@ -274,7 +274,7 @@
 
 ### Tarefas Técnicas & Entregas:
 - [x] **TASK-91:** Auditar sistema de avisos ponta a ponta (delegação Paroquial ➔ 12 CEBs, avisos das CEBs ➔ Catedral/Púlpito A4, validade em fuso Brasília, `/avisos` e painel Admin/CEB). *(~30 a 45 min)*
-- [ ] **TASK-92:** Escopar via `/grill-me` o **Bloco do Centenário da Catedral** (arquitetura editorial, narrativa histórica, mídias e posicionamento no portal público). *(~30 a 45 min)*
+- [x] **TASK-92:** Escopar via `/grill-me` o **Bloco do Centenário da Catedral** (arquitetura editorial, narrativa histórica, mídias e posicionamento no portal público). *(~30 a 45 min)*
 
 
 
