@@ -6,8 +6,12 @@ import { createPublicClient } from '@/utils/supabase/server';
 import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
-import { MissalBookletsSection } from '@/components/liturgy/MissalBookletsSection';
-import { Parish } from '@/types';
+import { BookletsArchiveClient } from '@/components/liturgy/BookletsArchiveClient';
+import {
+  CATHEDRAL_OFFICIAL_BOOKLETS,
+  mergeBookletsWithOfficialCatalog,
+} from '@/lib/liturgy/booklets';
+import { LiturgicalBooklet, Parish } from '@/types';
 
 export const metadata: Metadata = {
   title: 'Folhetos das Santas Missas («Sou do Sagrado Missa») • Catedral de Colatina',
@@ -19,7 +23,14 @@ export const revalidate = 60;
 
 export default async function FolhetosPage() {
   const supabase = createPublicClient();
-  const { data: parishesData } = await supabase.from('parishes').select('*').limit(1);
+  const [{ data: parishesData }, { data: dbBooklets }] = await Promise.all([
+    supabase.from('parishes').select('*').limit(1),
+    supabase
+      .from('liturgical_booklets')
+      .select('*')
+      .eq('is_active', true)
+      .order('celebration_date', { ascending: false }),
+  ]);
 
   const parish: Parish = parishesData?.[0] || {
     id: 'c0000000-0000-0000-0000-000000000001',
@@ -35,6 +46,11 @@ export default async function FolhetosPage() {
     primary_color: '#8B1E22',
     created_at: new Date().toISOString(),
   };
+
+  const initialBooklets =
+    dbBooklets && dbBooklets.length > 0
+      ? mergeBookletsWithOfficialCatalog(dbBooklets as LiturgicalBooklet[])
+      : CATHEDRAL_OFFICIAL_BOOKLETS;
 
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col">
@@ -68,7 +84,7 @@ export default async function FolhetosPage() {
           </p>
         </header>
 
-        <MissalBookletsSection />
+        <BookletsArchiveClient initialBooklets={initialBooklets} />
 
         <section className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">

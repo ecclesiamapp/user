@@ -276,6 +276,17 @@
 - [x] **TASK-91:** Auditar sistema de avisos ponta a ponta (delegação Paroquial ➔ 12 CEBs, avisos das CEBs ➔ Catedral/Púlpito A4, validade em fuso Brasília, `/avisos` e painel Admin/CEB). *(~30 a 45 min)*
 - [x] **TASK-92:** Escopar via `/grill-me` o **Bloco do Centenário da Catedral** (arquitetura editorial, narrativa histórica, mídias e posicionamento no portal público). *(~30 a 45 min)*
 
+---
+
+## 📋 FASE 21: Auditoria Meu Espaço, Redes Sociais, Micro-animações & Terminologia (Próxima Sessão)
+* **Objetivo:** Auditar o portal do paroquiano, integrar os links oficiais de redes sociais da paróquia, aplicar transições/animações leves com foco em hiper-desempenho mobile e realizar varredura completa de terminologia canônica.
+
+### Tarefas Técnicas & Entregas:
+- [ ] **TASK-93:** Auditar **[Meu Espaço Paroquial]** ponta a ponta (fluxo de login/acesso, recibos, intenções, agendamentos e UX mobile em `/meu-espaco`). *(~30 a 45 min)*
+- [ ] **TASK-94:** Auditar e implementar os **links oficiais das redes sociais da paróquia** (configuração no Admin + exibição no Header/Footer/Contatos 100% white-label). *(~25 a 35 min)*
+- [ ] **TASK-95:** Implementar **transições e animações sutis no site** priorizando hiper-desempenho em aparelhos de entrada (CSS nativo GPU-accelerated, `prefers-reduced-motion` e zero impacto no LCP). *(~35 a 45 min)*
+- [ ] **TASK-96:** Auditar **terminologias incorretas** em todo o portal e painel (varredura de *Culto*, *Comunidade*, *Matriz*, *Altar/Púlpito* e termos canônicos via `canonical_terminology_auditor`). *(~20 a 30 min)*
+
 
 
 
