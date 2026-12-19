@@ -222,7 +222,7 @@ export default function AdminMensagensPage() {
       )}
 
       {/* Card Informativo de Destaque da Home */}
-      <div className="p-4 rounded-2xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--dash-text-secondary)]">
+      <div className="p-4 rounded-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--dash-text-secondary)]">
         <div className="flex items-center gap-2.5">
           <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
           <span>

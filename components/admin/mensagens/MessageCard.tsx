@@ -47,9 +47,11 @@ export function MessageCard({
     <div
       className={`p-5 rounded-2xl bg-[var(--dash-surface)] border transition-all shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5 ${
         message.is_featured_home
-          ? 'border-amber-500/50 ring-1 ring-amber-500/20'
+          ? 'border-amber-500/60 ring-1 ring-amber-500/20'
+          : !message.is_active
+          ? 'border-dashed border-[var(--dash-border)]'
           : 'border-[var(--dash-border)]'
-      } ${!message.is_active ? 'opacity-70 bg-[var(--dash-surface-secondary)]/50' : ''}`}
+      }`}
     >
       <div className="space-y-2.5 flex-1">
         {/* Badges de Identificação */}

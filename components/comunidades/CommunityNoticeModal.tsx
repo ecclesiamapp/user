@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { X, Bell, Calendar, Tag, BookOpen, Users, HeartHandshake, Share2, Check } from 'lucide-react';
 import { CommunityNotice } from '@/types';
 import { LiturgicalColorTheme, getLiturgicalColorTheme } from '@/lib/liturgy';
+import { stripBlockMarkers } from '@/lib/announcements/content-blocks';
 
 interface CommunityNoticeModalProps {
   isOpen: boolean;
@@ -56,8 +57,10 @@ export function CommunityNoticeModal({
 
   const badgeInfo = getCategoryBadge(notice.category);
 
+  const cleanContent = stripBlockMarkers(notice.content);
+
   const handleShare = () => {
-    const text = `📢 Aviso da ${communityName}:\n*${notice.title}*\n${notice.content}\nData: ${new Date(notice.date + 'T12:00:00').toLocaleDateString('pt-BR')}`;
+    const text = `📢 Aviso da ${communityName}:\n*${notice.title}*\n${cleanContent}\nData: ${new Date(notice.date + 'T12:00:00').toLocaleDateString('pt-BR')}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopied(true);
@@ -120,7 +123,7 @@ export function CommunityNoticeModal({
           </div>
 
           <div className="p-4 rounded-2xl bg-[#241A17]/80 border border-white/10 text-sm text-[#EAE3D9] leading-relaxed whitespace-pre-line">
-            {notice.content}
+            {cleanContent}
           </div>
 
           {/* Orientações extras pastorais */}

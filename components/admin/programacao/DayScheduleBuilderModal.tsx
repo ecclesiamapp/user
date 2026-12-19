@@ -15,7 +15,8 @@ import {
   Users,
   PartyPopper,
   Palette,
-  Calendar
+  Calendar,
+  ChevronDown,
 } from 'lucide-react';
 import { ParishSpecialEvent, ParishEventDay, EventScheduleItem } from '@/types';
 import { createClient } from '@/utils/supabase/client';
@@ -52,6 +53,7 @@ export function DayScheduleBuilderModal({
   const [gestureOfCharity, setGestureOfCharity] = useState('');
   const [socialAttractions, setSocialAttractions] = useState('');
   const [scheduleItems, setScheduleItems] = useState<EventScheduleItem[]>([]);
+  const [showDayExtras, setShowDayExtras] = useState(false);
 
   const supabase = createClient();
 
@@ -398,107 +400,135 @@ export function DayScheduleBuilderModal({
                 </div>
               </div>
 
-              {/* Subtítulo e Cor Litúrgica */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1">
-                    Subtítulo / Intenção Geral do Dia (opcional)
-                  </label>
-                  <input
-                    type="text"
-                    value={daySubtitle}
-                    onChange={(e) => setDaySubtitle(e.target.value)}
-                    placeholder="Ex: Oração pelas vocações e santificação das famílias"
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1 flex items-center gap-1.5">
-                    <Palette className="w-3.5 h-3.5 text-[#FFA82A]" />
-                    <span>Cor Litúrgica</span>
-                  </label>
-                  <select
-                    value={liturgicalColor}
-                    onChange={(e) => setLiturgicalColor(e.target.value)}
-                    className="dash-select w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] pl-3.5 pr-10 py-2 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
-                  >
-                    {LITURGICAL_COLORS.map((c) => (
-                      <option key={c.value} value={c.value}>
-                        {c.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Celebrante Principal e Pastoral Responsável */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1">
-                    Padre / Bispo Celebrante do Dia
-                  </label>
-                  <input
-                    type="text"
-                    value={celebrantName}
-                    onChange={(e) => setCelebrantName(e.target.value)}
-                    placeholder="Ex: Dom Lauro Sérgio ou Pe. Irineu Valmorbida"
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1 flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-[var(--primary)]" />
-                    <span>Pastoral / Comunidade Encarregada</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={responsibleGroup}
-                    onChange={(e) => setResponsibleGroup(e.target.value)}
-                    placeholder="Ex: Pastoral Familiar, ECC e Terço dos Homens"
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
-                  />
-                </div>
-              </div>
-
-              {/* Gesto Concreto de Caridade e Atrações Sociais */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1 flex items-center gap-1.5">
-                    <HeartHandshake className="w-3.5 h-3.5 text-rose-500" />
-                    <span>Gesto Concreto / Arrecadação de Caridade</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={gestureOfCharity}
-                    onChange={(e) => setGestureOfCharity(e.target.value)}
-                    placeholder="Ex: 1kg de alimento não perecível para os Vicentinos"
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1 flex items-center gap-1.5">
-                    <PartyPopper className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Atrações Sociais & Quermesse</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={socialAttractions}
-                    onChange={(e) => setSocialAttractions(e.target.value)}
-                    placeholder="Ex: Pastelada, barracas de doces e leilão beneficente"
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
-                  />
-                </div>
-              </div>
-
-              {/* Grade de Horários Dinâmica */}
-              <div className="pt-3 border-t border-[var(--dash-border)]">
+              {/* Grade de Horários Dinâmica (Foco Principal) */}
+              <div className="pt-2">
                 <DayScheduleItemEditor
                   items={scheduleItems}
                   onChange={setScheduleItems}
                 />
+              </div>
+
+              {/* Detalhes Litúrgicos, Pastorais & Quermesse (Colapsável) */}
+              <div className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] p-4 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setShowDayExtras((prev) => !prev)}
+                  className="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+                >
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-[var(--dash-text-primary)] block">
+                      Cor Litúrgica, Celebrante, Pastoral &amp; Quermesse (Opcional)
+                    </span>
+                    <span className="text-[11px] text-[var(--dash-text-secondary)] truncate block">
+                      Cor: {LITURGICAL_COLORS.find((c) => c.value === liturgicalColor)?.label || liturgicalColor}
+                      {celebrantName ? ` • ${celebrantName}` : ''}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1E22] dark:text-[#FFA82A] shrink-0">
+                    <span>{showDayExtras ? 'Ocultar' : 'Expandir'}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        showDayExtras ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </span>
+                </button>
+
+                {showDayExtras && (
+                  <div className="space-y-4 pt-3 border-t border-[var(--dash-border)]">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="sm:col-span-2">
+                        <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1">
+                          Subtítulo / Intenção Geral do Dia
+                        </label>
+                        <input
+                          type="text"
+                          value={daySubtitle}
+                          onChange={(e) => setDaySubtitle(e.target.value)}
+                          placeholder="Ex: Oração pelas vocações e santificação das famílias"
+                          className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1 flex items-center gap-1.5">
+                          <Palette className="w-3.5 h-3.5 text-[#FFA82A]" />
+                          <span>Cor Litúrgica</span>
+                        </label>
+                        <select
+                          value={liturgicalColor}
+                          onChange={(e) => setLiturgicalColor(e.target.value)}
+                          className="dash-select w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] pl-3.5 pr-10 py-2 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
+                        >
+                          {LITURGICAL_COLORS.map((c) => (
+                            <option key={c.value} value={c.value}>
+                              {c.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1">
+                          Padre / Bispo Celebrante do Dia
+                        </label>
+                        <input
+                          type="text"
+                          value={celebrantName}
+                          onChange={(e) => setCelebrantName(e.target.value)}
+                          placeholder="Ex: Dom Lauro Sérgio ou Pe. Irineu Valmorbida"
+                          className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1 flex items-center gap-1.5">
+                          <Users className="w-3.5 h-3.5 text-[var(--primary)]" />
+                          <span>Pastoral / Comunidade Encarregada</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={responsibleGroup}
+                          onChange={(e) => setResponsibleGroup(e.target.value)}
+                          placeholder="Ex: Pastoral Familiar, ECC e Terço dos Homens"
+                          className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1 flex items-center gap-1.5">
+                          <HeartHandshake className="w-3.5 h-3.5 text-rose-500" />
+                          <span>Gesto Concreto / Caridade</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={gestureOfCharity}
+                          onChange={(e) => setGestureOfCharity(e.target.value)}
+                          placeholder="Ex: 1kg de alimento não perecível para os Vicentinos"
+                          className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-[var(--dash-text-secondary)] mb-1 flex items-center gap-1.5">
+                          <PartyPopper className="w-3.5 h-3.5 text-amber-400" />
+                          <span>Atrações Sociais &amp; Quermesse</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={socialAttractions}
+                          onChange={(e) => setSocialAttractions(e.target.value)}
+                          placeholder="Ex: Pastelada, barracas de doces e leilão beneficente"
+                          className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/50"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Botão Salvar o Dia */}

@@ -112,14 +112,19 @@ export function CommunityNoticesCard({
             <span className="text-xs font-medium font-serif italic">Mural atualizado semanalmente</span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setSelectedNotice(displayNotices[0] || null)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2D211D] hover:bg-[#3D2C27] border border-[#C8A463]/30 text-white font-medium text-xs transition-colors min-h-[44px] cursor-pointer"
-          >
-            <Bell className="w-3.5 h-3.5 text-[#FFA82A]" />
-            <span>{displayNotices.length} Comunicados Disponíveis</span>
-          </button>
+          {validNotices.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setSelectedNotice(validNotices[0] || null)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2D211D] hover:bg-[#3D2C27] border border-[#C8A463]/30 text-white font-medium text-xs transition-colors min-h-[44px] cursor-pointer"
+            >
+              <Bell className="w-3.5 h-3.5 text-[#FFA82A]" />
+              <span>
+                {validNotices.length}{' '}
+                {validNotices.length === 1 ? 'Comunicado Disponível' : 'Comunicados Disponíveis'}
+              </span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -128,7 +133,7 @@ export function CommunityNoticesCard({
         isOpen={selectedNotice !== null}
         onClose={() => setSelectedNotice(null)}
         notice={selectedNotice}
-        allNotices={displayNotices}
+        allNotices={validNotices}
         communityName={community.name}
         liturgicalTheme={activeTheme}
       />

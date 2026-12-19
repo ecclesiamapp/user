@@ -10,6 +10,7 @@ import {
   Check,
   Sparkles,
   AlertCircle,
+  ChevronDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui';
 
@@ -60,6 +61,7 @@ export function ProvisionParishModal({
   const [whatsappNumber, setWhatsappNumber] = useState('5527999990000');
   const [pixKey, setPixKey] = useState('');
   const [planTier, setPlanTier] = useState('paroquia_pro');
+  const [showChannelSettings, setShowChannelSettings] = useState(false);
   const [adminName, setAdminName] = useState('');
   const [adminEmail, setAdminEmail] = useState('');
   const [adminRole, setAdminRole] = useState<'paroco' | 'secretaria'>('paroco');
@@ -307,45 +309,67 @@ export function ProvisionParishModal({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="text-xs font-bold text-[var(--dash-text-primary)] block mb-1">
-                    Domínio Oficial (Opcional)
-                  </label>
-                  <input
-                    type="text"
-                    value={customDomain}
-                    onChange={(e) => setCustomDomain(e.target.value)}
-                    placeholder="paroquiasaomateus.org.br"
-                    className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-elevated)] px-3.5 py-2.5 text-xs min-h-[42px]"
-                  />
-                </div>
+              <div className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/50 p-3.5 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setShowChannelSettings((prev) => !prev)}
+                  className="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+                >
+                  <span className="text-xs font-bold text-[var(--dash-text-primary)]">
+                    Domínio, WhatsApp &amp; Chave PIX (Opcional — configurável depois)
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1E22] dark:text-[#FFA82A] shrink-0">
+                    <span>{showChannelSettings ? 'Ocultar' : 'Expandir'}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        showChannelSettings ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </span>
+                </button>
 
-                <div>
-                  <label className="text-xs font-bold text-[var(--dash-text-primary)] block mb-1">
-                    WhatsApp da Secretaria
-                  </label>
-                  <input
-                    type="text"
-                    value={whatsappNumber}
-                    onChange={(e) => setWhatsappNumber(e.target.value)}
-                    placeholder="5527999990000"
-                    className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-elevated)] px-3.5 py-2.5 text-xs min-h-[42px]"
-                  />
-                </div>
+                {showChannelSettings && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[var(--dash-border)]">
+                    <div>
+                      <label className="text-xs font-bold text-[var(--dash-text-primary)] block mb-1">
+                        Domínio Oficial
+                      </label>
+                      <input
+                        type="text"
+                        value={customDomain}
+                        onChange={(e) => setCustomDomain(e.target.value)}
+                        placeholder="paroquiasaomateus.org.br"
+                        className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-elevated)] px-3.5 py-2.5 text-xs min-h-[42px]"
+                      />
+                    </div>
 
-                <div>
-                  <label className="text-xs font-bold text-[var(--dash-text-primary)] block mb-1">
-                    Chave PIX Oficial
-                  </label>
-                  <input
-                    type="text"
-                    value={pixKey}
-                    onChange={(e) => setPixKey(e.target.value)}
-                    placeholder="CNPJ ou E-mail"
-                    className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-elevated)] px-3.5 py-2.5 text-xs min-h-[42px]"
-                  />
-                </div>
+                    <div>
+                      <label className="text-xs font-bold text-[var(--dash-text-primary)] block mb-1">
+                        WhatsApp da Secretaria
+                      </label>
+                      <input
+                        type="text"
+                        value={whatsappNumber}
+                        onChange={(e) => setWhatsappNumber(e.target.value)}
+                        placeholder="5527999990000"
+                        className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-elevated)] px-3.5 py-2.5 text-xs min-h-[42px]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-bold text-[var(--dash-text-primary)] block mb-1">
+                        Chave PIX Oficial
+                      </label>
+                      <input
+                        type="text"
+                        value={pixKey}
+                        onChange={(e) => setPixKey(e.target.value)}
+                        placeholder="CNPJ ou E-mail"
+                        className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-elevated)] px-3.5 py-2.5 text-xs min-h-[42px]"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

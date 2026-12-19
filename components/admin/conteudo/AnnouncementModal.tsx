@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Loader2, Newspaper, AlertCircle, Sparkles } from 'lucide-react';
+import { X, Loader2, Newspaper, AlertCircle, Image as ImageIcon, ChevronDown, Trash2 } from 'lucide-react';
 import { Announcement } from '@/types';
 import { ImageUploaderField, ImagePreset } from '@/components/admin/shared/ImageUploaderField';
 import { NoticeValiditySelector } from '@/components/admin/shared/NoticeValiditySelector';
@@ -42,6 +42,7 @@ export function AnnouncementModal({
   const [startsAt, setStartsAt] = useState<string | null>(null);
   const [expiresAt, setExpiresAt] = useState<string | null>(null);
   const [readAtPulpit, setReadAtPulpit] = useState(true);
+  const [showCoverSection, setShowCoverSection] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -51,6 +52,7 @@ export function AnnouncementModal({
       setBlocks(parseContentToBlocks(announcement.content || ''));
       setCategory(announcement.category || 'aviso');
       setImageUrl(announcement.image_url || '');
+      setShowCoverSection(Boolean(announcement.image_url));
       setIsUrgent(!!announcement.is_urgent);
       setStartsAt(announcement.starts_at ?? null);
       setExpiresAt(announcement.expires_at ?? null);
@@ -60,6 +62,7 @@ export function AnnouncementModal({
       setBlocks(parseContentToBlocks(''));
       setCategory('aviso');
       setImageUrl('');
+      setShowCoverSection(false);
       setIsUrgent(false);
       setStartsAt(new Date().toISOString());
       setExpiresAt(computeExpirationFromPreset('7d'));
@@ -102,7 +105,7 @@ export function AnnouncementModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-xl bg-[var(--dash-surface)] border border-[var(--dash-border)] rounded-2xl shadow-2xl p-6 sm:p-7 text-[var(--dash-text-primary)] my-6">
+      <div className="relative w-full max-w-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)] rounded-2xl shadow-2xl p-6 sm:p-7 text-[var(--dash-text-primary)] my-6 max-h-[92vh] overflow-y-auto">
         {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-[var(--dash-border)]">
           <div className="flex items-center gap-2">
@@ -148,7 +151,8 @@ export function AnnouncementModal({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* 1. Núcleo imediato: Categoria + Urgência */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
                 Categoria
@@ -156,7 +160,7 @@ export function AnnouncementModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as Announcement['category'])}
-                className="dash-select w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                className="dash-select w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40 min-h-[44px]"
               >
                 <option value="aviso">Aviso Geral</option>
                 <option value="noticia">Notícia Paroquial</option>
@@ -166,34 +170,84 @@ export function AnnouncementModal({
               </select>
             </div>
 
-            <div className="flex items-center pt-6">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={isUrgent}
-                  onChange={(e) => setIsUrgent(e.target.checked)}
-                  className="w-4 h-4 rounded text-rose-600 focus:ring-rose-500"
-                />
-                <span className="text-xs font-bold text-rose-500">
-                  Marcar como Aviso Urgente
-                </span>
-              </label>
-            </div>
+            <label
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border min-h-[44px] cursor-pointer transition-colors ${
+                isUrgent
+                  ? 'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                  : 'border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] text-[var(--dash-text-secondary)] hover:border-rose-500/30'
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={isUrgent}
+                onChange={(e) => setIsUrgent(e.target.checked)}
+                className="w-4 h-4 rounded text-rose-600 focus:ring-rose-500"
+              />
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span className="text-xs font-bold">Marcar como Aviso Urgente</span>
+            </label>
           </div>
 
-          {/* Upload com Compressão */}
-          <ImageUploaderField
-            label="Foto de Capa do Comunicado (Opcional)"
-            value={imageUrl}
-            onChange={setImageUrl}
-            folder="avisos"
-            aspectRatio={16 / 9}
-            presets={ANNOUNCEMENT_PHOTO_PRESETS}
-            placeholder="/images/historia/catedral-interior.jpg"
+          {/* 2. Conteúdo principal logo abaixo do título */}
+          <NewsBlockEditor
+            blocks={blocks}
+            onChange={setBlocks}
+            defaultSimple={category === 'aviso'}
           />
 
-          <NewsBlockEditor blocks={blocks} onChange={setBlocks} />
+          {/* 3. Foto de Capa (Opcional e colapsável) */}
+          {!showCoverSection ? (
+            <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-dashed border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/60">
+              <button
+                type="button"
+                onClick={() => setShowCoverSection(true)}
+                className="flex-1 flex items-center gap-2.5 text-left text-xs font-semibold text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)] min-h-[36px] cursor-pointer"
+              >
+                <ImageIcon className="w-4 h-4 text-[#8B1E22] dark:text-[#FFA82A] shrink-0" />
+                <span>
+                  {imageUrl ? 'Foto de capa selecionada' : 'Adicionar foto de capa (opcional)'}
+                </span>
+                <ChevronDown className="w-3.5 h-3.5 ml-auto" />
+              </button>
+              {imageUrl && (
+                <button
+                  type="button"
+                  onClick={() => setImageUrl('')}
+                  className="p-2 rounded-lg text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                  title="Remover foto de capa"
+                  aria-label="Remover foto de capa"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="p-4 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/50 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)]">
+                  Foto de Capa (Opcional)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowCoverSection(false)}
+                  className="text-xs font-semibold text-[#8B1E22] dark:text-[#FFA82A] hover:underline cursor-pointer"
+                >
+                  Recolher
+                </button>
+              </div>
+              <ImageUploaderField
+                label=""
+                value={imageUrl}
+                onChange={setImageUrl}
+                folder="avisos"
+                aspectRatio={16 / 9}
+                presets={ANNOUNCEMENT_PHOTO_PRESETS}
+                placeholder="/images/historia/catedral-interior.jpg"
+              />
+            </div>
+          )}
 
+          {/* 4. Vigência & Púlpito */}
           <NoticeValiditySelector
             startsAt={startsAt}
             expiresAt={expiresAt}

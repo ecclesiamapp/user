@@ -12,6 +12,7 @@ import {
   Inbox,
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
+import { isAnnouncementCurrentlyValid } from '@/lib/announcements/validity';
 import { Card, Badge, Button } from '@/components/ui';
 import { AdminPageSkeleton } from '@/components/admin/shared/AdminPageSkeleton';
 import type { MassSchedule } from '@/types';
@@ -74,7 +75,7 @@ export default function AdminDashboardPage() {
             .order('time', { ascending: true }),
           supabase
             .from('announcements')
-            .select('id, is_urgent')
+            .select('id, is_urgent, is_active, starts_at, expires_at')
             .eq('is_active', true),
           supabase.from('parishes').select('name, pix_key, whatsapp_number').limit(1),
         ]);
@@ -97,9 +98,13 @@ export default function AdminDashboardPage() {
         }
 
         if (announcementsRes.data) {
-          setAnnouncementsCount(announcementsRes.data.length);
+          const validAnnouncements = announcementsRes.data.filter(
+            (a: { is_active?: boolean; starts_at?: string | null; expires_at?: string | null }) =>
+              isAnnouncementCurrentlyValid(a)
+          );
+          setAnnouncementsCount(validAnnouncements.length);
           setUrgentAnnouncementsCount(
-            announcementsRes.data.filter((a: { is_urgent?: boolean }) => Boolean(a.is_urgent)).length
+            validAnnouncements.filter((a: { is_urgent?: boolean }) => Boolean(a.is_urgent)).length
           );
         }
 

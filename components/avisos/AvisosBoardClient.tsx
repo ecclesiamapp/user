@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Bell, Search, AlertCircle, CalendarClock, Church, ArrowRight } from 'lucide-react';
 import { formatBrasiliaDateBr } from '@/lib/announcements/validity';
+import { stripBlockMarkers } from '@/lib/announcements/content-blocks';
 
 export interface PublicNoticeItem {
   id: string;
@@ -128,7 +129,7 @@ export function AvisosBoardClient({ items }: AvisosBoardClientProps) {
                 </h2>
 
                 <p className="text-xs sm:text-sm text-[var(--dash-text-secondary)] leading-relaxed whitespace-pre-line font-sans">
-                  {item.content}
+                  {stripBlockMarkers(item.content)}
                 </p>
               </div>
 

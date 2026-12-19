@@ -14,9 +14,10 @@ import { AdminPageSkeleton } from '@/components/admin/shared/AdminPageSkeleton';
 import { ParishImage } from '@/components/ui/ParishImage';
 import {
   computeExpirationFromPreset,
+  formatBrasiliaDateBr,
   getAnnouncementValidityStatus,
-  isAnnouncementCurrentlyValid,
 } from '@/lib/announcements/validity';
+import { stripBlockMarkers } from '@/lib/announcements/content-blocks';
 
 const DEFAULT_PARISH_ID = 'c0000000-0000-0000-0000-000000000001';
 
@@ -211,14 +212,14 @@ export default function ConteudoAdminPage() {
                   </h2>
 
                   <p className="text-xs text-[var(--dash-text-secondary)] line-clamp-3 font-sans">
-                    {news.content}
+                    {stripBlockMarkers(news.content)}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between gap-2 pt-3 border-t border-[var(--dash-border)] text-xs text-[var(--dash-text-secondary)]">
                   <span className="flex items-center gap-1 text-[11px]">
                     <Calendar className="w-3.5 h-3.5 text-[#FFA82A]" />
-                    {new Date(news.published_at).toLocaleDateString('pt-BR')}
+                    {formatBrasiliaDateBr(news.published_at)}
                   </span>
 
                   <div className="flex items-center gap-3">

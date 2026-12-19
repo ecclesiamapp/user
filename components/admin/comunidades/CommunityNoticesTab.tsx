@@ -11,6 +11,12 @@ import {
   getAnnouncementValidityStatus,
   isAnnouncementCurrentlyValid,
 } from '@/lib/announcements/validity';
+import { getBrasiliaDateParts } from '@/lib/timezone';
+
+function getTodayBrasiliaIsoDate(): string {
+  const { year, month, day } = getBrasiliaDateParts(new Date());
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
 
 interface CommunityNoticesTabProps {
   notices: CommunityNotice[];
@@ -23,7 +29,7 @@ export function CommunityNoticesTab({ notices = [], onChange }: CommunityNotices
   // Formulário do aviso
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(getTodayBrasiliaIsoDate);
   const [category, setCategory] = useState<'aviso' | 'liturgia' | 'formacao' | 'mutirao'>('aviso');
   const [priority, setPriority] = useState<'normal' | 'alta'>('normal');
   const [startsAt, setStartsAt] = useState<string | null>(null);
@@ -35,7 +41,7 @@ export function CommunityNoticesTab({ notices = [], onChange }: CommunityNotices
   const handleStartAdd = () => {
     setTitle('');
     setContent('');
-    setDate(new Date().toISOString().split('T')[0]);
+    setDate(getTodayBrasiliaIsoDate());
     setCategory('aviso');
     setPriority('normal');
     setStartsAt(new Date().toISOString());
@@ -50,7 +56,7 @@ export function CommunityNoticesTab({ notices = [], onChange }: CommunityNotices
     if (!n) return;
     setTitle(n.title || '');
     setContent(n.content || '');
-    setDate(n.date || new Date().toISOString().split('T')[0]);
+    setDate(n.date || getTodayBrasiliaIsoDate());
     setCategory(n.category || 'aviso');
     setPriority(n.priority || 'normal');
     setStartsAt(n.starts_at ?? null);

@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Loader2, Sparkles, Image as ImageIcon } from 'lucide-react';
+import { X, Loader2, Sparkles, ChevronDown } from 'lucide-react';
 import { ParishSacredHeritage } from '@/types';
-import { ImageUploaderField, ImagePreset } from '@/components/admin/shared/ImageUploaderField';
+import { ImagePreset } from '@/components/admin/shared/ImageUploaderField';
+import { CollapsibleMediaSection } from '@/components/admin/shared/CollapsibleMediaSection';
 
 const HERITAGE_PHOTO_PRESETS: ImagePreset[] = [
   { label: 'Vitrais Sagrados', url: '/images/historia/catedral-vitrais.jpg' },
@@ -29,6 +30,7 @@ export function HeritageModal({ isOpen, onClose, onSave, item }: HeritageModalPr
   const [imageUrl, setImageUrl] = useState('');
   const [imageCaption, setImageCaption] = useState('');
   const [orderIndex, setOrderIndex] = useState('1');
+  const [showMetaSection, setShowMetaSection] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -120,8 +122,9 @@ export function HeritageModal({ isOpen, onClose, onSave, item }: HeritageModalPr
         )}
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="sm:col-span-2">
+          {/* 1. Núcleo Imediato */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
                 Nome do Patrimônio / Obra *
               </label>
@@ -131,23 +134,9 @@ export function HeritageModal({ isOpen, onClose, onSave, item }: HeritageModalPr
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ex: Os Vitrais Sagrados ou Baldaquino dos 7 Dons"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40 min-h-[44px]"
               />
             </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-                Ordem de Exibição
-              </label>
-              <input
-                type="number"
-                value={orderIndex}
-                onChange={(e) => setOrderIndex(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
                 Categoria / Tag *
@@ -158,32 +147,14 @@ export function HeritageModal({ isOpen, onClose, onSave, item }: HeritageModalPr
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="Ex: Patrimônio Sacro & Luz, Arquitetura de 1952"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40 min-h-[44px]"
               />
-            </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-                Ícone Teológico
-              </label>
-              <select
-                value={icon}
-                onChange={(e) => setIcon(e.target.value)}
-                className="dash-select w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
-              >
-                <option value="sun">Sol / Luz dos Vitrais</option>
-                <option value="flame">Fogo / Dons do Espírito Santo</option>
-                <option value="shield">Escudo / Pavimento Litúrgico</option>
-                <option value="chair">Cátedra Episcopal</option>
-                <option value="bell">Sino / Campanário</option>
-                <option value="scroll">Pergaminho / Arquitetura</option>
-                <option value="sparkles">Brilho Litúrgico</option>
-              </select>
             </div>
           </div>
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-              Descrição Física & Histórica *
+              Descrição Física &amp; Histórica *
             </label>
             <textarea
               rows={3}
@@ -197,7 +168,7 @@ export function HeritageModal({ isOpen, onClose, onSave, item }: HeritageModalPr
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-              Significado Catequético & Teológico (Sentido da Fé) *
+              Significado Catequético &amp; Teológico (Sentido da Fé) *
             </label>
             <textarea
               rows={3}
@@ -209,29 +180,87 @@ export function HeritageModal({ isOpen, onClose, onSave, item }: HeritageModalPr
             />
           </div>
 
-          <div className="space-y-4">
-            <ImageUploaderField
-              label="Foto da Obra Sacra / Vitral"
-              value={imageUrl}
-              onChange={setImageUrl}
-              folder="patrimonio"
-              aspectRatio={4 / 3}
-              presets={HERITAGE_PHOTO_PRESETS}
-              placeholder="/images/historia/catedral-vitrais.jpg"
-            />
+          {/* 2. Foto da Obra (Colapsável) */}
+          <CollapsibleMediaSection
+            label="Foto da Obra Sacra / Vitral"
+            emptyPrompt="Adicionar foto da obra sacra / vitral (opcional)"
+            filledPrompt="Foto da obra selecionada"
+            value={imageUrl}
+            onChange={setImageUrl}
+            folder="patrimonio"
+            aspectRatio={4 / 3}
+            presets={HERITAGE_PHOTO_PRESETS}
+            placeholder="/images/historia/catedral-vitrais.jpg"
+          />
 
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-                Legenda da Foto
-              </label>
-              <input
-                type="text"
-                value={imageCaption}
-                onChange={(e) => setImageCaption(e.target.value)}
-                placeholder="Ex: Vitrais originais filtrando a luz na nave..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
-              />
-            </div>
+          {/* 3. Ícone, Ordem & Legenda (Sob Demanda) */}
+          <div className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/50 p-4 space-y-3">
+            <button
+              type="button"
+              onClick={() => setShowMetaSection((prev) => !prev)}
+              className="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+            >
+              <span className="text-xs font-bold text-[var(--dash-text-primary)]">
+                Ícone Teológico, Ordem &amp; Legenda da Foto (Opcional)
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1E22] dark:text-[#FFA82A] shrink-0">
+                <span>{showMetaSection || Boolean(item) ? 'Ocultar' : 'Expandir'}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    showMetaSection || Boolean(item) ? 'rotate-180' : ''
+                  }`}
+                />
+              </span>
+            </button>
+
+            {(showMetaSection || Boolean(item)) && (
+              <div className="space-y-4 pt-3 border-t border-[var(--dash-border)]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
+                      Ícone Teológico
+                    </label>
+                    <select
+                      value={icon}
+                      onChange={(e) => setIcon(e.target.value)}
+                      className="dash-select w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                    >
+                      <option value="sun">Sol / Luz dos Vitrais</option>
+                      <option value="flame">Fogo / Dons do Espírito Santo</option>
+                      <option value="shield">Escudo / Pavimento Litúrgico</option>
+                      <option value="chair">Cátedra Episcopal</option>
+                      <option value="bell">Sino / Campanário</option>
+                      <option value="scroll">Pergaminho / Arquitetura</option>
+                      <option value="sparkles">Brilho Litúrgico</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
+                      Ordem de Exibição
+                    </label>
+                    <input
+                      type="number"
+                      value={orderIndex}
+                      onChange={(e) => setOrderIndex(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
+                    Legenda da Foto
+                  </label>
+                  <input
+                    type="text"
+                    value={imageCaption}
+                    onChange={(e) => setImageCaption(e.target.value)}
+                    placeholder="Ex: Vitrais originais filtrando a luz na nave..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Botões de Ação */}

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   AlignLeft,
   ArrowDown,
@@ -10,12 +10,14 @@ import {
   Plus,
   Quote,
   Trash2,
+  LayoutList,
 } from 'lucide-react';
 import type { NewsContentBlock, NewsContentBlockType } from '@/lib/announcements/content-blocks';
 
 interface NewsBlockEditorProps {
   blocks: NewsContentBlock[];
   onChange: (blocks: NewsContentBlock[]) => void;
+  defaultSimple?: boolean;
 }
 
 const BLOCK_META: Record<
@@ -41,7 +43,17 @@ const BLOCK_META: Record<
   },
 };
 
-export function NewsBlockEditor({ blocks, onChange }: NewsBlockEditorProps) {
+export function NewsBlockEditor({ blocks, onChange, defaultSimple = false }: NewsBlockEditorProps) {
+  const isSingleParagraph = blocks.length === 1 && blocks[0]?.type === 'paragraph';
+  const [blockMode, setBlockMode] = useState(!defaultSimple || !isSingleParagraph);
+
+  useEffect(() => {
+    if (!defaultSimple || !isSingleParagraph) {
+      setBlockMode(true);
+    } else {
+      setBlockMode(false);
+    }
+  }, [defaultSimple, isSingleParagraph]);
   const handleAddBlock = (type: NewsContentBlockType) => {
     const next: NewsContentBlock = {
       id: `blk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -71,6 +83,35 @@ export function NewsBlockEditor({ blocks, onChange }: NewsBlockEditorProps) {
     }
     onChange(blocks.filter((_, i) => i !== index));
   };
+
+  if (!blockMode && isSingleParagraph) {
+    const primary = blocks[0];
+    return (
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)]">
+            Mensagem do Comunicado *
+          </label>
+          <button
+            type="button"
+            onClick={() => setBlockMode(true)}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1E22] dark:text-[#FFA82A] hover:underline cursor-pointer"
+          >
+            <LayoutList className="w-3.5 h-3.5" />
+            <span>Formatar em blocos (subtítulo, lista, citação)</span>
+          </button>
+        </div>
+
+        <textarea
+          rows={4}
+          value={primary.text}
+          onChange={(e) => handleUpdateText(primary.id, e.target.value)}
+          placeholder="Escreva aqui o aviso completo com datas, horários e orientações para os fiéis..."
+          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm text-[var(--dash-text-primary)] placeholder-[var(--dash-text-muted)] focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40 resize-y"
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3">

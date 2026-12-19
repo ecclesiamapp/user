@@ -11,12 +11,13 @@ import {
   AlertCircle,
   Plus,
   Loader2,
-  Sparkles
+  Sparkles,
+  ChevronDown,
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import { Community, Gallery } from '@/types';
 import { Button, Input, Select } from '@/components/ui';
-import { ImageUploaderField } from '@/components/admin/shared/ImageUploaderField';
+import { CollapsibleMediaSection } from '@/components/admin/shared/CollapsibleMediaSection';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
 
 interface GalleryFormModalProps {
@@ -43,6 +44,7 @@ export function GalleryFormModal({
   const [coverImageUrl, setCoverImageUrl] = useState('');
   const [description, setDescription] = useState('');
   const [photosText, setPhotosText] = useState('');
+  const [showManualUrls, setShowManualUrls] = useState(false);
   const [isActive, setIsActive] = useState(true);
 
   const [uploading, setUploading] = useState(false);
@@ -268,14 +270,68 @@ export function GalleryFormModal({
             />
           </div>
 
-          <ImageUploaderField
-            label="Foto de Capa do Álbum"
-            value={coverImageUrl}
-            onChange={setCoverImageUrl}
-            folder="galerias"
-            aspectRatio={16 / 9}
-            placeholder="https://exemplo.com/foto-capa.webp"
-          />
+          {/* Área de Upload e Inclusão de Fotos (Foco Principal da Galeria) */}
+          <div className="p-4 rounded-2xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs font-semibold text-[var(--dash-text-primary)] flex items-center gap-1.5">
+                <UploadCloud className="w-4 h-4 text-amber-400" />
+                <span>Fotos do Álbum</span>
+                {photosText.trim() && (
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
+                    {photosText.split('\n').filter((u) => u.trim()).length} foto(s)
+                  </span>
+                )}
+              </span>
+              {uploading && (
+                <span className="text-[11px] text-amber-400 font-semibold flex items-center gap-1">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>Enviando...</span>
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label className="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--dash-surface)] border border-[var(--dash-border)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--dash-text-primary)] transition-all min-h-[44px]">
+                <Plus className="w-3.5 h-3.5 text-amber-400" />
+                <span>Selecionar Fotos do Computador</span>
+                <input
+                  type="file"
+                  multiple
+                  accept="image/*"
+                  onChange={handleFileUpload}
+                  className="hidden"
+                  disabled={uploading}
+                />
+              </label>
+              <button
+                type="button"
+                onClick={() => setShowManualUrls((prev) => !prev)}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1E22] dark:text-[#FFA82A] hover:underline cursor-pointer"
+              >
+                <span>{showManualUrls ? 'Ocultar lista de URLs' : 'Colar / editar URLs manualmente'}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    showManualUrls ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </div>
+
+            {(showManualUrls || Boolean(galleryToEdit)) && (
+              <div className="space-y-1 pt-2 border-t border-[var(--dash-border-subtle)]">
+                <label className="text-[11px] font-semibold text-[var(--dash-text-secondary)]">
+                  URLs das Fotos (uma por linha):
+                </label>
+                <textarea
+                  rows={3}
+                  value={photosText}
+                  onChange={(e) => setPhotosText(e.target.value)}
+                  placeholder="https://exemplo.com/foto1.jpg&#10;https://exemplo.com/foto2.jpg"
+                  className="w-full px-3 py-2 text-xs font-mono rounded-xl bg-[var(--dash-surface)] border border-[var(--dash-border)] text-[var(--dash-text-primary)] placeholder-[var(--dash-text-secondary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--primary)] transition-all resize-y"
+                />
+              </div>
+            )}
+          </div>
 
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
@@ -290,52 +346,16 @@ export function GalleryFormModal({
             />
           </div>
 
-          {/* Área de Upload e Inclusão de Fotos */}
-          <div className="p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[var(--dash-text-primary)] flex items-center gap-1.5">
-                <UploadCloud className="w-4 h-4 text-amber-400" />
-                <span>Upload de Fotos (Supabase Storage)</span>
-              </span>
-              {uploading && (
-                <span className="text-[11px] text-amber-400 font-semibold flex items-center gap-1">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Enviando...</span>
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--dash-surface)] border border-[var(--dash-border)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--dash-text-primary)] transition-all">
-                <Plus className="w-3.5 h-3.5 text-amber-400" />
-                <span>Selecionar Fotos do Computador</span>
-                <input
-                  type="file"
-                  multiple
-                  accept="image/*"
-                  onChange={handleFileUpload}
-                  className="hidden"
-                  disabled={uploading}
-                />
-              </label>
-              <span className="text-[11px] text-[var(--dash-text-secondary)]">
-                ou cole URLs abaixo
-              </span>
-            </div>
-
-            <div className="space-y-1">
-              <label className="text-[11px] font-semibold text-[var(--dash-text-secondary)]">
-                URLs das Fotos (uma por linha):
-              </label>
-              <textarea
-                rows={4}
-                value={photosText}
-                onChange={(e) => setPhotosText(e.target.value)}
-                placeholder="https://exemplo.com/foto1.jpg&#10;https://exemplo.com/foto2.jpg"
-                className="w-full px-3 py-2 text-xs font-mono rounded-xl bg-[var(--dash-surface)] border border-[var(--dash-border)] text-[var(--dash-text-primary)] placeholder-[var(--dash-text-secondary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--primary)] transition-all resize-y"
-              />
-            </div>
-          </div>
+          <CollapsibleMediaSection
+            label="Foto de Capa do Álbum"
+            emptyPrompt="Definir capa personalizada (se vazio, usa a 1ª foto)"
+            filledPrompt="Foto de capa personalizada definida"
+            value={coverImageUrl}
+            onChange={setCoverImageUrl}
+            folder="galerias"
+            aspectRatio={16 / 9}
+            placeholder="https://exemplo.com/foto-capa.webp"
+          />
 
           <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)]">
             <input

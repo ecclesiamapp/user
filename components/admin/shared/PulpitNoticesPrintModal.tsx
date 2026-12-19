@@ -3,6 +3,7 @@
 import React from 'react';
 import { X, Printer, AlertCircle } from 'lucide-react';
 import { formatBrasiliaDateBr } from '@/lib/announcements/validity';
+import { stripBlockMarkers } from '@/lib/announcements/content-blocks';
 
 export interface PulpitNoticeItem {
   id: string;
@@ -94,6 +95,11 @@ export function PulpitNoticesPrintModal({
                     <h4 className="font-cinzel text-base font-bold text-stone-900">
                       {item.title}
                     </h4>
+                    {item.categoryLabel && (
+                      <span className="inline-flex items-center px-2 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px] font-bold uppercase tracking-wider">
+                        {item.categoryLabel}
+                      </span>
+                    )}
                     {item.isUrgent && (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold uppercase">
                         <AlertCircle className="w-3 h-3" />
@@ -107,7 +113,7 @@ export function PulpitNoticesPrintModal({
                     )}
                   </div>
                   <p className="text-sm text-stone-800 leading-relaxed whitespace-pre-line">
-                    {item.content}
+                    {stripBlockMarkers(item.content)}
                   </p>
                 </li>
               ))}

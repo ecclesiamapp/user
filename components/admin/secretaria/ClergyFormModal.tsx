@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Loader2 } from 'lucide-react';
+import { ShieldCheck, Loader2, ChevronDown } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import { Clergy } from '@/types';
 import { Button, Input, Modal } from '@/components/ui';
-import { ImageUploaderField } from '@/components/admin/shared/ImageUploaderField';
+import { CollapsibleMediaSection } from '@/components/admin/shared/CollapsibleMediaSection';
 
 interface ClergyFormModalProps {
   isOpen: boolean;
@@ -28,6 +28,7 @@ export function ClergyFormModal({
 
   const [name, setName] = useState('');
   const [role, setRole] = useState<'paroco' | 'vigario' | 'diacono'>('vigario');
+  const [showExtraDetails, setShowExtraDetails] = useState(false);
   const [title, setTitle] = useState('');
   const [birthday, setBirthday] = useState('');
   const [ordinationDate, setOrdinationDate] = useState('');
@@ -146,14 +147,7 @@ export function ClergyFormModal({
           </div>
         )}
 
-        <ImageUploaderField
-          label="Foto Oficial (Proporção 4:5)"
-          value={photoUrl}
-          onChange={setPhotoUrl}
-          folder="pastores"
-          aspectRatio={4 / 5}
-        />
-
+        {/* 1. Núcleo Imediato */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Input
             label="Nome Completo (com título) *"
@@ -179,65 +173,98 @@ export function ClergyFormModal({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="sm:col-span-2">
-            <Input
-              label="Título de Exibição"
-              placeholder="Ex: Vigário Paroquial e Assessor..."
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
-          </div>
-          <Input
-            label="Ordem na Lista"
-            type="number"
-            min={1}
-            value={String(orderIndex)}
-            onChange={(e) => setOrderIndex(parseInt(e.target.value, 10) || 1)}
-          />
-        </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Input
-            label="Aniversário (LGPD: apenas Dia e Mês)"
-            placeholder="Ex: 14 de Maio"
-            value={birthday}
-            onChange={(e) => setBirthday(e.target.value)}
+            label="Título de Exibição"
+            placeholder="Ex: Vigário Paroquial e Assessor..."
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
           />
           <Input
-            label="Data de Ordenação"
-            placeholder="Ex: 10 de Dezembro de 2016"
-            value={ordinationDate}
-            onChange={(e) => setOrdinationDate(e.target.value)}
+            label="Horários de Atendimento / Confissões"
+            placeholder="Ex: Terças e Quintas, 14:30h às 16:30h"
+            value={officeHours}
+            onChange={(e) => setOfficeHours(e.target.value)}
           />
         </div>
 
-        <Input
-          label="Horários de Atendimento / Confissões"
-          placeholder="Ex: Terças e Quintas, 14:30h às 16:30h"
-          value={officeHours}
-          onChange={(e) => setOfficeHours(e.target.value)}
+        {/* 2. Foto Oficial (Colapsável) */}
+        <CollapsibleMediaSection
+          label="Foto Oficial (Proporção 4:5)"
+          emptyPrompt="Adicionar foto oficial do sacerdote (opcional)"
+          filledPrompt="Foto oficial selecionada"
+          value={photoUrl}
+          onChange={setPhotoUrl}
+          folder="pastores"
+          aspectRatio={4 / 5}
         />
 
-        <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-[var(--dash-text-primary)] block">
-            Breve Nota Pastoral / Biografia (opcional)
-          </label>
-          <textarea
-            rows={3}
-            maxLength={500}
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            placeholder="Breve apresentação pastoral para os paroquianos..."
-            className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)]"
-          />
-        </div>
+        {/* 3. Dados Ministeriais & Biografia (Sob Demanda) */}
+        <div className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/50 p-4 space-y-3">
+          <button
+            type="button"
+            onClick={() => setShowExtraDetails((prev) => !prev)}
+            className="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+          >
+            <span className="text-xs font-bold text-[var(--dash-text-primary)]">
+              Datas Ministeriais, Ordem &amp; Biografia (Opcional)
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1E22] dark:text-[#FFA82A] shrink-0">
+              <span>{showExtraDetails ? 'Ocultar' : 'Expandir'}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  showExtraDetails ? 'rotate-180' : ''
+                }`}
+              />
+            </span>
+          </button>
 
-        <div className="p-3 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] text-xs text-[var(--dash-text-secondary)] flex items-start gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-          <span>
-            <strong>Minimização LGPD:</strong> não cadastre CPF, endereço residencial ou telefone pessoal aqui. Informe apenas os dados ministeriais públicos.
-          </span>
+          {(showExtraDetails || Boolean(editingPriest)) && (
+            <div className="space-y-3 pt-3 border-t border-[var(--dash-border)]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <Input
+                  label="Aniversário (Dia e Mês)"
+                  placeholder="Ex: 14 de Maio"
+                  value={birthday}
+                  onChange={(e) => setBirthday(e.target.value)}
+                />
+                <Input
+                  label="Data de Ordenação"
+                  placeholder="Ex: 10/12/2016"
+                  value={ordinationDate}
+                  onChange={(e) => setOrdinationDate(e.target.value)}
+                />
+                <Input
+                  label="Ordem na Lista"
+                  type="number"
+                  min={1}
+                  value={String(orderIndex)}
+                  onChange={(e) => setOrderIndex(parseInt(e.target.value, 10) || 1)}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[var(--dash-text-primary)] block">
+                  Breve Nota Pastoral / Biografia (opcional)
+                </label>
+                <textarea
+                  rows={3}
+                  maxLength={500}
+                  value={bio}
+                  onChange={(e) => setBio(e.target.value)}
+                  placeholder="Breve apresentação pastoral para os paroquianos..."
+                  className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)]"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--dash-surface)] border border-[var(--dash-border)] text-xs text-[var(--dash-text-secondary)] flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>
+                  <strong>Minimização LGPD:</strong> não cadastre CPF, endereço residencial ou telefone pessoal aqui. Informe apenas os dados ministeriais públicos.
+                </span>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="pt-2 flex justify-end gap-2">

@@ -12,11 +12,13 @@ import {
   FileText,
   Star,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  ChevronDown,
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import { PastoralMessage } from '@/types';
-import { ImageUploaderField, ImagePreset } from '@/components/admin/shared/ImageUploaderField';
+import { ImagePreset } from '@/components/admin/shared/ImageUploaderField';
+import { CollapsibleMediaSection } from '@/components/admin/shared/CollapsibleMediaSection';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
 
 const CLERGY_PRESETS: ImagePreset[] = [
@@ -42,6 +44,7 @@ export function MessageFormModal({
   parishId,
 }: MessageFormModalProps) {
   const [authorType, setAuthorType] = useState<'paroco' | 'bispo' | 'vigario'>('paroco');
+  const [showAuthorDetails, setShowAuthorDetails] = useState(false);
   const [authorName, setAuthorName] = useState('Padre Irineu Claudino Sales');
   const [authorTitle, setAuthorTitle] = useState('Pároco e Cura da Catedral');
   const [authorPhotoUrl, setAuthorPhotoUrl] = useState('');
@@ -238,8 +241,22 @@ export function MessageFormModal({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Linha 1: Tipo de Autor e Tempo Litúrgico */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* 1. Núcleo Imediato: Título + Autor + Tempo Litúrgico */}
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
+              Título da Mensagem *
+            </label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => handleTitleChange(e.target.value)}
+              placeholder="Ex: Uma Igreja em Saída nos Meios Digitais: Bem-vindos ao Novo Portal!"
+              required
+              className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] px-3.5 py-2.5 text-sm text-[var(--dash-text-primary)] placeholder-[var(--dash-text-secondary)]/50 focus:outline-none focus:ring-1 focus:ring-amber-500 font-bold min-h-[44px]"
+            />
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
@@ -250,7 +267,7 @@ export function MessageFormModal({
                 onChange={(e) =>
                   handleAuthorTypeChange(e.target.value as 'paroco' | 'bispo' | 'vigario')
                 }
-                className="dash-select w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] pl-3.5 pr-10 py-2.5 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500"
+                className="dash-select w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] pl-3.5 pr-10 py-2.5 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500 min-h-[44px]"
               >
                 <option value="paroco">Palavra do Pároco (Pe. Irineu)</option>
                 <option value="bispo">Palavra do Bispo (Dom Lauro)</option>
@@ -267,102 +284,18 @@ export function MessageFormModal({
                 value={liturgicalSeason}
                 onChange={(e) => setLiturgicalSeason(e.target.value)}
                 placeholder="Ex: Tempo Comum, Solenidade de Todos os Santos"
-                className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)] placeholder-[var(--dash-text-secondary)]/50 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)] placeholder-[var(--dash-text-secondary)]/50 focus:outline-none focus:ring-1 focus:ring-amber-500 min-h-[44px]"
               />
             </div>
           </div>
 
-          {/* Linha 2: Nome do Autor e Título Eclesiástico */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
-                Nome do Autor
-              </label>
-              <input
-                type="text"
-                value={authorName}
-                onChange={(e) => setAuthorName(e.target.value)}
-                required
-                className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
-                Título Eclesiástico
-              </label>
-              <input
-                type="text"
-                value={authorTitle}
-                onChange={(e) => setAuthorTitle(e.target.value)}
-                required
-                className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500"
-              />
-            </div>
-          </div>
-
-          {/* Foto do Autor com Presets Oficiais */}
-          <ImageUploaderField
-            label="Foto do Autor (Padre / Bispo)"
-            value={authorPhotoUrl}
-            onChange={setAuthorPhotoUrl}
-            folder="pastores"
-            aspectRatio={1}
-            presets={CLERGY_PRESETS}
-            placeholder="/images/pastores/pe-irineu-claudino-sales.webp"
-          />
-
-          {/* Título Principal */}
+          {/* 2. Conteúdo Completo em primeiro plano */}
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
-              Título da Mensagem
-            </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => handleTitleChange(e.target.value)}
-              placeholder="Ex: Uma Igreja em Saída nos Meios Digitais: Bem-vindos ao Novo Portal!"
-              required
-              className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)] placeholder-[var(--dash-text-secondary)]/50 focus:outline-none focus:ring-1 focus:ring-amber-500 font-bold"
-            />
-          </div>
-
-          {/* Slug e Subtítulo */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
-                Slug da Rota (/mensagens/[slug])
-              </label>
-              <input
-                type="text"
-                value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                required
-                className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] px-3.5 py-2.5 text-xs font-mono text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
-                Subtítulo / Citação Breve
-              </label>
-              <input
-                type="text"
-                value={subtitle}
-                onChange={(e) => setSubtitle(e.target.value)}
-                placeholder="Ex: A beleza de nossa fé precisa resplandecer onde o povo está..."
-                className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500"
-              />
-            </div>
-          </div>
-
-          {/* Conteúdo Completo */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
-              Conteúdo Pastoral Completo
+              Conteúdo Pastoral Completo *
             </label>
             <textarea
-              rows={8}
+              rows={7}
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Escreva a reflexão pastoral, carta aos paroquianos ou homilia..."
@@ -371,15 +304,114 @@ export function MessageFormModal({
             />
           </div>
 
-          {/* Imagem de Capa da Mensagem (Opcional) */}
-          <ImageUploaderField
-            label="Imagem de Capa da Mensagem (Opcional)"
+          {/* 3. Mídia & Detalhes Secundários (Colapsáveis) */}
+          <CollapsibleMediaSection
+            label="Imagem de Capa da Mensagem"
+            emptyPrompt="Adicionar imagem de capa da mensagem (opcional)"
+            filledPrompt="Imagem de capa selecionada"
             value={coverImageUrl}
             onChange={setCoverImageUrl}
             folder="mensagens"
             aspectRatio={16 / 9}
             placeholder="/images/historia/catedral-interior.jpg"
           />
+
+          <div className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/50 p-4 space-y-3">
+            <button
+              type="button"
+              onClick={() => setShowAuthorDetails((prev) => !prev)}
+              className="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+            >
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-[var(--dash-text-primary)] block">
+                  Dados do Autor, Subtítulo &amp; Link (/mensagens)
+                </span>
+                <span className="text-[11px] text-[var(--dash-text-secondary)] truncate block">
+                  {authorName} • {authorTitle}
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1E22] dark:text-[#FFA82A] shrink-0">
+                <span>{showAuthorDetails ? 'Ocultar' : 'Personalizar'}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    showAuthorDetails ? 'rotate-180' : ''
+                  }`}
+                />
+              </span>
+            </button>
+
+            {showAuthorDetails && (
+              <div className="space-y-4 pt-3 border-t border-[var(--dash-border)]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
+                      Nome do Autor
+                    </label>
+                    <input
+                      type="text"
+                      value={authorName}
+                      onChange={(e) => setAuthorName(e.target.value)}
+                      required
+                      className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
+                      Título Eclesiástico
+                    </label>
+                    <input
+                      type="text"
+                      value={authorTitle}
+                      onChange={(e) => setAuthorTitle(e.target.value)}
+                      required
+                      className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
+                      Slug da Rota (/mensagens/[slug])
+                    </label>
+                    <input
+                      type="text"
+                      value={slug}
+                      onChange={(e) => setSlug(e.target.value)}
+                      required
+                      className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface)] px-3.5 py-2.5 text-xs font-mono text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-[var(--dash-text-primary)]">
+                      Subtítulo / Citação Breve
+                    </label>
+                    <input
+                      type="text"
+                      value={subtitle}
+                      onChange={(e) => setSubtitle(e.target.value)}
+                      placeholder="Ex: A beleza de nossa fé precisa resplandecer onde o povo está..."
+                      className="w-full rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface)] px-3.5 py-2.5 text-xs text-[var(--dash-text-primary)] focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    />
+                  </div>
+                </div>
+
+                <CollapsibleMediaSection
+                  label="Foto do Autor (Padre / Bispo)"
+                  emptyPrompt="Alterar foto oficial do autor"
+                  filledPrompt="Foto oficial do autor definida"
+                  value={authorPhotoUrl}
+                  onChange={setAuthorPhotoUrl}
+                  folder="pastores"
+                  aspectRatio={1}
+                  presets={CLERGY_PRESETS}
+                  placeholder="/images/pastores/pe-irineu-claudino-sales.webp"
+                />
+              </div>
+            )}
+          </div>
 
           {/* Checkboxes de Configuração */}
           <div className="p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] space-y-3">

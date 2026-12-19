@@ -107,6 +107,11 @@ export default async function AvisosPage() {
     console.warn('Erro ao carregar avisos vigentes:', err);
   }
 
+  items.sort((a, b) => {
+    if (a.isUrgent !== b.isUrgent) return a.isUrgent ? -1 : 1;
+    return (b.publishedAt || '').localeCompare(a.publishedAt || '');
+  });
+
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col">
       <MarqueeAvisos />

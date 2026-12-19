@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Loader2, Crown, User, Check, Image as ImageIcon } from 'lucide-react';
+import { X, Loader2, Crown, User, ChevronDown } from 'lucide-react';
 import { ParishPastorSuccession } from '@/types';
-import { ImageUploaderField, ImagePreset } from '@/components/admin/shared/ImageUploaderField';
+import { ImagePreset } from '@/components/admin/shared/ImageUploaderField';
+import { CollapsibleMediaSection } from '@/components/admin/shared/CollapsibleMediaSection';
 
 const PASTOR_PHOTO_PRESETS: ImagePreset[] = [
   { label: 'Dom Lauro (4º Bispo - Atual)', url: '/images/pastores/dom-lauro-versiani.webp' },
@@ -25,6 +26,7 @@ interface PastorModalProps {
 
 export function PastorModal({ isOpen, onClose, onSave, pastor, defaultCategory = 'bishop' }: PastorModalProps) {
   const [category, setCategory] = useState<'bishop' | 'pastor'>('bishop');
+  const [showMinisterialDetails, setShowMinisterialDetails] = useState(false);
   const [orderNumber, setOrderNumber] = useState('1');
   const [orderLabel, setOrderLabel] = useState('');
   const [name, setName] = useState('');
@@ -152,6 +154,7 @@ export function PastorModal({ isOpen, onClose, onSave, pastor, defaultCategory =
         )}
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          {/* 1. Núcleo Imediato */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
@@ -160,39 +163,13 @@ export function PastorModal({ isOpen, onClose, onSave, pastor, defaultCategory =
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as 'bishop' | 'pastor')}
-                className="dash-select w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                className="dash-select w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40 min-h-[44px]"
               >
                 <option value="bishop">Bispo Diocesano</option>
                 <option value="pastor">Pároco / Sacerdote</option>
               </select>
             </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-                Rótulo / Título de Ordem
-              </label>
-              <input
-                type="text"
-                value={orderLabel}
-                onChange={(e) => setOrderLabel(e.target.value)}
-                placeholder="Ex: 1º Bispo Diocesano ou Pároco Atual"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-                Número de Sequência
-              </label>
-              <input
-                type="number"
-                value={orderNumber}
-                onChange={(e) => setOrderNumber(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <div className="sm:col-span-2">
               <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
                 Nome do Pastor / Bispo *
               </label>
@@ -202,9 +179,12 @@ export function PastorModal({ isOpen, onClose, onSave, pastor, defaultCategory =
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex: Dom Lauro Sérgio Versiani Barbosa"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40 min-h-[44px]"
               />
             </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
                 Período de Pastoreio *
@@ -215,41 +195,26 @@ export function PastorModal({ isOpen, onClose, onSave, pastor, defaultCategory =
                 value={period}
                 onChange={(e) => setPeriod(e.target.value)}
                 placeholder="Ex: 2022 – Presente ou 1990 – 2002"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-                Lema Episcopal / Sacerdotal (Latim ou Português)
-              </label>
-              <input
-                type="text"
-                value={motto}
-                onChange={(e) => setMotto(e.target.value)}
-                placeholder="Ex: Caritas Christi Urget Nos"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40 min-h-[44px]"
               />
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-                Tradução e Referência Bíblica do Lema
+                Rótulo / Título de Ordem
               </label>
               <input
                 type="text"
-                value={mottoTranslation}
-                onChange={(e) => setMottoTranslation(e.target.value)}
-                placeholder="Ex: O amor de Cristo nos impele (2Cor 5, 14)"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                value={orderLabel}
+                onChange={(e) => setOrderLabel(e.target.value)}
+                placeholder="Ex: 1º Bispo Diocesano ou Pároco Atual"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40 min-h-[44px]"
               />
             </div>
           </div>
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-              Resumo Biográfico & Ministério Pastoral *
+              Resumo Biográfico &amp; Ministério Pastoral *
             </label>
             <textarea
               rows={3}
@@ -261,74 +226,138 @@ export function PastorModal({ isOpen, onClose, onSave, pastor, defaultCategory =
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-              Principais Obras & Marcos Pastorais (1 por linha)
-            </label>
-            <textarea
-              rows={3}
-              value={achievementsText}
-              onChange={(e) => setAchievementsText(e.target.value)}
-              placeholder="Exemplo:&#10;Instalação solene da Cátedra e Cúria em 1990&#10;Criação do Seminário Diocesano&#10;Visitas pastorais em todas as 12 CEBs"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
-            />
-          </div>
+          {/* 2. Foto Oficial (Colapsável) */}
+          <CollapsibleMediaSection
+            label="Foto Oficial do Bispo / Pároco"
+            emptyPrompt="Adicionar foto oficial do Bispo / Pároco (opcional)"
+            filledPrompt="Foto oficial selecionada"
+            value={imageUrl}
+            onChange={setImageUrl}
+            folder="pastores"
+            aspectRatio={3 / 4}
+            presets={PASTOR_PHOTO_PRESETS}
+            placeholder="/images/pastores/bispo.webp"
+          />
 
-          <div className="space-y-4 pt-1">
-            <ImageUploaderField
-              label="Foto Oficial do Bispo / Pároco"
-              value={imageUrl}
-              onChange={setImageUrl}
-              folder="pastores"
-              aspectRatio={3 / 4}
-              presets={PASTOR_PHOTO_PRESETS}
-              placeholder="/images/pastores/bispo.webp"
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={isCurrent}
-                  onChange={(e) => {
-                    setIsCurrent(e.target.checked);
-                    if (e.target.checked) setInMemoriam(false);
-                  }}
-                  className="w-4 h-4 rounded text-[#8B1E22] focus:ring-[#8B1E22]"
+          {/* 3. Lema, Obras & Status Ministerial (Sob Demanda) */}
+          <div className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/50 p-4 space-y-3">
+            <button
+              type="button"
+              onClick={() => setShowMinisterialDetails((prev) => !prev)}
+              className="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+            >
+              <span className="text-xs font-bold text-[var(--dash-text-primary)]">
+                Lema, Principais Obras, Sequência &amp; Status (Opcional)
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1E22] dark:text-[#FFA82A] shrink-0">
+                <span>{showMinisterialDetails || Boolean(pastor) ? 'Ocultar' : 'Expandir'}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    showMinisterialDetails || Boolean(pastor) ? 'rotate-180' : ''
+                  }`}
                 />
-                <span className="text-xs font-bold text-[var(--dash-text-primary)]">
-                  Em exercício ministerial ativo?
-                </span>
-              </label>
+              </span>
+            </button>
 
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={inMemoriam}
-                  onChange={(e) => {
-                    setInMemoriam(e.target.checked);
-                    if (e.target.checked) setIsCurrent(false);
-                  }}
-                  className="w-4 h-4 rounded text-[#8B1E22] focus:ring-[#8B1E22]"
-                />
-                <span className="text-xs font-bold text-[var(--dash-text-primary)]">
-                  ✝ In Memoriam (sacerdote falecido)?
-                </span>
-              </label>
-            </div>
+            {(showMinisterialDetails || Boolean(pastor)) && (
+              <div className="space-y-4 pt-3 border-t border-[var(--dash-border)]">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
+                      Lema (Latim ou PT)
+                    </label>
+                    <input
+                      type="text"
+                      value={motto}
+                      onChange={(e) => setMotto(e.target.value)}
+                      placeholder="Ex: Caritas Christi Urget Nos"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
+                      Tradução / Bíblia
+                    </label>
+                    <input
+                      type="text"
+                      value={mottoTranslation}
+                      onChange={(e) => setMottoTranslation(e.target.value)}
+                      placeholder="Ex: O amor de Cristo nos impele"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
+                      Número de Sequência
+                    </label>
+                    <input
+                      type="number"
+                      value={orderNumber}
+                      onChange={(e) => setOrderNumber(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                    />
+                  </div>
+                </div>
 
-            {inMemoriam && (
-              <div className="pt-2 animate-in fade-in duration-150">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
-                  Ano de Falecimento (para badge solene)
-                </label>
-                <input
-                  type="text"
-                  value={deceasedYear}
-                  onChange={(e) => setDeceasedYear(e.target.value)}
-                  placeholder="Ex: 2023, 2018 ou In Memoriam"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
-                />
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
+                    Principais Obras &amp; Marcos Pastorais (1 por linha)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={achievementsText}
+                    onChange={(e) => setAchievementsText(e.target.value)}
+                    placeholder="Exemplo:&#10;Instalação solene da Cátedra e Cúria em 1990&#10;Criação do Seminário Diocesano&#10;Visitas pastorais em todas as 12 CEBs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={isCurrent}
+                      onChange={(e) => {
+                        setIsCurrent(e.target.checked);
+                        if (e.target.checked) setInMemoriam(false);
+                      }}
+                      className="w-4 h-4 rounded text-[#8B1E22] focus:ring-[#8B1E22]"
+                    />
+                    <span className="text-xs font-bold text-[var(--dash-text-primary)]">
+                      Em exercício ministerial ativo?
+                    </span>
+                  </label>
+
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={inMemoriam}
+                      onChange={(e) => {
+                        setInMemoriam(e.target.checked);
+                        if (e.target.checked) setIsCurrent(false);
+                      }}
+                      className="w-4 h-4 rounded text-[#8B1E22] focus:ring-[#8B1E22]"
+                    />
+                    <span className="text-xs font-bold text-[var(--dash-text-primary)]">
+                      ✝ In Memoriam (sacerdote falecido)?
+                    </span>
+                  </label>
+                </div>
+
+                {inMemoriam && (
+                  <div className="pt-1 animate-in fade-in duration-150">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[var(--dash-text-secondary)] mb-1">
+                      Ano de Falecimento (para badge solene)
+                    </label>
+                    <input
+                      type="text"
+                      value={deceasedYear}
+                      onChange={(e) => setDeceasedYear(e.target.value)}
+                      placeholder="Ex: 2023, 2018 ou In Memoriam"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-input)] text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E22]/40"
+                    />
+                  </div>
+                )}
               </div>
             )}
           </div>
