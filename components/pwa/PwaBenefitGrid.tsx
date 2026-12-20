@@ -88,7 +88,7 @@ export function PwaBenefitGrid() {
             size="md"
             className="w-full sm:w-auto min-h-[44px] text-xs text-amber-400 hover:text-amber-300"
           >
-            Ver Horários de Missa →
+            Ver Agenda Litúrgica →
           </Button>
         </Link>
       </div>

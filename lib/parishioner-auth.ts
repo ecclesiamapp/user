@@ -63,6 +63,10 @@ export function updateFavoriteCommunity(
   return updated;
 }
 
+import { sanitizePostgrestFilterToken } from '@/lib/security/postgrest';
+
+export { sanitizePostgrestFilterToken };
+
 /**
  * Busca agendamentos pastorais com os padres vinculados ao telefone ou protocolo do fiel
  */
@@ -73,6 +77,7 @@ export async function fetchParishionerAppointments(
   try {
     const supabase = createClient();
     const cleanPhone = phone.replace(/\D/g, '');
+    const safeProtocol = protocol ? sanitizePostgrestFilterToken(protocol) : '';
 
     // 1. Tentar via RPC Segura (RLS Hardening)
     const { data: rpcData, error: rpcError } = await supabase.rpc(
@@ -94,8 +99,8 @@ export async function fetchParishionerAppointments(
       .select('*, clergy:clergy_id(*), community:community_id(*)')
       .eq('parish_id', CATEDRAL_PARISH_ID);
 
-    if (protocol) {
-      query = query.or(`parishioner_phone.ilike.%${cleanPhone}%,id.eq.${protocol}`);
+    if (safeProtocol) {
+      query = query.or(`parishioner_phone.ilike.%${cleanPhone}%,id.eq.${safeProtocol}`);
     } else if (cleanPhone) {
       query = query.ilike('parishioner_phone', `%${cleanPhone.slice(-8)}%`);
     }
@@ -123,6 +128,7 @@ export async function fetchParishionerIntentions(
   try {
     const supabase = createClient();
     const cleanPhone = phone.replace(/\D/g, '');
+    const safeProtocol = protocol ? sanitizePostgrestFilterToken(protocol) : '';
 
     // 1. Tentar via RPC Segura (RLS Hardening)
     const { data: rpcData, error: rpcError } = await supabase.rpc(
@@ -144,8 +150,8 @@ export async function fetchParishionerIntentions(
       .select('*')
       .eq('parish_id', CATEDRAL_PARISH_ID);
 
-    if (protocol) {
-      query = query.or(`contact_phone.ilike.%${cleanPhone}%,protocol_code.ilike.%${protocol}%`);
+    if (safeProtocol) {
+      query = query.or(`contact_phone.ilike.%${cleanPhone}%,protocol_code.ilike.%${safeProtocol}%`);
     } else if (cleanPhone) {
       query = query.ilike('contact_phone', `%${cleanPhone.slice(-8)}%`);
     }

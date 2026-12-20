@@ -39,7 +39,7 @@ const COLOR_FIELDS: ColorFieldMeta[] = [
   {
     key: 'surface',
     label: 'Superfície Elevada (Cards)',
-    usageDescription: 'Cor de fundo dos cartões de horários de missas, avisos e formulários.',
+    usageDescription: 'Cor de fundo dos cartões de agenda litúrgica, avisos e formulários.',
     examplePlacement: 'Cards de missas de hoje e caixas de avisos',
   },
   {

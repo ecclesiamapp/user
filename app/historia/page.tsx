@@ -269,7 +269,7 @@ export default async function CathedralHistoryPage() {
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FFA82A] to-[#FFCC36] text-[#2D1A16] text-xs sm:text-sm font-extrabold uppercase tracking-wider hover:brightness-105 transition-all shadow-md min-h-[44px]"
             >
               <Calendar className="w-4 h-4 text-[#2D1A16]" />
-              <span>Horários de Missa</span>
+              <span>Agenda Litúrgica</span>
             </Link>
             <Link
               href="/dizimo"

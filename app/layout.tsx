@@ -59,7 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE_URL),
     title: "Catedral do Sagrado Coração de Jesus • Diocese de Colatina",
-    description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Horários de Missas, CEBs, Confissões e Dízimo PIX.",
+    description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Agenda Litúrgica, CEBs, Confissões e Dízimo PIX.",
     alternates: {
       canonical: "./",
     },
@@ -73,7 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "pt_BR",
       siteName: "Catedral do Sagrado Coração de Jesus",
       title: "Catedral do Sagrado Coração de Jesus • Diocese de Colatina",
-      description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Horários de Missas, CEBs, Confissões, Avisos e Secretaria On-line.",
+      description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Agenda Litúrgica, CEBs, Confissões, Avisos e Secretaria On-line.",
       images: [
         {
           url: "/images/home/catedral-panoramica-elevada.webp",
@@ -86,7 +86,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: "Catedral do Sagrado Coração de Jesus • Diocese de Colatina",
-      description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Horários de Missas, CEBs, Confissões e Secretaria On-line.",
+      description: "Portal Oficial da Catedral do Sagrado Coração de Jesus - Agenda Litúrgica, CEBs, Confissões e Secretaria On-line.",
       images: ["/images/home/catedral-panoramica-elevada.webp"],
     },
     manifest: "/manifest.webmanifest",

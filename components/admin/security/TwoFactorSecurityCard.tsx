@@ -207,10 +207,22 @@ export function TwoFactorSecurityCard() {
           onSubmit={handleConfirmEnroll}
           className="p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] flex flex-col sm:flex-row items-center gap-5"
         >
-          <div
-            className="w-36 h-36 bg-[#FFFFFF] p-2 rounded-xl border border-[var(--dash-border)] shrink-0"
-            dangerouslySetInnerHTML={{ __html: qrCodeSvg }}
-          />
+          {qrCodeSvg.trim().startsWith('data:image/') ? (
+            <img
+              src={qrCodeSvg}
+              alt="QR Code 2FA"
+              className="w-36 h-36 bg-[#FFFFFF] p-2 rounded-xl border border-[var(--dash-border)] shrink-0 object-contain"
+            />
+          ) : (
+            <div
+              className="w-36 h-36 bg-[#FFFFFF] p-2 rounded-xl border border-[var(--dash-border)] shrink-0"
+              dangerouslySetInnerHTML={{
+                __html: qrCodeSvg.trim().startsWith('<svg')
+                  ? qrCodeSvg.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '').replace(/\son\w+\s*=/gi, ' data-blocked=')
+                  : '',
+              }}
+            />
+          )}
           <div className="space-y-3 flex-1 w-full">
             <div className="space-y-1">
               <p className="text-xs font-bold text-[var(--dash-text-primary)]">

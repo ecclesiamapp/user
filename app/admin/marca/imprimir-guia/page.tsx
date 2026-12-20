@@ -261,7 +261,7 @@ export default function ImprimirGuiaMarcaPage() {
                   abcdefghijklmnopqrstuvwxyz 1234567890
                 </p>
                 <p className="text-[10px] text-neutral-500 italic">
-                  Utilizada em leituras bíblicas, notícias da PASCOM e horários de missas.
+                  Utilizada em leituras bíblicas, notícias da PASCOM e agenda litúrgica.
                 </p>
               </div>
             </div>

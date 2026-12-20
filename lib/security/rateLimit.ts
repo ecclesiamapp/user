@@ -49,18 +49,53 @@ function cleanupExpiredBuckets(now: number, windowMs: number): void {
   }
 }
 
+/**
+ * Normaliza endereços IPv6 para o prefixo /64, impedindo bypass de rate limit
+ * por rotação dos últimos 64 bits na mesma sub-rede. IPv4 é mantido intacto.
+ */
+export function normalizeIpForRateLimit(rawIp: string): string {
+  const cleaned = rawIp.trim().replace(/^\[|\]$/g, "").split("%")[0];
+  if (!cleaned || !cleaned.includes(":")) {
+    return cleaned || "unknown";
+  }
+
+  const lower = cleaned.toLowerCase();
+  const [leftRaw, rightRaw, ...extra] = lower.split("::");
+  if (extra.length > 0) return lower;
+
+  const left = leftRaw ? leftRaw.split(":").filter(Boolean) : [];
+  const right = rightRaw !== undefined && rightRaw !== "" ? rightRaw.split(":").filter(Boolean) : [];
+
+  const totalHextets = 8;
+  let full: string[];
+  if (lower.includes("::")) {
+    const missing = totalHextets - (left.length + right.length);
+    if (missing < 0) return lower;
+    full = [...left, ...Array(missing).fill("0"), ...right];
+  } else {
+    if (left.length !== totalHextets) return lower;
+    full = left;
+  }
+
+  const prefix64 = full
+    .slice(0, 4)
+    .map((h) => h.padStart(4, "0"))
+    .join(":");
+  return `${prefix64}::/64`;
+}
+
 export function extractClientIp(headers: Headers): string {
   // Prioriza o cabeçalho confiável de borda da Cloudflare (Proxy Nuvem Laranja)
   const cfConnectingIp = headers.get("cf-connecting-ip")?.trim();
-  if (cfConnectingIp) return cfConnectingIp;
+  if (cfConnectingIp) return normalizeIpForRateLimit(cfConnectingIp);
 
   const forwarded = headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
+    if (first) return normalizeIpForRateLimit(first);
   }
   const realIp = headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
+  if (realIp) return normalizeIpForRateLimit(realIp);
   return "unknown";
 }
 

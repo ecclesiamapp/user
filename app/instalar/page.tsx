@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: 'Instale o aplicativo oficial da Catedral do Sagrado Coração de Jesus direto no seu celular. Horários de Santa Missa, folhetos litúrgicos e avisos paroquiais.',
   openGraph: {
     title: 'Aplicativo Oficial da Catedral de Colatina',
-    description: 'Acesse os horários de missas, folheto dominical e comunicados da Catedral direto na tela do seu celular.',
+    description: 'Acesse a agenda litúrgica, folheto dominical e comunicados da Catedral direto na tela do seu celular.',
     type: 'website',
   },
 };

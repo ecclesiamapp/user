@@ -43,7 +43,7 @@ export function BrandTypographyEditor({
             <span>Tipografia Eclesial & Lema Pastoral</span>
           </h3>
           <p className="text-xs text-[var(--dash-text-secondary)] mt-0.5">
-            Fontes oficiais homologadas com numerais tabulares para leitura confortável de horários de missas.
+            Fontes oficiais homologadas com numerais tabulares para leitura confortável da agenda litúrgica.
           </p>
         </div>
 

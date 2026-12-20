@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import {
+  checkDistributedRateLimit,
   extractClientIp,
   resetDistributedRateLimit,
 } from '@/lib/security/rateLimit';
@@ -45,6 +46,25 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const clientIp = extractClientIp(request.headers);
+    const mfaRate = await checkDistributedRateLimit(`mfa:${user.id}::${clientIp}`, {
+      maxAttempts: 8,
+      windowMs: 10 * 60 * 1000,
+      lockoutMs: 5 * 60 * 1000,
+    });
+
+    if (!mfaRate.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: `Muitas tentativas de verificação 2FA. Aguarde ${Math.ceil(
+            mfaRate.retryAfterSeconds / 60
+          )} minuto(s) e tente novamente.`,
+        },
+        { status: 429 }
+      );
+    }
+
     const { error: mfaErr } = await supabase.auth.mfa.challengeAndVerify({
       factorId,
       code,
@@ -83,13 +103,13 @@ export async function POST(request: NextRequest) {
       .update({ last_sign_in_at: new Date().toISOString() })
       .eq('id', profile.id);
 
-    const clientIp = extractClientIp(request.headers);
     const userAgent = request.headers.get('user-agent');
     const cleanEmail = (profile.email || user.email || '').trim().toLowerCase();
 
     await Promise.all([
       resetDistributedRateLimit(`login:${cleanEmail}::${clientIp}`),
       resetDistributedRateLimit(`login-account:${cleanEmail}`),
+      resetDistributedRateLimit(`mfa:${user.id}::${clientIp}`),
     ]);
 
     await recordServerAuditEvent({

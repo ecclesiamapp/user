@@ -59,7 +59,7 @@ export function PrintBenchDisplays({ qrCodeUrl, logoUrl }: PrintBenchDisplaysPro
 
           <div className="space-y-1 border-t border-[#E8DFD3] pt-2 text-[11px] sm:text-[10px] text-[#514D4B]">
             <p className="font-bold text-[#8B1E22] font-serif">
-              • Horários de Missa • Folheto • Avisos
+              • Agenda Litúrgica • Folheto • Avisos
             </p>
             <p className="text-[10px] sm:text-[9px] font-bold text-[#C8A463] font-mono">
               catedraldecolatina.org.br/instalar

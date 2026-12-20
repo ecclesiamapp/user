@@ -19,7 +19,7 @@ const MODULE_OPTIONS: { id: AllowedCommunityModule; label: string; description: 
   { id: 'cpc', label: 'Conselho Pastoral (CPC)', description: 'Gestão de coordenadores, tesoureiros e secretários locais' },
   { id: 'avisos', label: 'Mural de Avisos', description: 'Publicação de comunicados e Avisos da Comunidade' },
   { id: 'pastorais', label: 'Pastorais & Grupos', description: 'Gestão de grupos bíblicos, catequese e pastorais locais' },
-  { id: 'horarios', label: 'Horários de Missas', description: 'Gestão dos horários de celebrações da comunidade' },
+  { id: 'horarios', label: 'Agenda Litúrgica', description: 'Gestão da agenda litúrgica e celebrações da comunidade' },
   { id: 'dizimo', label: 'Pastoral do Dízimo & PIX', description: 'Chave PIX e orientações pastorais de partilha da comunidade' },
   { id: 'galerias', label: 'Fotos & Galerias', description: 'Upload e fotos de eventos da comunidade' },
 ];

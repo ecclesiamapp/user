@@ -37,7 +37,7 @@ const ROUTE_TITLES: Record<string, { title: string; category: string; icon: Reac
   '/admin/superadmin': { title: 'Hub SaaS Master', category: 'Governança Multi-Paróquia', icon: ShieldCheck },
   '/admin/secretaria': { title: 'Secretaria & Inscrições', category: 'Atendimento Pastoral', icon: Inbox },
   '/admin/programacao': { title: 'Festas & Solenidades', category: 'Liturgia', icon: CalendarDays },
-  '/admin/horarios': { title: 'Horários de Missa', category: 'Liturgia', icon: Calendar },
+  '/admin/horarios': { title: 'Agenda Litúrgica', category: 'Liturgia', icon: Calendar },
   '/admin/comunidades': { title: '12 Comunidades (CEBs)', category: 'Estrutura Paroquial', icon: MapPin },
   '/admin/folhetos': { title: 'Folhetos Litúrgicos', category: 'Liturgia', icon: FileText },
   '/admin/conteudo': { title: 'Avisos & Notícias', category: 'Comunicação', icon: Newspaper },
