@@ -25,6 +25,7 @@ import { SacramentsGrid } from '@/components/home/SacramentsGrid';
 import { PastorSpotlight } from '@/components/home/PastorSpotlight';
 import { MeuEspacoHomeBanner } from '@/components/home/MeuEspacoHomeBanner';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
+import { RevealSection } from '@/components/ui/RevealSection';
 
 // ISR: Pré-renderiza e serve do cache de borda por 60s
 export const revalidate = 60;
@@ -136,30 +137,41 @@ export default async function ParishPublicPortalPage() {
         )}
 
         {/* 3. Portal do Paroquiano: Meu Espaço Paroquial */}
-        <div id="meu-espaco" className="w-full">
-          <MeuEspacoHomeBanner />
-        </div>
+        <RevealSection className="w-full">
+          <div id="meu-espaco" className="w-full">
+            <MeuEspacoHomeBanner />
+          </div>
+        </RevealSection>
 
         {/* 5. Central de Sacramentos & Secretaria (4 Cards com Ícones) */}
-        <SacramentsGrid whatsappNumber={parish.whatsapp_number} />
+        <RevealSection>
+          <SacramentsGrid whatsappNumber={parish.whatsapp_number} />
+        </RevealSection>
 
         {/* 6. Destaque do Pároco (Pe. Irineu Claudino Sales) */}
-        <PastorSpotlight whatsappNumber={parish.whatsapp_number} />
+        <RevealSection>
+          <PastorSpotlight whatsappNumber={parish.whatsapp_number} />
+        </RevealSection>
 
         {/* 7. Coluna Editorial: Cartas Pastorais (Bispo Dom Lauro & Pároco Pe. Irineu) */}
         {featuredMessages && featuredMessages.length > 0 && (
-          <div id="pastoral">
-            <PastoralMessageFeatured messages={featuredMessages} />
-          </div>
+          <RevealSection>
+            <div id="pastoral">
+              <PastoralMessageFeatured messages={featuredMessages} />
+            </div>
+          </RevealSection>
         )}
 
         {/* 8. Módulo de Conscientização Pastoral do Dízimo & Ofertas via PIX */}
-        <div id="dizimo">
-          <DizimoDoacoesSection parish={parish} />
-        </div>
+        <RevealSection>
+          <div id="dizimo">
+            <DizimoDoacoesSection parish={parish} />
+          </div>
+        </RevealSection>
 
         {/* 9. Mural de Notícias "Sou do Sagrado" */}
-        <section id="comunicados" className="space-y-6 pt-4">
+        <RevealSection>
+          <section id="comunicados" className="space-y-6 pt-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFA82A]/15 text-[#B75319] dark:text-[#FBBF24] text-xs font-bold uppercase tracking-wider">
@@ -183,7 +195,7 @@ export default async function ParishPublicPortalPage() {
               <Link
                 key={news.id}
                 href={`/noticias/${news.slug}`}
-                className="group bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] p-6 shadow-sm hover:shadow-md hover:border-[#FFA82A] transition-all flex flex-col justify-between"
+                className="gpu-card-lift group bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] p-6 shadow-sm hover:shadow-md hover:border-[#FFA82A] transition-all flex flex-col justify-between"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
@@ -214,6 +226,7 @@ export default async function ParishPublicPortalPage() {
             ))}
           </div>
         </section>
+        </RevealSection>
       </main>
 
       {/* 10. Rodapé Monumental em 4 Colunas (100% White-Label) */}

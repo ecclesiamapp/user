@@ -23,6 +23,19 @@ import { AppointmentSuccessCard } from './AppointmentSuccessCard';
 import { readSessionDraft, writeSessionDraft, clearSessionDraft } from '@/lib/hooks/useSessionDraft';
 import { generateIdempotencyKey } from '@/lib/security/idempotency';
 import { toFriendlyErrorMessage } from '@/lib/security/friendlyError';
+import { getStoredParishionerSession } from '@/lib/parishioner-auth';
+
+function formatBrPhone(raw: string): string {
+  let val = raw.replace(/\D/g, '');
+  if (val.length > 11) val = val.slice(0, 11);
+  if (val.length > 6) {
+    return `(${val.slice(0, 2)}) ${val.slice(2, 7)}-${val.slice(7)}`;
+  }
+  if (val.length > 2) {
+    return `(${val.slice(0, 2)}) ${val.slice(2)}`;
+  }
+  return val;
+}
 
 interface PastoralAppointmentBookingProps {
   parish: Parish;
@@ -140,6 +153,26 @@ export function PastoralAppointmentBooking({
         setStep(draft.step);
       }
     }
+
+    const session = getStoredParishionerSession();
+    if (session) {
+      if (!draft?.parishionerName && session.name && session.name !== 'Fiel Paroquiano') {
+        setParishionerName(session.name);
+      }
+      if (!draft?.parishionerPhone && session.phone) {
+        setParishionerPhone(formatBrPhone(session.phone));
+      }
+      if (!draft?.parishionerEmail && session.email) {
+        setParishionerEmail(session.email);
+      }
+      if (!draft?.selectedCommunityId && session.favorite_community_id) {
+        const hasCommunity = communities.some((c) => c.id === session.favorite_community_id);
+        if (hasCommunity) {
+          setSelectedCommunityId(session.favorite_community_id);
+        }
+      }
+    }
+
     setDraftReady(true);
   }, [draftKey]);
 
@@ -250,14 +283,7 @@ export function PastoralAppointmentBooking({
 
   // Formatação de telefone
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let val = e.target.value.replace(/\D/g, '');
-    if (val.length > 11) val = val.slice(0, 11);
-    if (val.length > 6) {
-      val = `(${val.slice(0, 2)}) ${val.slice(2, 7)}-${val.slice(7)}`;
-    } else if (val.length > 2) {
-      val = `(${val.slice(0, 2)}) ${val.slice(2)}`;
-    }
-    setParishionerPhone(val);
+    setParishionerPhone(formatBrPhone(e.target.value));
   };
 
   // Submissão do Agendamento
@@ -423,7 +449,6 @@ export function PastoralAppointmentBooking({
                       </div>
                       <div>
                         <h3 className="font-bold text-sm text-[var(--dash-text-primary)]">{opt.title}</h3>
-                        <span className="text-[10px] text-[var(--dash-text-muted)] font-medium">Aprox. {opt.durationMinutes} min</span>
                       </div>
                     </div>
                     {isSelected && <Check className="w-4 h-4 text-[var(--primary)] shrink-0" />}
@@ -677,14 +702,19 @@ export function PastoralAppointmentBooking({
                 required
               />
 
-              <Input
-                id="parishionerEmail"
-                label="E-mail (Opcional)"
-                type="email"
-                placeholder="seuemail@exemplo.com"
-                value={parishionerEmail}
-                onChange={(e) => setParishionerEmail(e.target.value)}
-              />
+              <div className="space-y-1">
+                <Input
+                  id="parishionerEmail"
+                  label="E-mail (Recomendado para receber o protocolo)"
+                  type="email"
+                  placeholder="seuemail@exemplo.com"
+                  value={parishionerEmail}
+                  onChange={(e) => setParishionerEmail(e.target.value)}
+                />
+                <span className="text-[11px] text-[var(--dash-text-muted)] block">
+                  Opcional — se informado, enviaremos o comprovante automaticamente.
+                </span>
+              </div>
             </div>
 
             <Select
@@ -693,10 +723,10 @@ export function PastoralAppointmentBooking({
               value={selectedCommunityId}
               onChange={(e) => setSelectedCommunityId(e.target.value)}
             >
-              <option value="">Catedral (Matriz) ou Outra Paróquia</option>
+              <option value="">Catedral (Sede) ou Outra Paróquia</option>
               {communities.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name} {c.is_headquarters ? '(Matriz)' : ''}
+                  {c.name} {c.is_headquarters ? '(Sede)' : ''}
                 </option>
               ))}
             </Select>

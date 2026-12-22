@@ -6,7 +6,6 @@ import { ParishSpecialEvent, ParishEventDay, Community } from '@/types';
 import { FALLBACK_SPECIAL_EVENTS, FALLBACK_EVENT_DAYS, getEventTheme } from '@/lib/events';
 import { fallbackCommunities } from '@/lib/communities';
 
-import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { CathedralHeader } from '@/components/layout/CathedralHeader';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
 import { EventHeroSection } from '@/components/programacao/EventHeroSection';
@@ -179,7 +178,6 @@ export default async function ParishSpecialEventPage({ params }: EventPageProps)
       }}
     >
       {/* 1. Marquee Litúrgico Superior */}
-      <MarqueeAvisos themeOverride={exclusiveMenuTheme} />
 
       {/* 2. Top Bar Oficial da Catedral */}
       <CathedralHeader

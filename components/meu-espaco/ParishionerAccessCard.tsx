@@ -64,8 +64,9 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
     e.preventDefault();
     setErrorMessage(null);
 
-    if (!protocol.trim()) {
-      setErrorMessage('Por favor, informe o código do seu protocolo.');
+    const cleanProtocol = protocol.trim().toUpperCase();
+    if (!cleanProtocol || cleanProtocol.length < 6) {
+      setErrorMessage('Informe um código de protocolo válido (mínimo de 6 caracteres).');
       return;
     }
 
@@ -76,7 +77,7 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
         name: 'Fiel Paroquiano',
         authenticated_at: new Date().toISOString(),
         auth_type: 'protocol_direct',
-        active_protocol: protocol.trim().toUpperCase(),
+        active_protocol: cleanProtocol,
         favorite_community_id: 'c0000000-0000-0000-0000-000000000001',
         favorite_community_name: 'Catedral Sagrado Coração de Jesus (Sede)',
       };
@@ -91,37 +92,37 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
   };
 
   return (
-    <div className="w-full max-w-lg mx-auto p-6 sm:p-8 rounded-3xl bg-[#1B1E22] border border-[#C8A463]/30 shadow-2xl space-y-6 text-[#FAF6F0]">
+    <div className="w-full max-w-lg mx-auto p-6 sm:p-8 rounded-3xl bg-[var(--dash-surface)] border border-[var(--dash-border)] dark:border-[#C8A463]/30 shadow-2xl space-y-6 text-[var(--dash-text-primary)]">
       {/* Top Emblem & Title */}
       <div className="text-center space-y-2">
         <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#8B1E22] via-[#C8A463] to-[#8B1E22] flex items-center justify-center text-[#FAF6F0] shadow-lg border border-[#FFCC36]/40">
           <Church className="w-7 h-7" />
         </div>
-        <div className="inline-flex items-center justify-center gap-1.5 text-[#FFCC36] text-xs font-bold uppercase tracking-wider">
+        <div className="inline-flex items-center justify-center gap-1.5 text-[#8B1E22] dark:text-[#FFCC36] text-xs font-bold uppercase tracking-wider">
           <Church className="w-3.5 h-3.5" />
           Catedral de Colatina
         </div>
-        <h2 className="text-2xl font-serif font-bold text-[#FAF6F0]">
+        <h2 className="text-2xl font-serif font-bold text-[var(--dash-text-primary)]">
           Meu Espaço Paroquial
         </h2>
-        <p className="text-xs text-[#FAF6F0]/70 max-w-sm mx-auto leading-relaxed">
-          Acesse seus agendamentos com os sacerdotes, intenções de Santa Missa (Púlpito A4) e
+        <p className="text-xs text-[var(--dash-text-secondary)] max-w-sm mx-auto leading-relaxed">
+          Acesse seus agendamentos com os sacerdotes, intenções de Santa Missa e
           atividades da sua comunidade com total comodidade e sem senhas complicadas.
         </p>
       </div>
 
       {/* Mode Selector Tabs */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#121417] border border-[#C8A463]/20 text-xs font-bold">
+      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] text-xs font-bold">
         <button
           type="button"
           onClick={() => {
             setAccessMode('phone');
             setErrorMessage(null);
           }}
-          className={`py-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[40px] ${
+          className={`py-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[44px] ${
             accessMode === 'phone'
-              ? 'bg-[#C8A463] text-[#2D1A16] shadow-md'
-              : 'text-[#FAF6F0]/70 hover:text-[#FAF6F0]'
+              ? 'bg-[#8B1E22] text-white dark:bg-[#C8A463] dark:text-[#2D1A16] shadow-md'
+              : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
           }`}
         >
           <Phone className="w-3.5 h-3.5" />
@@ -134,10 +135,10 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
             setAccessMode('protocol');
             setErrorMessage(null);
           }}
-          className={`py-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[40px] ${
+          className={`py-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[44px] ${
             accessMode === 'protocol'
-              ? 'bg-[#C8A463] text-[#2D1A16] shadow-md'
-              : 'text-[#FAF6F0]/70 hover:text-[#FAF6F0]'
+              ? 'bg-[#8B1E22] text-white dark:bg-[#C8A463] dark:text-[#2D1A16] shadow-md'
+              : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
           }`}
         >
           <FileSearch className="w-3.5 h-3.5" />
@@ -146,7 +147,7 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
       </div>
 
       {errorMessage && (
-        <div className="p-3 rounded-xl bg-red-950/60 border border-red-500/40 text-red-200 text-xs">
+        <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-500/40 text-red-800 dark:text-red-200 text-xs">
           {errorMessage}
         </div>
       )}
@@ -155,7 +156,7 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
       {accessMode === 'phone' ? (
         <form onSubmit={handlePhoneAccess} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#FAF6F0]/90 mb-1">
+            <label className="block text-xs font-semibold text-[var(--dash-text-primary)] mb-1">
               Como gostaria de ser chamado(a)? *
             </label>
             <input
@@ -164,12 +165,12 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Maria de Fátima"
-              className="w-full rounded-xl border border-[#C8A463]/30 bg-[#22262B] text-sm text-[#FAF6F0] px-3.5 py-2.5 focus:border-[#FFCC36] focus:outline-none min-h-[44px]"
+              className="w-full rounded-xl border border-[var(--dash-border)] dark:border-[#C8A463]/30 bg-[var(--dash-surface-secondary)] text-sm text-[var(--dash-text-primary)] px-3.5 py-2.5 focus:border-[#8B1E22] dark:focus:border-[#FFCC36] focus:outline-none min-h-[44px]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#FAF6F0]/90 mb-1">
+            <label className="block text-xs font-semibold text-[var(--dash-text-primary)] mb-1">
               Seu WhatsApp / Telefone *
             </label>
             <input
@@ -178,9 +179,9 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="(27) 99999-0000"
-              className="w-full rounded-xl border border-[#C8A463]/30 bg-[#22262B] text-sm text-[#FAF6F0] px-3.5 py-2.5 focus:border-[#FFCC36] focus:outline-none min-h-[44px]"
+              className="w-full rounded-xl border border-[var(--dash-border)] dark:border-[#C8A463]/30 bg-[var(--dash-surface-secondary)] text-sm text-[var(--dash-text-primary)] px-3.5 py-2.5 focus:border-[#8B1E22] dark:focus:border-[#FFCC36] focus:outline-none min-h-[44px]"
             />
-            <span className="text-[10px] text-[#FAF6F0]/50 block mt-1">
+            <span className="text-xs text-[var(--dash-text-muted)] block mt-1.5">
               Usamos seu número apenas para localizar seus pedidos na Secretaria Paroquial.
             </span>
           </div>
@@ -207,7 +208,7 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
         /* Mode 2: Protocol Access */
         <form onSubmit={handleProtocolAccess} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#FAF6F0]/90 mb-1">
+            <label className="block text-xs font-semibold text-[var(--dash-text-primary)] mb-1">
               Código do Protocolo *
             </label>
             <input
@@ -215,11 +216,11 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
               required
               value={protocol}
               onChange={(e) => setProtocol(e.target.value)}
-              placeholder="Ex: INT-2026-ABCD ou número do comprovante"
-              className="w-full rounded-xl border border-[#C8A463]/30 bg-[#22262B] text-sm text-[#FAF6F0] px-3.5 py-2.5 uppercase font-mono tracking-wider focus:border-[#FFCC36] focus:outline-none min-h-[44px]"
+              placeholder="Ex: AG-267599 ou INT-2026-ABCD"
+              className="w-full rounded-xl border border-[var(--dash-border)] dark:border-[#C8A463]/30 bg-[var(--dash-surface-secondary)] text-sm text-[var(--dash-text-primary)] px-3.5 py-2.5 uppercase font-mono tracking-wider focus:border-[#8B1E22] dark:focus:border-[#FFCC36] focus:outline-none min-h-[44px]"
             />
-            <span className="text-[10px] text-[#FAF6F0]/50 block mt-1">
-              Enviado pela Secretaria ao registrar intenções ou agendamentos.
+            <span className="text-xs text-[var(--dash-text-secondary)] block mt-2 leading-relaxed">
+              Informe o protocolo gerado no comprovante (ou enviado por e-mail) ao solicitar um <strong>Agendamento (AG-...)</strong> ou uma <strong>Intenção de Missa (INT-...)</strong>. Você também pode acessar pelo seu <strong>WhatsApp</strong>.
             </span>
           </div>
 
@@ -244,8 +245,8 @@ export function ParishionerAccessCard({ onSuccess }: ParishionerAccessCardProps)
       )}
 
       {/* LGPD Assurance Footer */}
-      <div className="pt-3 border-t border-[#C8A463]/15 flex items-center justify-center gap-2 text-[11px] text-[#FAF6F0]/60 text-center">
-        <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+      <div className="pt-3 border-t border-[var(--dash-border)] flex items-center justify-center gap-2 text-xs text-[var(--dash-text-muted)] text-center">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
         <span>Ambiente seguro • Conformidade com a LGPD e sigilo pastoral.</span>
       </div>
     </div>

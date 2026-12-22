@@ -86,15 +86,22 @@ export default function ConfiguracoesAdminPage() {
       setIsSaving(true);
       setFeedback(null);
 
+      const normalizeSocialUrl = (raw?: string) => {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return `https://${trimmed.replace(/^\/+/, '')}`;
+      };
+
       const supabase = createClient();
       const updatedIdentity: BrandIdentity = {
         ...brandIdentity,
         social_links: {
-          instagram: socialLinks.instagram?.trim() || '',
-          youtube: socialLinks.youtube?.trim() || '',
-          facebook: socialLinks.facebook?.trim() || '',
-          tiktok: socialLinks.tiktok?.trim() || '',
-          whatsapp: socialLinks.whatsapp?.trim() || '',
+          instagram: normalizeSocialUrl(socialLinks.instagram),
+          youtube: normalizeSocialUrl(socialLinks.youtube),
+          facebook: normalizeSocialUrl(socialLinks.facebook),
+          tiktok: normalizeSocialUrl(socialLinks.tiktok),
+          whatsapp: normalizeSocialUrl(socialLinks.whatsapp),
         },
         updated_at: new Date().toISOString(),
       };

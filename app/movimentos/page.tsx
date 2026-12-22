@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { CathedralHeader } from '@/components/layout/CathedralHeader';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
-import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { getParishMovements } from '@/lib/movements';
 
 export const metadata: Metadata = {
@@ -27,7 +26,6 @@ export default async function MovimentosHubPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#0E1012] text-[#FAF6F0]">
       <CathedralHeader />
-      <MarqueeAvisos />
 
       <main className="flex-1">
         {/* Hero Section */}

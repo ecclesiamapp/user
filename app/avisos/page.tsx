@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Bell } from 'lucide-react';
 import { createPublicClient } from '@/utils/supabase/server';
-import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { AvisosBoardClient, PublicNoticeItem } from '@/components/avisos/AvisosBoardClient';
@@ -114,7 +113,6 @@ export default async function AvisosPage() {
 
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col">
-      <MarqueeAvisos />
 
       <div className="border-b border-[var(--dash-border)] bg-[var(--dash-surface)]/85 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">

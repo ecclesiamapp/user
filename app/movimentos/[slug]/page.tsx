@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CathedralHeader } from '@/components/layout/CathedralHeader';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
-import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { MovementDetailView } from '@/components/movements/MovementDetailView';
 import { getParishMovementBySlug, getMovementEvents, FALLBACK_MOVEMENTS } from '@/lib/movements';
 
@@ -61,7 +60,6 @@ export default async function MovementSlugPage({ params }: MovementPageProps) {
   return (
     <div className="min-h-screen flex flex-col bg-[#0E1012] text-[#FAF6F0]">
       <CathedralHeader />
-      <MarqueeAvisos />
 
       <main className="flex-1">
         <MovementDetailView movement={movement} events={events} />

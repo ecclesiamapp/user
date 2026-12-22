@@ -19,7 +19,6 @@ import {
 import { createPublicClient } from '@/utils/supabase/server';
 import { resolveMediaUrl } from '@/lib/media/fallback';
 import { ParishImage } from '@/components/ui/ParishImage';
-import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
 import { NewsShareButtons } from '@/components/noticias/NewsShareButtons';
 import { NewsCard } from '@/components/noticias/NewsCard';
@@ -116,7 +115,6 @@ export default async function CathedralNewsDetailPage({ params }: NewsDetailPage
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col justify-between selection:bg-[#FFA82A] selection:text-[#2D1A16] overflow-x-hidden">
       {/* 1. Marquee Litúrgico Fino no Topo */}
-      <MarqueeAvisos />
 
       {/* 2. Top Bar Translúcido de Navegação */}
       <header className="sticky top-0 z-30 bg-[var(--dash-surface)]/90 backdrop-blur-md border-b border-[var(--dash-border)]">

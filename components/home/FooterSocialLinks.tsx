@@ -59,12 +59,8 @@ function safeHttpUrl(raw?: string): string | null {
   return null;
 }
 
-export function FooterSocialLinks({
-  accentColor = '#FFCC36',
-  borderColor = '#C8A463',
-}: FooterSocialLinksProps) {
+export function useActiveSocialLinks() {
   const social = useSocialLinks();
-
   const rawItems: { key: SocialNetworkKey; label: string; url: string }[] = [
     { key: 'instagram', label: 'Instagram', url: safeHttpUrl(social.instagram) || '' },
     { key: 'youtube', label: 'YouTube', url: safeHttpUrl(social.youtube) || '' },
@@ -72,38 +68,64 @@ export function FooterSocialLinks({
     { key: 'tiktok', label: 'TikTok', url: safeHttpUrl(social.tiktok) || '' },
     { key: 'whatsapp', label: 'WhatsApp', url: safeHttpUrl(social.whatsapp) || '' },
   ];
-  const items = rawItems.filter((item) => Boolean(item.url));
+  return rawItems.filter((item) => Boolean(item.url));
+}
+
+export function ParishSocialButtons({
+  compact = false,
+  accentColor = '#FFCC36',
+  borderColor = '#C8A463',
+}: {
+  compact?: boolean;
+  accentColor?: string;
+  borderColor?: string;
+}) {
+  const items = useActiveSocialLinks();
+  if (items.length === 0) return null;
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {items.map((item) => (
+        <a
+          key={item.key}
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={item.label}
+          title={item.label}
+          style={{
+            borderColor: borderColor.startsWith('#') ? `${borderColor}45` : borderColor,
+            color: accentColor,
+          }}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-xl border bg-[var(--dash-surface)]/5 hover:bg-[var(--dash-surface)]/15 text-xs font-semibold transition-all min-h-[44px] ${
+            compact ? 'min-w-[44px] px-2.5' : 'px-3.5 py-2'
+          }`}
+        >
+          <SocialIcon network={item.key} />
+          {!compact && <span>{item.label}</span>}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export function FooterSocialLinks({
+  accentColor = '#FFCC36',
+  borderColor = '#C8A463',
+}: FooterSocialLinksProps) {
+  const items = useActiveSocialLinks();
 
   if (items.length === 0) return null;
 
   return (
     <div className="pt-2 space-y-2">
       <span
-        className="block text-[10px] font-bold uppercase tracking-[0.12em]"
+        className="block text-xs font-bold uppercase tracking-[0.12em]"
         style={{ color: accentColor }}
       >
         Redes Sociais Oficiais
       </span>
-      <div className="flex flex-wrap items-center gap-2">
-        {items.map((item) => (
-          <a
-            key={item.key}
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={item.label}
-            title={item.label}
-            style={{
-              borderColor: `${borderColor}45`,
-              color: accentColor,
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border bg-[var(--dash-surface)]/5 hover:bg-[var(--dash-surface)]/15 text-xs font-semibold transition-all min-h-[40px]"
-          >
-            <SocialIcon network={item.key} />
-            <span>{item.label}</span>
-          </a>
-        ))}
-      </div>
+      <ParishSocialButtons accentColor={accentColor} borderColor={borderColor} />
     </div>
   );
 }

@@ -12,7 +12,6 @@ import {
 import { createPublicClient } from '@/utils/supabase/server';
 import { ParishSpecialEvent } from '@/types';
 import { FALLBACK_SPECIAL_EVENTS, formatEventDateRange, getEventTheme } from '@/lib/events';
-import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { CathedralHeader } from '@/components/layout/CathedralHeader';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
 
@@ -59,7 +58,6 @@ export default async function ProgramacoesIndexPage() {
 
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col justify-between overflow-x-hidden selection:bg-[#FFA82A] selection:text-[#2D1A16]">
-      <MarqueeAvisos />
 
       <CathedralHeader
         parishName={parish.name}

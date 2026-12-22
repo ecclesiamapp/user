@@ -20,6 +20,7 @@ import {
 import { createClient } from '@/utils/supabase/server';
 import { Card, Badge, Button } from '@/components/ui';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { FooterSocialLinks } from '@/components/home/FooterSocialLinks';
 import { Clergy, Parish } from '@/types';
 
 export default async function SecretariaInstitucionalPage() {
@@ -372,6 +373,10 @@ export default async function SecretariaInstitucionalPage() {
                     </a>
                   </div>
                 ))}
+              </div>
+
+              <div className="pt-2 border-t border-[var(--dash-border)]">
+                <FooterSocialLinks accentColor="var(--primary)" borderColor="var(--dash-border)" />
               </div>
             </Card>
           </div>

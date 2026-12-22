@@ -503,7 +503,7 @@ export function MassIntentionBooking({ parish, communities }: MassIntentionBooki
 
             <div>
               <label htmlFor="contact_email" className="block text-xs font-semibold text-[var(--dash-text-primary)] mb-1.5">
-                E-mail <span className="text-[var(--dash-text-muted)] font-normal">(Opcional)</span>
+                E-mail <span className="text-[var(--primary)] font-medium">(Recomendado para receber o protocolo)</span>
               </label>
               <Input
                 id="contact_email"

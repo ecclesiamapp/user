@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { createPublicClient } from '@/utils/supabase/server';
-import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { LiturgicalScheduleView } from '@/components/horarios/LiturgicalScheduleView';
 import { SpecialEventLiturgicalAlert } from '@/components/horarios/SpecialEventLiturgicalAlert';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
@@ -73,7 +72,6 @@ export default async function AgendaLiturgicaPage() {
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col justify-between">
       {/* 1. Marquee Litúrgico Fino no Topo */}
-      <MarqueeAvisos />
 
       {/* 2. Top Header Limpo */}
       <header className="sticky top-0 z-30 bg-[var(--dash-surface)]/90 backdrop-blur-md border-b border-[var(--dash-border)]">

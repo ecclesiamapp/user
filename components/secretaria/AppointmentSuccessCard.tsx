@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   CheckCircle2, 
   Calendar, 
@@ -10,7 +10,9 @@ import {
   MapPin, 
   Share2, 
   RotateCcw,
-  MessageCircle
+  MessageCircle,
+  Copy,
+  Check
 } from 'lucide-react';
 import { Button, Card, Badge } from '@/components/ui';
 
@@ -43,7 +45,14 @@ export function AppointmentSuccessCard({
   parishAddress,
   onNewBooking,
 }: AppointmentSuccessCardProps) {
+  const [copiedProtocol, setCopiedProtocol] = useState(false);
   const cleanPhone = whatsappSecretaryNumber.replace(/\D/g, '') || '552721025010';
+
+  const handleCopyProtocol = () => {
+    navigator.clipboard.writeText(protocol);
+    setCopiedProtocol(true);
+    setTimeout(() => setCopiedProtocol(false), 2500);
+  };
   
   const whatsappMessage = encodeURIComponent(
     `Paz e Bem! Acabei de solicitar um agendamento pastoral pelo portal da paróquia.\n\n` +
@@ -77,12 +86,31 @@ export function AppointmentSuccessCard({
       </div>
 
       {/* Box do Protocolo */}
-      <div className="p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] text-center space-y-1">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--dash-text-muted)]">
+      <div className="p-4 rounded-xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] text-center space-y-2">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--dash-text-muted)] block">
           Número de Protocolo
         </span>
         <div className="font-mono text-xl sm:text-2xl font-black text-[var(--primary)] tracking-wider">
           {protocol}
+        </div>
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={handleCopyProtocol}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--dash-surface)] hover:bg-[var(--dash-surface-hover)] border border-[var(--dash-border)] text-xs font-semibold text-[var(--dash-text-primary)] transition-colors min-h-[44px] cursor-pointer"
+          >
+            {copiedProtocol ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <span className="text-emerald-600 dark:text-emerald-400">Protocolo copiado!</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5 text-[var(--primary)]" />
+                <span>Copiar Protocolo</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 

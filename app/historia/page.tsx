@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Church, Heart, Calendar, Landmark, Crown, Users } from 'lucide-react';
 import { createPublicClient } from '@/utils/supabase/server';
-import { MarqueeAvisos } from '@/components/layout/MarqueeAvisos';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { CathedralHeroMedal } from '@/components/brand/BrandContext';
@@ -163,7 +162,6 @@ export default async function CathedralHistoryPage() {
   return (
     <div className="min-h-screen bg-[var(--dash-bg)] text-[var(--dash-text-primary)] flex flex-col justify-between selection:bg-[#FFA82A] selection:text-[#2D1A16] overflow-x-hidden">
       {/* 1. Marquee Litúrgico Fino no Topo */}
-      <MarqueeAvisos />
 
       {/* 2. Top Bar Translúcido de Navegação */}
       <header className="sticky top-0 z-30 bg-[var(--dash-surface)]/90 backdrop-blur-md border-b border-[var(--dash-border)]">

@@ -52,6 +52,13 @@ export function MassIntentionSuccessCard({
   intention,
 }: MassIntentionSuccessCardProps) {
   const [copiedPix, setCopiedPix] = useState(false);
+  const [copiedProtocol, setCopiedProtocol] = useState(false);
+
+  const handleCopyProtocol = () => {
+    navigator.clipboard.writeText(protocol);
+    setCopiedProtocol(true);
+    setTimeout(() => setCopiedProtocol(false), 2500);
+  };
 
   // Normalização caso venha através do objeto legado `intention`
   const resolvedDate = celebrationDate || intention?.celebration_date || '';
@@ -131,11 +138,28 @@ export function MassIntentionSuccessCard({
       </div>
 
       {/* Protocolo Unificado */}
-      <div className="inline-block px-5 py-2.5 rounded-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)] shadow-xs">
+      <div className="inline-flex flex-col items-center gap-2 px-5 py-3 rounded-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)] shadow-xs">
         <span className="text-xs font-semibold text-[var(--dash-text-muted)] block uppercase tracking-wider">
           Número do Protocolo
         </span>
         <span className="font-mono text-lg font-bold text-[var(--primary)]">{protocol}</span>
+        <button
+          type="button"
+          onClick={handleCopyProtocol}
+          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--dash-surface-secondary)] hover:bg-[var(--dash-surface-hover)] border border-[var(--dash-border)] text-xs font-semibold text-[var(--dash-text-primary)] transition-colors min-h-[44px] cursor-pointer"
+        >
+          {copiedProtocol ? (
+            <>
+              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <span className="text-emerald-600 dark:text-emerald-400">Protocolo copiado!</span>
+            </>
+          ) : (
+            <>
+              <Copy className="w-3.5 h-3.5 text-[var(--primary)]" />
+              <span>Copiar Protocolo</span>
+            </>
+          )}
+        </button>
       </div>
 
       {/* Resumo da Celebração e Intenções */}

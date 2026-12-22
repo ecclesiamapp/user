@@ -23,6 +23,7 @@ import { ResolvedEventTheme } from '@/lib/events';
 import { isPhaseActive } from '@/lib/release-config';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { ParishEmblem } from '@/components/brand/BrandContext';
+import { ParishSocialButtons } from '@/components/home/FooterSocialLinks';
 
 interface CathedralMobileDrawerProps {
   isOpen: boolean;
@@ -231,7 +232,11 @@ export function CathedralMobileDrawer({
         </div>
 
         {/* Rodapé do Drawer */}
-        <div style={{ borderColor: borderCol }} className="pt-4 border-t space-y-2.5">
+        <div style={{ borderColor: borderCol }} className="pt-4 border-t space-y-3">
+          <div className="flex justify-center">
+            <ParishSocialButtons compact accentColor={accentCol} borderColor={goldMuted} />
+          </div>
+
           {isLive && (
             <button
               onClick={() => {
