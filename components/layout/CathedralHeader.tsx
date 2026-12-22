@@ -405,17 +405,20 @@ export function CathedralHeader({
               <span>Comunidades</span>
             </Link>
 
-            {/* ITEM DESTAQUE: Meu Espaço (Liberado na Fase 2 - Janeiro 2027) */}
-            {isPhaseActive(2) && (
-              <Link
-                href="/meu-espaco"
-                onClick={closeAllMenus}
-                className="whitespace-nowrap hover:text-[var(--hdr-accent)] hover:bg-[var(--dash-surface)]/5 transition-all py-1 px-1.5 xl:py-2 xl:px-2.5 rounded-lg flex items-center gap-1 text-[var(--brand-gold-500)] text-[11px] xl:text-xs font-bold"
-              >
-                <User className="w-3 h-3 xl:w-3.5 xl:h-3.5 shrink-0" />
-                <span>Meu Espaço</span>
-              </Link>
-            )}
+            {/* ITEM DESTAQUE: Meu Espaço Paroquial */}
+            <Link
+              href="/meu-espaco"
+              onClick={closeAllMenus}
+              style={{
+                borderColor: 'var(--hdr-emblem-border)',
+                color: 'var(--hdr-accent)',
+                backgroundColor: 'var(--hdr-admin-bg)',
+              }}
+              className="whitespace-nowrap border hover:brightness-115 transition-all py-1.5 px-3 rounded-xl flex items-center gap-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wider min-h-[38px] shadow-sm"
+            >
+              <User className="w-3.5 h-3.5 shrink-0" />
+              <span>Meu Espaço</span>
+            </Link>
           </nav>
 
           {/* 3. Ações à Direita (Alinhadas rigorosamente à margem direita dos 1240px) */}

@@ -165,6 +165,37 @@ export function CathedralMobileDrawer({
             </div>
           </div>
 
+          {/* Destaque Principal: Meu Espaço Paroquial */}
+          <Link
+            href="/meu-espaco"
+            onClick={onClose}
+            style={{
+              backgroundColor: `${accentCol}18`,
+              borderColor: `${accentCol}66`,
+            }}
+            className="flex items-center justify-between gap-3 p-3.5 rounded-2xl border shadow-sm hover:brightness-110 transition-all min-h-[52px]"
+          >
+            <div className="flex items-center gap-3">
+              <div
+                style={{ backgroundColor: `${accentCol}25`, color: accentCol }}
+                className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+              >
+                <User className="w-4 h-4" />
+              </div>
+              <div>
+                <span style={{ color: accentCol }} className="block text-sm font-bold leading-tight">
+                  Meu Espaço Paroquial
+                </span>
+                <span className="block text-xs text-[#CBD5E1] mt-0.5">
+                  Meus agendamentos e intenções
+                </span>
+              </div>
+            </div>
+            <span style={{ color: accentCol }} className="text-sm font-bold shrink-0">
+              ➔
+            </span>
+          </Link>
+
           {/* Links de Navegação */}
           <div className="space-y-5">
             <div>
@@ -173,9 +204,6 @@ export function CathedralMobileDrawer({
               </span>
               <ul className="space-y-1">
                 {[
-                  ...(isPhaseActive(2)
-                    ? [{ href: '/meu-espaco', icon: User, label: 'Meu Espaço Paroquial' }]
-                    : []),
                   { href: '/agenda-liturgica', icon: Calendar, label: 'Agenda Litúrgica' },
                   { href: '/folhetos', icon: FileText, label: 'Folhetos das Santas Missas' },
                   { href: '/comunidades', icon: Church, label: '12 Comunidades (CEBs)' },
