@@ -89,11 +89,23 @@ export function AppointmentsManagerTab() {
       if (error) {
         alert('Erro ao atualizar status: ' + error.message);
       } else {
+        const targetApp = appointments.find((app) => app.id === id);
         setAppointments((prev) =>
           prev.map((app) =>
             app.id === id ? { ...app, ...updatePayload, status: newStatus } : app
           )
         );
+        if (newStatus === 'cancelado' || newStatus === 'confirmado') {
+          fetch('/api/admin/secretaria/google-calendar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              parishId: targetApp?.parish_id,
+              appointmentId: id,
+              status: newStatus,
+            }),
+          }).catch(() => undefined);
+        }
       }
     } catch (err) {
       console.error('Erro:', err);

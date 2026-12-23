@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Calendar, FileText, Users, Clock, ShieldCheck, Sparkles, BookOpen } from 'lucide-react';
 import { AppointmentsManagerTab } from '@/components/admin/secretaria/AppointmentsManagerTab';
 import { SacramentsManagerTab } from '@/components/admin/secretaria/SacramentsManagerTab';
@@ -12,6 +12,20 @@ type AdminTab = 'agendamentos' | 'intencoes' | 'certidoes' | 'inscricoes' | 'cle
 
 export default function AdminSecretariaPage() {
   const [activeTab, setActiveTab] = useState<AdminTab>('agendamentos');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab');
+    if (
+      tab === 'agendamentos' ||
+      tab === 'intencoes' ||
+      tab === 'certidoes' ||
+      tab === 'inscricoes' ||
+      tab === 'clero'
+    ) {
+      setActiveTab(tab);
+    }
+  }, []);
 
   return (
     <div className="space-y-6">

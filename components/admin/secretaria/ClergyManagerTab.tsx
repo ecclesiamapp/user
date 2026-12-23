@@ -20,6 +20,10 @@ import { Button, Card, Badge } from '@/components/ui';
 import { ParishImage } from '@/components/ui/ParishImage';
 import { useAdminCommunity } from '@/components/admin/context/AdminCommunityContext';
 import { ClergyFormModal } from './ClergyFormModal';
+import {
+  ClergyGoogleCalendarModal,
+  type ClergyGcalConnection,
+} from './ClergyGoogleCalendarModal';
 
 export function ClergyManagerTab() {
   const { activeParish } = useAdminCommunity();
@@ -30,6 +34,9 @@ export function ClergyManagerTab() {
   const [filterStatus, setFilterStatus] = useState<'all' | 'active' | 'inactive'>('all');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingPriest, setEditingPriest] = useState<Clergy | null>(null);
+  const [gcalConnections, setGcalConnections] = useState<Record<string, ClergyGcalConnection>>({});
+  const [gcalConfigured, setGcalConfigured] = useState(true);
+  const [gcalModalPriest, setGcalModalPriest] = useState<Clergy | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
@@ -59,9 +66,32 @@ export function ClergyManagerTab() {
     }
   }, [supabase, parishId]);
 
+  const loadGcalConnections = useCallback(async () => {
+    try {
+      const res = await fetch(
+        `/api/admin/secretaria/google-calendar?parishId=${encodeURIComponent(parishId)}`,
+        { cache: 'no-store' }
+      );
+      if (!res.ok) return;
+      const json = (await res.json()) as {
+        connections?: ClergyGcalConnection[];
+        configured?: boolean;
+      };
+      setGcalConfigured(json.configured !== false);
+      const map: Record<string, ClergyGcalConnection> = {};
+      for (const conn of json.connections || []) {
+        map[conn.clergy_id] = conn;
+      }
+      setGcalConnections(map);
+    } catch {
+      // Silencioso caso tabela ainda não tenha sido migrada
+    }
+  }, [parishId]);
+
   useEffect(() => {
     loadClergy();
-  }, [loadClergy]);
+    loadGcalConnections();
+  }, [loadClergy, loadGcalConnections]);
 
   const handleToggleActive = async (priest: Clergy) => {
     setBusyId(priest.id);
@@ -293,6 +323,46 @@ export function ClergyManagerTab() {
                     </div>
                   )}
                 </div>
+
+                {/* Integração Google Calendar (1-clique) */}
+                {(() => {
+                  const conn = gcalConnections[priest.id];
+                  if (conn) {
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => setGcalModalPriest(priest)}
+                        className="w-full px-3 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center justify-between gap-2 cursor-pointer transition-colors"
+                      >
+                        <span className="flex items-center gap-1.5 truncate">
+                          <Calendar className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">
+                            {conn.sync_enabled ? 'Google Agenda Ativa' : 'Google Agenda Pausada'}
+                          </span>
+                        </span>
+                        <span className="text-[10px] underline shrink-0">Gerenciar</span>
+                      </button>
+                    );
+                  }
+                  if (!gcalConfigured) {
+                    return (
+                      <span className="block text-[11px] text-[var(--dash-text-muted)]">
+                        Google Agenda: configure GOOGLE_CLIENT_ID na Vercel
+                      </span>
+                    );
+                  }
+                  return (
+                    <a
+                      href={`/api/auth/google-calendar/connect?parishId=${encodeURIComponent(
+                        parishId
+                      )}&clergyId=${encodeURIComponent(priest.id)}`}
+                      className="w-full px-3 py-2 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] hover:border-[#8B1E22]/40 text-[var(--dash-text-primary)] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <Calendar className="w-3.5 h-3.5 text-[#8B1E22] dark:text-[#FFA82A]" />
+                      <span>Conectar Google Agenda</span>
+                    </a>
+                  );
+                })()}
               </div>
 
               <div className="pt-3 border-t border-[var(--dash-border)] flex items-center justify-between gap-2">
@@ -343,6 +413,18 @@ export function ClergyManagerTab() {
         onSaved={(msg) => {
           showFeedback(msg);
           loadClergy();
+        }}
+      />
+
+      <ClergyGoogleCalendarModal
+        isOpen={Boolean(gcalModalPriest)}
+        onClose={() => setGcalModalPriest(null)}
+        parishId={parishId}
+        priest={gcalModalPriest}
+        connection={gcalModalPriest ? gcalConnections[gcalModalPriest.id] || null : null}
+        onUpdated={(msg, type) => {
+          showFeedback(msg, type);
+          void loadGcalConnections();
         }}
       />
     </div>

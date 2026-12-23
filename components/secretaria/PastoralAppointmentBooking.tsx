@@ -244,26 +244,26 @@ export function PastoralAppointmentBooking({
     }
   }, [availableDates, selectedDate]);
 
-  // Buscar slots ocupados ao mudar data ou sacerdote
+  // Buscar slots ocupados (Banco + Google Calendar FreeBusy) ao mudar data ou sacerdote
   useEffect(() => {
     async function fetchBookedSlots() {
       if (!selectedDate) return;
       setLoadingSlots(true);
       try {
-        let query = supabase
-          .from('pastoral_appointments')
-          .select('appointment_time')
-          .eq('parish_id', parish.id)
-          .eq('appointment_date', selectedDate)
-          .in('status', ['pendente', 'confirmado']);
-
+        const params = new URLSearchParams({
+          parishId: parish.id,
+          date: selectedDate,
+        });
         if (selectedClergyId) {
-          query = query.eq('clergy_id', selectedClergyId);
+          params.set('clergyId', selectedClergyId);
         }
 
-        const { data, error } = await query;
-        if (!error && data) {
-          setBookedTimes(data.map((item: { appointment_time: string }) => item.appointment_time));
+        const res = await fetch(`/api/secretaria/appointments/availability?${params.toString()}`, {
+          cache: 'no-store',
+        });
+        if (res.ok) {
+          const json = (await res.json()) as { bookedTimes?: string[] };
+          setBookedTimes(Array.isArray(json.bookedTimes) ? json.bookedTimes : []);
         } else {
           setBookedTimes([]);
         }

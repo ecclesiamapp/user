@@ -11,6 +11,7 @@ import {
 } from '@/lib/security/rateLimit';
 import { dispatchTransactionalNotification } from '@/lib/notifications/dispatchNotification';
 import { getBrasiliaYear } from '@/lib/timezone';
+import { createGoogleCalendarEvent } from '@/lib/google-calendar/service';
 
 export const dynamic = 'force-dynamic';
 
@@ -130,14 +131,19 @@ export async function POST(req: NextRequest) {
             : `[Protocolo: ${generatedProtocol}]`,
         };
 
-        let { error } = await supabase
+        let { data: insertedRow, error } = await supabase
           .from('pastoral_appointments')
-          .insert({ ...basePayload, idempotency_key: idempotencyKey });
+          .insert({ ...basePayload, idempotency_key: idempotencyKey })
+          .select('id')
+          .single();
 
         if (isMissingColumnError(error)) {
           const retry = await supabase
             .from('pastoral_appointments')
-            .insert(basePayload);
+            .insert(basePayload)
+            .select('id')
+            .single();
+          insertedRow = retry.data;
           error = retry.error;
         }
 
@@ -159,6 +165,29 @@ export async function POST(req: NextRequest) {
             return { protocol: existingProtocol, dbDeduplicated: true };
           }
           throw error;
+        }
+
+        // [Google Calendar] Cria evento na agenda do sacerdote conectado (não bloqueante)
+        if (body.clergy_id && insertedRow?.id) {
+          try {
+            const googleEventId = await createGoogleCalendarEvent({
+              parishId,
+              clergyId: body.clergy_id,
+              summary: `${body.appointment_type_label || 'Atendimento Pastoral'}: ${parishionerName}`,
+              description: `Protocolo: ${generatedProtocol}\nTelefone: ${parishionerPhone}\n${body.notes?.trim() || ''}`,
+              dateStr: appointmentDate,
+              timeStr: appointmentTime,
+              durationMinutes: basePayload.duration_minutes,
+            });
+            if (googleEventId) {
+              await supabase
+                .from('pastoral_appointments')
+                .update({ google_event_id: googleEventId })
+                .eq('id', insertedRow.id);
+            }
+          } catch (gcalErr) {
+            console.warn('[api/secretaria/appointments] Alerta silencioso Google Calendar:', gcalErr);
+          }
         }
 
         // [HARDENED] SEC-001: Disparo direto server-side sem chamar /api/notifications via HTTP

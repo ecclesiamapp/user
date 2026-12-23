@@ -12,6 +12,7 @@ import {
   Activity,
   Palette,
   ArrowLeft,
+  Database,
 } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import {
@@ -32,10 +33,11 @@ import {
   ProvisionParishInput,
   CredentialsSupportTab,
   SecurityAuditTab,
+  BackupsTab,
 } from '@/components/admin/superadmin';
 import { BrandStudioPanel } from '@/components/admin/brand';
 
-type SuperadminTab = 'parishes' | 'credentials' | 'security';
+type SuperadminTab = 'parishes' | 'credentials' | 'security' | 'backups';
 
 export default function SuperadminHubPage() {
   const supabase = createClient();
@@ -395,6 +397,12 @@ export default function SuperadminHubPage() {
               icon: ShieldCheck,
               count: auditLogs.length,
             },
+            {
+              key: 'backups' as SuperadminTab,
+              label: 'Backups & Snapshots',
+              icon: Database,
+              count: 33,
+            },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.key;
@@ -497,6 +505,10 @@ export default function SuperadminHubPage() {
             parishes={parishes}
             onRefresh={fetchSuperadminData}
           />
+        )}
+
+        {activeTab === 'backups' && (
+          <BackupsTab onFeedback={showToast} />
         )}
 
         <ProvisionParishModal
