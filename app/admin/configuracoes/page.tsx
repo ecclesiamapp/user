@@ -13,6 +13,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { SocialIcon } from '@/components/home/FooterSocialLinks';
+import { ParishBackupCard } from '@/components/admin/configuracoes/ParishBackupCard';
 import { createClient } from '@/utils/supabase/client';
 import {
   CATEDRAL_PARISH_ID,
@@ -380,6 +381,9 @@ export default function ConfiguracoesAdminPage() {
           </div>
         </div>
       </div>
+
+      {/* Backup Dedicado Multi-Tenant da Paróquia (visível apenas para Pároco e Superadmin) */}
+      <ParishBackupCard />
     </div>
   );
 }
