@@ -287,6 +287,14 @@
 - [x] **TASK-95:** Implementar **transições e animações sutis no site** priorizando hiper-desempenho em aparelhos de entrada (CSS nativo GPU-accelerated, `prefers-reduced-motion` e zero impacto no LCP). *(~35 a 45 min)*
 - [x] **TASK-96:** Auditar **terminologias incorretas** em todo o portal e painel (varredura de *Culto*, *Comunidade*, *Matriz*, *Altar/Púlpito* e termos canônicos via `canonical_terminology_auditor`). *(~20 a 30 min)*
 
+---
+
+## 📋 FASE 22: Credenciais OAuth & Ativação Cloud (Google Calendar + Cron)
+* **Objetivo:** Configurar as credenciais OAuth 2.0 no Google Cloud Console (`console.cloud.google.com`) e cadastrar as variáveis de ambiente na Vercel/local para ativar o Google Calendar bidirecional e o Cron diário de backup.
+
+### Tarefas Técnicas & Entregas:
+- [ ] **TASK-97:** Configurar projeto e **ID do cliente OAuth 2.0** no `console.cloud.google.com` (Google Calendar API + URIs de redirecionamento) e salvar `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALENDAR_TOKEN_SECRET` e `CRON_SECRET` na Vercel e `.env.local`. *(~15 a 20 min)*
+
 
 
 
