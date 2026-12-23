@@ -11,20 +11,41 @@ export function PwaServiceWorkerRegister() {
       return;
     }
 
+    let registration: ServiceWorkerRegistration | undefined;
+
+    const checkForUpdates = () => {
+      if (registration) {
+        registration.update().catch(() => undefined);
+      }
+    };
+
     const registerSw = async () => {
       try {
-        await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+        registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+        checkForUpdates();
       } catch {
         // Modo privado ou políticas de rede restritas não devem interromper a navegação
       }
     };
 
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        checkForUpdates();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     if (document.readyState === 'complete') {
       void registerSw();
     } else {
       window.addEventListener('load', registerSw, { once: true });
-      return () => window.removeEventListener('load', registerSw);
     }
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('load', registerSw);
+    };
   }, []);
 
   return null;

@@ -5,7 +5,7 @@
  * Bloqueia expressamente rotas administrativas, autenticação, Área do Fiel (/meu-espaco) e mutações.
  */
 
-const CACHE_VERSION = 'ecclesiam-public-v5';
+const CACHE_VERSION = 'ecclesiam-public-v6';
 
 const PRECACHE_ASSETS = [
   '/manifest.webmanifest',
@@ -28,7 +28,9 @@ const BLOCKED_PATH_PREFIXES = [
 
 const ALLOWED_PUBLIC_PAGE_PREFIXES = [
   '/agenda-liturgica',
+  '/avisos',
   '/comunidades',
+  '/folhetos',
   '/historia',
   '/horarios',
   '/noticias',
@@ -137,6 +139,77 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function isNavigationRequest(request) {
+  if (request.mode === 'navigate') return true;
+  const accept = (request.headers && request.headers.get('accept')) || '';
+  return accept.includes('text/html');
+}
+
+function offlineFallbackResponse() {
+  return new Response('Sem conexão com a internet no momento.', {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}
+
+async function networkFirstNavigation(request) {
+  const cache = await caches.open(CACHE_VERSION);
+  try {
+    const networkResponse = await fetch(request);
+    if (isResponseCacheable(networkResponse)) {
+      cache.put(request, networkResponse.clone()).catch(() => undefined);
+    }
+    return networkResponse;
+  } catch {
+    const cachedResponse = await cache.match(request);
+    if (cachedResponse) return cachedResponse;
+
+    const homeFallback = await cache.match('/');
+    if (homeFallback) return homeFallback;
+
+    return offlineFallbackResponse();
+  }
+}
+
+async function cacheFirstStatic(request) {
+  const cache = await caches.open(CACHE_VERSION);
+  const cachedResponse = await cache.match(request);
+  if (cachedResponse) return cachedResponse;
+
+  try {
+    const networkResponse = await fetch(request);
+    if (isResponseCacheable(networkResponse)) {
+      cache.put(request, networkResponse.clone()).catch(() => undefined);
+    }
+    return networkResponse;
+  } catch {
+    return offlineFallbackResponse();
+  }
+}
+
+async function staleWhileRevalidateAsset(event, request) {
+  const cache = await caches.open(CACHE_VERSION);
+  const cachedResponse = await cache.match(request);
+
+  const networkPromise = fetch(request)
+    .then((networkResponse) => {
+      if (isResponseCacheable(networkResponse)) {
+        cache.put(request, networkResponse.clone()).catch(() => undefined);
+      }
+      return networkResponse;
+    })
+    .catch(() => null);
+
+  if (cachedResponse) {
+    event.waitUntil(networkPromise);
+    return cachedResponse;
+  }
+
+  const freshResponse = await networkPromise;
+  return freshResponse || offlineFallbackResponse();
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   let url;
@@ -151,41 +224,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Estratégia stale-while-revalidate: entrega rápido do cache e revalida em segundo plano
-  event.respondWith(
-    caches.open(CACHE_VERSION).then(async (cache) => {
-      const cachedResponse = await cache.match(request);
+  // 1. Navegações HTML sempre usam Network-First para evitar versão desatualizada no mobile
+  if (isNavigationRequest(request)) {
+    event.respondWith(networkFirstNavigation(request));
+    return;
+  }
 
-      const networkPromise = fetch(request)
-        .then((networkResponse) => {
-          if (isResponseCacheable(networkResponse)) {
-            cache.put(request, networkResponse.clone()).catch(() => undefined);
-          }
-          return networkResponse;
-        })
-        .catch(() => null);
+  // 2. Chunks estáticos com hash imutável usam Cache-First
+  if (url.pathname.startsWith('/_next/static/')) {
+    event.respondWith(cacheFirstStatic(request));
+    return;
+  }
 
-      if (cachedResponse) {
-        event.waitUntil(networkPromise);
-        return cachedResponse;
-      }
-
-      const freshResponse = await networkPromise;
-      if (freshResponse) {
-        return freshResponse;
-      }
-
-      // Fallback amigável caso navegue offline para página pública ainda não cacheada
-      if (request.mode === 'navigate') {
-        const homeFallback = await cache.match('/');
-        if (homeFallback) return homeFallback;
-      }
-
-      return new Response('Sem conexão com a internet no momento.', {
-        status: 503,
-        statusText: 'Service Unavailable',
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-      });
-    })
-  );
+  // 3. Mídias públicas, PDFs e API pública de liturgia usam Stale-While-Revalidate
+  event.respondWith(staleWhileRevalidateAsset(event, request));
 });

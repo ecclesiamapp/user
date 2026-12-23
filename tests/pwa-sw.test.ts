@@ -72,9 +72,10 @@ function loadServiceWorkerHarness() {
     },
     dispatchFetch(
       url: string,
-      method = 'GET'
+      method = 'GET',
+      headers?: Record<string, string>
     ): { respondedWith: Promise<Response> | null; waitPromises: Promise<unknown>[] } {
-      const req = new Request(url, { method });
+      const req = new Request(url, { method, headers });
       let respondedWith: Promise<Response> | null = null;
       const waitPromises: Promise<unknown>[] = [];
       const event = {
@@ -116,13 +117,15 @@ test('sw.js bloqueia /admin, /login, /meu-espaco, /api/admin e métodos != GET (
   assert.equal(postAttempt.respondedWith, null);
 });
 
-test('sw.js aplica stale-while-revalidate em rotas públicas e ignora respostas no-store/set-cookie (TASK-57)', async () => {
+test('sw.js aplica Network-First em HTML, SWR em mídias/liturgia e ignora no-store (TASK-57)', async () => {
   const sw = loadServiceWorkerHarness();
 
   const publicUrls = [
     'https://catedraldecolatina.org.br/',
     'https://catedraldecolatina.org.br/agenda-liturgica',
+    'https://catedraldecolatina.org.br/avisos',
     'https://catedraldecolatina.org.br/comunidades/matriz',
+    'https://catedraldecolatina.org.br/folhetos',
     'https://catedraldecolatina.org.br/historia',
     'https://catedraldecolatina.org.br/api/liturgia',
     'https://catedraldecolatina.org.br/images/pastores/pe-irineu-claudino-sales.webp',
@@ -136,9 +139,34 @@ test('sw.js aplica stale-while-revalidate em rotas públicas e ignora respostas 
     assert.equal(res.status, 200);
   }
 
-  // Segunda leitura da Home deve responder imediatamente do cache e disparar revalidação
+  // Navegação HTML (Accept: text/html) usa Network-First: busca da rede e cai para cache apenas offline
+  sw.setResponseFactory(
+    () => new Response('versao-nova', { status: 200, headers: { 'Content-Type': 'text/html' } })
+  );
+  const navOnline = sw.dispatchFetch('https://catedraldecolatina.org.br/', 'GET', {
+    Accept: 'text/html',
+  });
+  assert.ok(navOnline.respondedWith);
+  const navOnlineRes = await navOnline.respondedWith;
+  assert.equal(await navOnlineRes.text(), 'versao-nova');
+
+  sw.setResponseFactory(() => {
+    throw new Error('offline');
+  });
+  const navOffline = sw.dispatchFetch('https://catedraldecolatina.org.br/', 'GET', {
+    Accept: 'text/html',
+  });
+  assert.ok(navOffline.respondedWith);
+  const navOfflineRes = await navOffline.respondedWith;
+  assert.equal(navOfflineRes.status, 200);
+  assert.equal(await navOfflineRes.text(), 'versao-nova');
+
+  // Restaurar factory para testar Stale-While-Revalidate em mídias/APIs
+  sw.setResponseFactory(
+    () => new Response('ok', { status: 200, headers: { 'Content-Type': 'application/json' } })
+  );
   const beforeCalls = sw.getFetchCalls();
-  const secondHit = sw.dispatchFetch('https://catedraldecolatina.org.br/', 'GET');
+  const secondHit = sw.dispatchFetch('https://catedraldecolatina.org.br/api/liturgia', 'GET');
   assert.ok(secondHit.respondedWith);
   const cachedRes = await secondHit.respondedWith;
   assert.equal(cachedRes.status, 200);
@@ -155,6 +183,6 @@ test('sw.js aplica stale-while-revalidate em rotas públicas e ignora respostas 
   );
   const noStoreAttempt = sw.dispatchFetch('https://catedraldecolatina.org.br/noticias', 'GET');
   await noStoreAttempt.respondedWith;
-  const cacheEntries = sw.cacheMap.get('ecclesiam-public-v5');
+  const cacheEntries = sw.cacheMap.get('ecclesiam-public-v6');
   assert.equal(cacheEntries?.has('https://catedraldecolatina.org.br/noticias'), false);
 });
