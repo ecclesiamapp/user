@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Printer, ArrowLeft, Palette, Info } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { PrintPosterA4 } from '@/components/pwa/print/PrintPosterA4';
 import { PrintBenchDisplays } from '@/components/pwa/print/PrintBenchDisplays';
 import { PrintPocketCards } from '@/components/pwa/print/PrintPocketCards';
@@ -77,42 +78,20 @@ export default function ImprimirMateriaisPwaPage() {
 
           {/* Controles: Seletor de Modelos + Ações (Organizado por Grid no Mobile e Linha Única no Desktop) */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
-            {/* Seletor de 3 Modelos */}
-            <div className="grid grid-cols-3 sm:flex items-center bg-[#0F1012] p-1 rounded-xl border border-[#2D1A16] text-xs">
-              <button
-                type="button"
-                onClick={() => setTemplate('cartaz-a4')}
-                className={`py-2 px-2.5 sm:px-3 rounded-lg font-semibold transition-all cursor-pointer text-center truncate min-h-[38px] flex items-center justify-center ${
-                  template === 'cartaz-a4' 
-                    ? 'bg-gradient-to-r from-[#8B1E22] to-[#6E161A] text-white font-bold border border-[#C8A463]/50 shadow-xs' 
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Cartaz A4
-              </button>
-              <button
-                type="button"
-                onClick={() => setTemplate('displays-banco')}
-                className={`py-2 px-2.5 sm:px-3 rounded-lg font-semibold transition-all cursor-pointer text-center truncate min-h-[38px] flex items-center justify-center ${
-                  template === 'displays-banco' 
-                    ? 'bg-gradient-to-r from-[#8B1E22] to-[#6E161A] text-white font-bold border border-[#C8A463]/50 shadow-xs' 
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Bancos (4x)
-              </button>
-              <button
-                type="button"
-                onClick={() => setTemplate('cartoes-bolso')}
-                className={`py-2 px-2.5 sm:px-3 rounded-lg font-semibold transition-all cursor-pointer text-center truncate min-h-[38px] flex items-center justify-center ${
-                  template === 'cartoes-bolso' 
-                    ? 'bg-gradient-to-r from-[#8B1E22] to-[#6E161A] text-white font-bold border border-[#C8A463]/50 shadow-xs' 
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Cartões (6x)
-              </button>
-            </div>
+            {/* Seletor de 3 Modelos com Pílula Deslizante */}
+            <SegmentedControl
+              ariaLabel="Modelo de material para impressão"
+              variant="catedral"
+              value={template}
+              onChange={setTemplate}
+              className="grid grid-cols-3 sm:flex items-center bg-[#0F1012] border-[#2D1A16]"
+              buttonClassName="py-2 px-2.5 sm:px-3 font-semibold min-h-[38px]"
+              options={[
+                { value: 'cartaz-a4', label: 'Cartaz A4' },
+                { value: 'displays-banco', label: 'Bancos (4x)' },
+                { value: 'cartoes-bolso', label: 'Cartões (6x)' },
+              ]}
+            />
 
             {/* Ações: P&B e Imprimir */}
             <div className="flex items-center gap-2">

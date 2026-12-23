@@ -18,6 +18,7 @@ import {
 import { Community } from '@/types';
 import { getCommunitySlug } from '@/lib/communities';
 import { useLiturgicalContext } from '@/components/brand/BrandContext';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 
 interface CommunitiesMapProps {
   communities: Community[];
@@ -90,31 +91,27 @@ export function CommunitiesMap({
           </div>
         </div>
 
-        {/* Alternância de Modo (Vetor Diocesano vs Iframe Dinâmico) */}
-        <div className="flex items-center gap-1 bg-[var(--dash-surface)] p-1 rounded-xl border border-[var(--dash-border)]">
-          <button
-            onClick={() => setMapMode('vector')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[36px] flex items-center gap-1.5 ${
-              mapMode === 'vector'
-                ? 'bg-[#8B1E22] text-white shadow-xs'
-                : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-            }`}
-          >
-            <MapIcon className="w-3.5 h-3.5" />
-            <span>Mapa Diocesano</span>
-          </button>
-          <button
-            onClick={() => setMapMode('satellite')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[36px] flex items-center gap-1.5 ${
-              mapMode === 'satellite'
-                ? 'bg-[#8B1E22] text-white shadow-xs'
-                : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>Navegador GPS</span>
-          </button>
-        </div>
+        {/* Alternância de Modo (Vetor Diocesano vs Iframe Dinâmico) com Pílula Deslizante */}
+        <SegmentedControl
+          ariaLabel="Modo do mapa diocesano"
+          variant="catedral"
+          value={mapMode}
+          onChange={setMapMode}
+          className="flex items-center gap-1 bg-[var(--dash-surface)]"
+          buttonClassName="py-1.5 font-semibold gap-1.5 min-h-[36px]"
+          options={[
+            {
+              value: 'vector',
+              label: 'Mapa Diocesano',
+              icon: <MapIcon className="w-3.5 h-3.5 shrink-0" />,
+            },
+            {
+              value: 'satellite',
+              label: 'Navegador GPS',
+              icon: <Layers className="w-3.5 h-3.5 shrink-0" />,
+            },
+          ]}
+        />
       </div>
 
       {/* Área Central do Mapa */}
