@@ -16,6 +16,7 @@ import {
   Flame
 } from 'lucide-react';
 import { Card, Badge } from '@/components/ui';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import {
   YEAR_END_CATEGORIES,
   YEAR_END_EVENTS,
@@ -115,38 +116,19 @@ export function YearEndLiturgySection() {
           <span>Localização das Celebrações:</span>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-[var(--dash-bg)] p-1 rounded-xl border border-[var(--dash-border)]">
-          <button
-            onClick={() => setFilterHeadquarters('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[36px] ${
-              filterHeadquarters === 'all'
-                ? 'bg-[#8B1E22] text-white shadow-2xs'
-                : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-            }`}
-          >
-            Todas ({YEAR_END_EVENTS.length})
-          </button>
-          <button
-            onClick={() => setFilterHeadquarters('matriz')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[36px] ${
-              filterHeadquarters === 'matriz'
-                ? 'bg-[#8B1E22] text-white shadow-2xs'
-                : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-            }`}
-          >
-            Catedral Diocesana
-          </button>
-          <button
-            onClick={() => setFilterHeadquarters('cebs')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[36px] ${
-              filterHeadquarters === 'cebs'
-                ? 'bg-[#8B1E22] text-white shadow-2xs'
-                : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-            }`}
-          >
-            12 CEBs
-          </button>
-        </div>
+        <SegmentedControl
+          ariaLabel="Filtrar celebrações por localidade"
+          variant="catedral"
+          value={filterHeadquarters}
+          onChange={setFilterHeadquarters}
+          className="flex items-center gap-1.5 bg-[var(--dash-bg)]"
+          buttonClassName="py-1.5 font-semibold min-h-[36px]"
+          options={[
+            { value: 'all', label: `Todas (${YEAR_END_EVENTS.length})` },
+            { value: 'matriz', label: 'Catedral Diocesana' },
+            { value: 'cebs', label: '12 CEBs' },
+          ]}
+        />
       </div>
 
       {/* Grade de Cards de Celebrações de Natal e Fim de Ano */}

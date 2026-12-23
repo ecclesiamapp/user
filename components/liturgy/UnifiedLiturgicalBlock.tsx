@@ -30,11 +30,16 @@ export function UnifiedLiturgicalBlock({ initialSaint }: UnifiedLiturgicalBlockP
           isExpanded={isLiturgyOpen}
         />
 
-        {isLiturgyOpen && (
-          <div id="gaveta-liturgia-diaria" className="w-full">
+        <div
+          id="gaveta-liturgia-diaria"
+          data-open={isLiturgyOpen}
+          aria-hidden={!isLiturgyOpen}
+          className={`accordion-panel w-full ${isLiturgyOpen ? '' : 'pointer-events-none'}`}
+        >
+          <div className="accordion-inner">
             <LiturgicalBanner />
           </div>
-        )}
+        </div>
       </div>
 
       {/* 02. Gaveta do Santo do Dia (recolhida por padrão com apenas o nome do santo) */}

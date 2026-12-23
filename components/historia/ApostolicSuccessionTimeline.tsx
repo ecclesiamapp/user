@@ -151,8 +151,13 @@ export function ApostolicSuccessionTimeline({ initialMilestones }: ApostolicSucc
                 </div>
               </button>
 
-              {isOpen && (
-                <div className="px-4 pb-5 pt-1 sm:px-6 sm:pb-6 space-y-5 border-t border-[var(--dash-border)]/70 relative overflow-hidden">
+              <div
+                data-open={isOpen}
+                aria-hidden={!isOpen}
+                className={`accordion-panel ${isOpen ? '' : 'pointer-events-none'}`}
+              >
+                <div className="accordion-inner">
+                  <div className="px-4 pb-5 pt-1 sm:px-6 sm:pb-6 space-y-5 border-t border-[var(--dash-border)]/70 relative overflow-hidden">
                   {/* Fundo Decorativo Sutil de Cruz */}
                   <div className="absolute top-2 right-4 text-7xl font-serif text-[var(--dash-border)]/20 select-none pointer-events-none">
                     ✝
@@ -214,7 +219,8 @@ export function ApostolicSuccessionTimeline({ initialMilestones }: ApostolicSucc
                     </button>
                   </div>
                 </div>
-              )}
+                </div>
+              </div>
             </div>
           );
         })}

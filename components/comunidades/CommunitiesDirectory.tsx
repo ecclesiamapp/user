@@ -14,6 +14,7 @@ import {
 import { Community, MassSchedule } from '@/types';
 import { CommunityCard } from './CommunityCard';
 import { CommunitiesMap } from './CommunitiesMap';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 
 interface CommunitiesDirectoryProps {
   communities: Community[];
@@ -94,42 +95,33 @@ export function CommunitiesDirectory({ communities, schedules = [] }: Communitie
             )}
           </div>
 
-          {/* Alternância de Modo de Visualização */}
-          <div className="flex items-center gap-1.5 self-start md:self-auto bg-[var(--dash-bg)] p-1 rounded-xl border border-[var(--dash-border)]">
-            <button
-              onClick={() => setViewMode('grid')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all min-h-[40px] ${
-                viewMode === 'grid'
-                  ? 'bg-[var(--dash-surface)] text-[#8B1E22] dark:text-[#FFA82A] shadow-xs border border-[var(--dash-border)]'
-                  : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-              }`}
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span>Cards</span>
-            </button>
-            <button
-              onClick={() => setViewMode('map')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all min-h-[40px] ${
-                viewMode === 'map'
-                  ? 'bg-[var(--dash-surface)] text-[#8B1E22] dark:text-[#FFA82A] shadow-xs border border-[var(--dash-border)]'
-                  : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-              }`}
-            >
-              <MapIcon className="w-3.5 h-3.5" />
-              <span>Mapa</span>
-            </button>
-            <button
-              onClick={() => setViewMode('both')}
-              className={`hidden sm:flex px-3 py-1.5 rounded-lg text-xs font-semibold items-center gap-1.5 transition-all min-h-[40px] ${
-                viewMode === 'both'
-                  ? 'bg-[var(--dash-surface)] text-[#8B1E22] dark:text-[#FFA82A] shadow-xs border border-[var(--dash-border)]'
-                  : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-              }`}
-            >
-              <Church className="w-3.5 h-3.5" />
-              <span>Ambos</span>
-            </button>
-          </div>
+          {/* Alternância de Modo de Visualização com Pílula Deslizante */}
+          <SegmentedControl
+            ariaLabel="Modo de visualização das comunidades"
+            variant="surface"
+            value={viewMode}
+            onChange={setViewMode}
+            className="flex items-center gap-1.5 self-start md:self-auto bg-[var(--dash-bg)]"
+            buttonClassName="py-1.5 font-semibold gap-1.5 min-h-[40px]"
+            options={[
+              {
+                value: 'grid',
+                label: 'Cards',
+                icon: <LayoutGrid className="w-3.5 h-3.5 shrink-0" />,
+              },
+              {
+                value: 'map',
+                label: 'Mapa',
+                icon: <MapIcon className="w-3.5 h-3.5 shrink-0" />,
+              },
+              {
+                value: 'both',
+                label: 'Ambos',
+                icon: <Church className="w-3.5 h-3.5 shrink-0" />,
+                className: 'hidden sm:flex',
+              },
+            ]}
+          />
         </div>
 
         {/* Chips de Categoria Litúrgica */}

@@ -70,33 +70,38 @@ export function SaintOfTheDayCard({ initialSaint }: SaintOfTheDayCardProps) {
         </button>
 
         {/* Conteúdo expandido ao clicar */}
-        {isExpanded && (
-          <div
-            id="gaveta-santo-do-dia"
-            className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-[var(--dash-border-subtle)] flex flex-col md:flex-row md:items-center justify-between gap-4"
-          >
-            <div className="space-y-1.5 max-w-2xl">
-              <p className="text-xs sm:text-sm font-semibold text-[#8B1E22] dark:text-[#FBBF24]">
-                {saint.title}
-                {saint.patronage ? ` • ${saint.patronage}` : ''} • {saint.displayDate}
-              </p>
-              <p className="text-sm text-[var(--dash-text-secondary)] leading-relaxed">
-                {saint.summary}
-              </p>
-            </div>
+        <div
+          id="gaveta-santo-do-dia"
+          data-open={isExpanded}
+          aria-hidden={!isExpanded}
+          className={`accordion-panel ${isExpanded ? '' : 'pointer-events-none'}`}
+        >
+          <div className="accordion-inner">
+            <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-[var(--dash-border-subtle)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="space-y-1.5 max-w-2xl">
+                <p className="text-xs sm:text-sm font-semibold text-[#8B1E22] dark:text-[#FBBF24]">
+                  {saint.title}
+                  {saint.patronage ? ` • ${saint.patronage}` : ''} • {saint.displayDate}
+                </p>
+                <p className="text-sm text-[var(--dash-text-secondary)] leading-relaxed">
+                  {saint.summary}
+                </p>
+              </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(true)}
-                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-[#8B1E22]/30 dark:border-[#FFA82A]/40 bg-[#8B1E22]/10 dark:bg-[#FFA82A]/15 hover:bg-[#8B1E22] hover:text-[#FAF6F0] dark:hover:bg-[#FFA82A] dark:hover:text-[#2D1A16] text-[#8B1E22] dark:text-[#FDE68A] text-xs font-bold shadow-xs transition-all cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4 shrink-0" />
-                <span>Ler História e Oração</span>
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  tabIndex={isExpanded ? 0 : -1}
+                  className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-[#8B1E22]/30 dark:border-[#FFA82A]/40 bg-[#8B1E22]/10 dark:bg-[#FFA82A]/15 hover:bg-[#8B1E22] hover:text-[#FAF6F0] dark:hover:bg-[#FFA82A] dark:hover:text-[#2D1A16] text-[#8B1E22] dark:text-[#FDE68A] text-xs font-bold shadow-xs transition-all cursor-pointer"
+                >
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  <span>Ler História e Oração</span>
+                </button>
+              </div>
             </div>
           </div>
-        )}
+        </div>
       </section>
 
       <Modal

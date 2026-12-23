@@ -8,6 +8,7 @@ import { CathedralCurrentClergyGrid } from './CathedralCurrentClergyGrid';
 import { ParishImage } from '@/components/ui/ParishImage';
 import { useBrandLogos } from '@/components/brand/BrandContext';
 import { HistorySuggestionModal } from './HistorySuggestionModal';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 
 interface BishopsAndPastorsGalleryProps {
   initialBishops?: BishopSuccession[];
@@ -62,38 +63,32 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
           </p>
         </div>
 
-        {/* Abas Alternadoras Responsivas (Mobile-First) */}
-        <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1.5 p-1 bg-[var(--dash-surface)] rounded-xl border border-[var(--dash-border)] shrink-0">
-          <button
-            onClick={() => setActiveTab('bishops')}
-            type="button"
-            className={`px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 min-h-[44px] cursor-pointer ${
-              activeTab === 'bishops'
-                ? 'bg-gradient-to-r from-[#8B1E22] to-[#5E1417] text-[#FFCC36] shadow-sm'
-                : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-            }`}
-          >
-            <Crown className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Bispos ({bishopsList.length})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('pastors')}
-            type="button"
-            className={`px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 min-h-[44px] cursor-pointer ${
-              activeTab === 'pastors'
-                ? 'bg-gradient-to-r from-[#8B1E22] to-[#5E1417] text-[#FFCC36] shadow-sm'
-                : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
-            }`}
-          >
-            <User className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Párocos ({pastorsList.length})</span>
-          </button>
-        </div>
+        {/* Abas Alternadoras Responsivas (Mobile-First) com Pílula Deslizante */}
+        <SegmentedControl
+          ariaLabel="Alternar entre Bispos e Párocos"
+          variant="catedral"
+          value={activeTab}
+          onChange={setActiveTab}
+          className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1.5 bg-[var(--dash-surface)] shrink-0"
+          buttonClassName="uppercase tracking-wider min-h-[44px]"
+          options={[
+            {
+              value: 'bishops',
+              label: `Bispos (${bishopsList.length})`,
+              icon: <Crown className="w-3.5 h-3.5 shrink-0" />,
+            },
+            {
+              value: 'pastors',
+              label: `Párocos (${pastorsList.length})`,
+              icon: <User className="w-3.5 h-3.5 shrink-0" />,
+            },
+          ]}
+        />
       </div>
 
       {/* Conteúdo Aba 1: Bispos Diocesanos com Retratos Oficiais em 4:5 */}
       {activeTab === 'bishops' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-in fade-in duration-200">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-gpu-fade-in">
           {bishopsList.map((bishop) => (
             <div
               key={bishop.id}
@@ -218,7 +213,7 @@ export function BishopsAndPastorsGallery({ initialBishops, initialPastors }: Bis
 
       {/* Conteúdo Aba 2: Censo Histórico de Párocos da Catedral & Clero Ativo */}
       {activeTab === 'pastors' && (
-        <div className="space-y-8 animate-in fade-in duration-200">
+        <div className="space-y-8 animate-gpu-fade-in">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {pastorsList.map((pastor) => (
               <div
