@@ -295,6 +295,19 @@
 ### Tarefas Técnicas & Entregas:
 - [x] **TASK-97:** Configurar projeto e **ID do cliente OAuth 2.0** no `console.cloud.google.com` (Google Calendar API + URIs de redirecionamento) e salvar `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALENDAR_TOKEN_SECRET` e `CRON_SECRET` na Vercel e `.env.local`. *(~15 a 20 min)*
 
+---
+
+## 📋 FASE 23: Auditoria Pré-Apresentação Catedral, Acesso, Hero & Apresentação Pe. Irineu
+* **Objetivo:** Fechar as pendências operacionais, visuais e canônicas antes da apresentação oficial do portal ao Pe. Irineu.
+
+### Tarefas Técnicas & Entregas:
+- [ ] **TASK-98:** **Auditoria na rota de acesso** (fluxo `ecclesiamapp.com.br/login` vs `portal.catedraldecolatina.org.br`, DNS/Vercel, trava `/acesso-piloto` e redirecionamentos no `proxy.ts`). *(~25 a 35 min)*
+- [ ] **TASK-99:** **Conclusão do cadastro da Catedral como cliente** (dados oficiais da paróquia, usuários administrativos, convite por e-mail e validação multi-tenant). *(~20 a 30 min)*
+- [ ] **TASK-100:** **Auditoria de acesso público** (navegação anônima de fiéis no portal, rotas públicas sem bloqueios indevidos e performance mobile). *(~25 a 35 min)*
+- [ ] **TASK-101:** **Auditoria de design do Hero do portal** (análise e ajustes visuais com base no *print Marcella* — tipografia, espaçamento, contraste e responsividade mobile/desktop). *(~30 a 45 min)*
+- [ ] **TASK-102:** **Varredura de termos inconsistentes com o catolicismo** (auditoria completa de textos, labels e documentação contra termos inadequados — ex. *Culto*, *Altar/Púlpito*, *Comunidade/CEB*, *Catedral*). *(~20 a 30 min)*
+- [ ] **TASK-103:** **Plano de apresentação do portal ao Pe. Irineu** (roteiro executivo, demonstração guiada das entregas e pontos-chave para validação com o pároco). *(~30 a 40 min)*
+
 
 
 
