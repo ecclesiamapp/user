@@ -12,6 +12,7 @@ interface UserModalProps {
   onSave: (user: Partial<UserProfile>) => Promise<boolean>;
   userToEdit: UserProfile | null;
   communities: Community[];
+  allowSuperadmin?: boolean;
 }
 
 const MODULE_OPTIONS: { id: AllowedCommunityModule; label: string; description: string }[] = [
@@ -30,6 +31,7 @@ export function UserModal({
   onSave,
   userToEdit,
   communities,
+  allowSuperadmin = false,
 }: UserModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -48,7 +50,11 @@ export function UserModal({
       setName(userToEdit.name || '');
       setEmail(userToEdit.email || '');
       setPhone(userToEdit.phone || '');
-      setRole(userToEdit.role || 'coordenador_ceb');
+      setRole(
+        !allowSuperadmin && userToEdit.role === 'superadmin'
+          ? 'coordenador_ceb'
+          : userToEdit.role || 'coordenador_ceb'
+      );
       setCommunityId(userToEdit.community_id || '');
       setStatus(userToEdit.status || 'ativo');
       setAllowedModules((userToEdit.allowed_modules as AllowedCommunityModule[]) || ['lp_geral', 'cpc', 'avisos', 'pastorais', 'horarios']);
@@ -62,7 +68,7 @@ export function UserModal({
       setAllowedModules(['lp_geral', 'cpc', 'avisos', 'pastorais', 'horarios']);
     }
     setErrorMsg(null);
-  }, [userToEdit, communities, isOpen]);
+  }, [userToEdit, communities, isOpen, allowSuperadmin]);
 
   if (!isOpen) return null;
 
@@ -223,7 +229,9 @@ export function UserModal({
               onChange={(e) => setRole(e.target.value as UserRole)}
               className="dash-select w-full text-xs font-medium rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface)] text-[var(--dash-text-primary)] pl-3.5 pr-10 py-2 min-h-[40px] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
             >
-              <option value="superadmin">⚡ Superadmin (Gestão Ecclesiam SaaS & Suporte Técnico)</option>
+              {allowSuperadmin && (
+                <option value="superadmin">⚡ Superadmin (Gestão Ecclesiam SaaS & Suporte Técnico)</option>
+              )}
               <option value="paroco">👑 Pároco (Acesso Pleno Paroquial)</option>
               <option value="vigario">✝️ Vigário Paroquial (Acesso Pleno Paroquial)</option>
               <option value="secretaria">📋 Secretaria Paroquial (Gestão Administrativa & LPs)</option>

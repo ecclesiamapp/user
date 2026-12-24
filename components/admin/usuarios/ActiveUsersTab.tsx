@@ -27,6 +27,7 @@ export function ActiveUsersTab({
   const [searchTerm, setSearchTerm] = useState('');
   const [roleFilter, setRoleFilter] = useState<string>('all');
   const { currentUser, switchUser } = useAdminCommunity();
+  const isSuperadmin = currentUser?.role === 'superadmin';
 
   const communityMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -38,6 +39,8 @@ export function ActiveUsersTab({
     return users.filter((u) => {
       // Ignorar pendentes (vão para a aba de solicitações)
       if (u.status === 'pendente') return false;
+      // Nunca expor contas Superadmin SaaS para administradores paroquiais
+      if (!isSuperadmin && u.role === 'superadmin') return false;
 
       // Filtro de texto
       const matchesSearch =
@@ -55,7 +58,7 @@ export function ActiveUsersTab({
 
       return matchesSearch && matchesRole;
     });
-  }, [users, searchTerm, roleFilter, communityMap]);
+  }, [users, searchTerm, roleFilter, communityMap, isSuperadmin]);
 
   return (
     <div className="space-y-4">
@@ -78,7 +81,7 @@ export function ActiveUsersTab({
             className="dash-select text-xs font-medium rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface)] text-[var(--dash-text-primary)] pl-3.5 pr-10 py-2 min-h-[40px] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
           >
             <option value="all">Todos os Cargos</option>
-            <option value="superadmin">⚡ Superadmin (SaaS)</option>
+            {isSuperadmin && <option value="superadmin">⚡ Superadmin (SaaS)</option>}
             <option value="clero">👑 Clero (Pároco & Vigário)</option>
             <option value="paroquia">📋 Equipe Matriz (Secretaria & PASCOM)</option>
             <option value="ceb">⛪ Coordenadores de CEB</option>

@@ -293,7 +293,7 @@
 * **Objetivo:** Configurar as credenciais OAuth 2.0 no Google Cloud Console (`console.cloud.google.com`) e cadastrar as variáveis de ambiente na Vercel/local para ativar o Google Calendar bidirecional e o Cron diário de backup.
 
 ### Tarefas Técnicas & Entregas:
-- [ ] **TASK-97:** Configurar projeto e **ID do cliente OAuth 2.0** no `console.cloud.google.com` (Google Calendar API + URIs de redirecionamento) e salvar `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALENDAR_TOKEN_SECRET` e `CRON_SECRET` na Vercel e `.env.local`. *(~15 a 20 min)*
+- [x] **TASK-97:** Configurar projeto e **ID do cliente OAuth 2.0** no `console.cloud.google.com` (Google Calendar API + URIs de redirecionamento) e salvar `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALENDAR_TOKEN_SECRET` e `CRON_SECRET` na Vercel e `.env.local`. *(~15 a 20 min)*
 
 
 

@@ -46,7 +46,8 @@ export default function UsuariosAdminPage() {
   const [isPastoralModalOpen, setIsPastoralModalOpen] = useState<boolean>(false);
 
   const supabase = createClient();
-  const { communities, refreshData: refreshContext } = useAdminCommunity();
+  const { currentUser, activeParish, communities, refreshData: refreshContext } = useAdminCommunity();
+  const isSuperadmin = currentUser?.role === 'superadmin';
 
   const showFeedback = useCallback((text: string, type: 'success' | 'error' = 'success') => {
     setFeedbackMsg({ text, type });
@@ -95,6 +96,16 @@ export default function UsuariosAdminPage() {
   // Salvar ou Atualizar Usuário
   const handleSaveUser = async (userData: Partial<UserProfile>): Promise<boolean> => {
     try {
+      if (!isSuperadmin && userData.role === 'superadmin') {
+        showFeedback('Apenas Superadmin pode atribuir o perfil Superadmin.', 'error');
+        return false;
+      }
+
+      let targetProfileId = userData.id;
+      const previousUser = userData.id ? users.find((u) => u.id === userData.id) : null;
+      const shouldAutoInvite =
+        userData.status === 'ativo' && (!userData.id || previousUser?.status === 'pendente');
+
       if (userData.id) {
         const { error } = await supabase
           .from('user_profiles')
@@ -111,15 +122,45 @@ export default function UsuariosAdminPage() {
           .eq('id', userData.id);
 
         if (error) throw error;
-        showFeedback('Perfil de usuário atualizado com sucesso!');
       } else {
-        const { error } = await supabase
+        const { data: inserted, error } = await supabase
           .from('user_profiles')
-          .insert([userData]);
+          .insert([
+            {
+              ...userData,
+              parish_id: userData.parish_id || activeParish?.id,
+            },
+          ])
+          .select('id')
+          .single();
 
         if (error) throw error;
-        showFeedback('Novo usuário cadastrado com sucesso!');
+        targetProfileId = inserted?.id;
       }
+
+      let inviteSuffix = '';
+      if (shouldAutoInvite && targetProfileId) {
+        try {
+          const inviteRes = await fetch('/api/admin/usuarios/invite', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userProfileId: targetProfileId }),
+          });
+          if (inviteRes.ok) {
+            inviteSuffix = ' Convite enviado por e-mail.';
+          } else {
+            inviteSuffix = ' (Atenção: não foi possível enviar o e-mail de convite automaticamente.)';
+          }
+        } catch {
+          inviteSuffix = ' (Atenção: falha de rede ao enviar o e-mail de convite.)';
+        }
+      }
+
+      showFeedback(
+        (userData.id
+          ? 'Perfil de usuário atualizado com sucesso!'
+          : 'Novo usuário cadastrado com sucesso!') + inviteSuffix
+      );
 
       await fetchData();
       await refreshContext();
@@ -208,9 +249,13 @@ export default function UsuariosAdminPage() {
     }
   };
 
+  const visibleUsers = useMemo(() => {
+    return isSuperadmin ? users : users.filter((u) => u.role !== 'superadmin');
+  }, [users, isSuperadmin]);
+
   const pendingCount = useMemo(() => {
-    return users.filter((u) => u.status === 'pendente').length;
-  }, [users]);
+    return visibleUsers.filter((u) => u.status === 'pendente').length;
+  }, [visibleUsers]);
 
   return (
     <AdminRoleGuard allowedRoles={['superadmin', 'paroco', 'vigario']} moduleName="a Gestão de Usuários e Governança RBAC">
@@ -277,7 +322,7 @@ export default function UsuariosAdminPage() {
         </div>
 
         {/* Banner de Estatísticas Consolidadas */}
-        <UserStatsBanner users={users} communities={communities} />
+        <UserStatsBanner users={visibleUsers} communities={communities} />
 
         {/* Segurança 2FA (TOTP) para Superadmin e Pároco */}
         <TwoFactorSecurityCard />
@@ -296,7 +341,7 @@ export default function UsuariosAdminPage() {
           <Users className="w-4 h-4" />
           <span>Colaboradores & Perfis</span>
           <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] font-semibold">
-            {users.filter((u) => u.status !== 'pendente').length}
+            {visibleUsers.filter((u) => u.status !== 'pendente').length}
           </span>
         </button>
 
@@ -338,7 +383,7 @@ export default function UsuariosAdminPage() {
       {/* Conteúdo da Aba Selecionada */}
       {activeTab === 'active' && (
         <ActiveUsersTab
-          users={users}
+          users={visibleUsers}
           communities={communities}
           onEditUser={(user) => {
             setUserToEdit(user);
@@ -351,7 +396,7 @@ export default function UsuariosAdminPage() {
 
       {activeTab === 'pending' && (
         <PendingRequestsTab
-          users={users}
+          users={visibleUsers}
           communities={communities}
           onApprove={handleApprove}
           onReject={handleReject}
@@ -376,6 +421,7 @@ export default function UsuariosAdminPage() {
         onSave={handleSaveUser}
         userToEdit={userToEdit}
         communities={communities}
+        allowSuperadmin={isSuperadmin}
       />
 
       <UserInviteModal
@@ -383,6 +429,8 @@ export default function UsuariosAdminPage() {
         onClose={() => setUserToInvite(null)}
         user={userToInvite}
         communityName={communities.find((c) => c.id === userToInvite?.community_id)?.name}
+        parishName={activeParish?.name}
+        onEmailSent={(msg, type) => showFeedback(msg, type)}
       />
 
       <PastoralNoteModal
