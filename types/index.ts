@@ -624,7 +624,8 @@ export type EventType =
   | 'padroeiro_matriz' 
   | 'liturgico_global' 
   | 'padroeiro_ceb' 
-  | 'solenidade_especial';
+  | 'solenidade_especial'
+  | 'ano_jubilar';
 
 export type EventStatus = 'rascunho' | 'destaque_ativo' | 'encerrado';
 
@@ -674,6 +675,8 @@ export interface ParishSpecialEvent {
   description?: string | null;
   start_date: string; // YYYY-MM-DD
   end_date: string; // YYYY-MM-DD
+  event_time_label?: string | null;
+  location_label?: string | null;
   banner_url?: string | null;
   poster_pdf_url?: string | null;
   is_featured_home: boolean;

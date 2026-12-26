@@ -18,6 +18,9 @@ First, fetch `https://supabase.com/changelog.md` (a lightweight summary index �
 **2. Verify your work.**
 After implementing any fix, run a test query to confirm the change works. A fix without verification is incomplete.
 
+**2.1. Execução Obrigatória via MCP para qualquer SQL (Regra do Projeto):**
+Toda vez que uma migração `.sql`, ajuste de schema, política RLS ou seed SQL for criado ou necessário, **execute-o automaticamente via servidor MCP do Supabase** (`execute_sql` ou `apply_migration`) sem esperar solicitação manual do usuário, validando o resultado com uma consulta de verificação. Se o servidor MCP do Supabase não estiver conectado ou autenticado na sessão atual, informe explicitamente o bloqueio e exiba o SQL completo no chat como fallback.
+
 **3. Recover from errors, don't loop.**
 If an approach fails after 2-3 attempts, stop and reconsider. Try a different method, check documentation, inspect the error more carefully, and review relevant logs when available. Supabase issues are not always solved by retrying the same command, and the answer is not always in the logs, but logs are often worth checking before proceeding.
 

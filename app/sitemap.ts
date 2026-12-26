@@ -14,6 +14,7 @@ const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitema
   { path: '/agenda-liturgica', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/comunidades', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/programacao', changeFrequency: 'weekly', priority: 0.85 },
+  { path: '/ano-jubilar', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/noticias', changeFrequency: 'daily', priority: 0.85 },
   { path: '/avisos', changeFrequency: 'daily', priority: 0.8 },
   { path: '/folhetos', changeFrequency: 'weekly', priority: 0.8 },

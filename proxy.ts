@@ -13,6 +13,7 @@ function isPilotGateExemptPath(pathname: string): boolean {
     pathname === '/acesso-piloto' ||
     pathname.startsWith('/api/pilot-access') ||
     pathname === '/api/healthz' ||
+    pathname === '/robots.txt' ||
     pathname === '/manifest.webmanifest' ||
     pathname === '/sw.js'
   );
@@ -20,20 +21,30 @@ function isPilotGateExemptPath(pathname: string): boolean {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const host = (request.headers.get('host') || '').toLowerCase();
+  const host = (
+    request.headers.get('x-forwarded-host') ||
+    request.headers.get('host') ||
+    ''
+  )
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
 
   const isEcclesiamSaasDomain =
     host.includes('ecclesiamapp.com.br') || host.startsWith('admin.');
   const isParishPublicDomain = host.includes('catedraldecolatina.org.br');
 
   // 0. Trava de Pré-Lançamento (Staging Gate) em portal.catedraldecolatina.org.br e *.vercel.app
-  // Ativada automaticamente quando STAGING_GATE_PASSWORD está definida na Vercel.
+  // Comportamento fail-closed: bloqueia por padrão nesses hosts, a menos que PILOT_GATE_DISABLED=true.
   const stagingGateSecret = process.env.STAGING_GATE_PASSWORD || '';
-  const requiresPilotGate = Boolean(stagingGateSecret) && isStagingGateHost(host);
+  const pilotGateDisabled = process.env.PILOT_GATE_DISABLED === 'true';
+  const requiresPilotGate = !pilotGateDisabled && isStagingGateHost(host);
 
   if (requiresPilotGate && !isPilotGateExemptPath(pathname)) {
     const gateCookie = request.cookies.get(PILOT_GATE_COOKIE_NAME)?.value;
-    const isAuthorized = await verifyPilotGateToken(gateCookie, stagingGateSecret);
+    const isAuthorized = Boolean(stagingGateSecret)
+      ? await verifyPilotGateToken(gateCookie, stagingGateSecret)
+      : false;
 
     if (!isAuthorized) {
       if (pathname.startsWith('/api/')) {
@@ -75,7 +86,7 @@ export async function proxy(request: NextRequest) {
   const needsAuthCheck =
     isProtectedAdminPage ||
     isProtectedApi ||
-    (isEcclesiamSaasDomain && pathname === '/');
+    (isEcclesiamSaasDomain && (pathname === '/' || pathname === '/login'));
 
   if (needsAuthCheck) {
     try {
@@ -98,9 +109,19 @@ export async function proxy(request: NextRequest) {
 
   // 2. No domínio SaaS (ecclesiamapp.com.br):
   // A raiz (/) é exclusivamente a porta de entrada das paróquias clientes (Login ou Dashboard)
+  // e /login redireciona para /admin caso o usuário já esteja autenticado.
   if (isEcclesiamSaasDomain && pathname === '/') {
     const destination = authenticatedUser ? '/admin' : '/login';
     return NextResponse.redirect(new URL(destination, request.url));
+  }
+
+  if (isEcclesiamSaasDomain && pathname === '/login' && authenticatedUser) {
+    const rawNext = request.nextUrl.searchParams.get('next');
+    const safeNext =
+      rawNext && rawNext.startsWith('/') && !rawNext.startsWith('//')
+        ? rawNext
+        : '/admin';
+    return NextResponse.redirect(new URL(safeNext, request.url));
   }
 
   // 3. Proteção Server-Side de todas as rotas de API administrativas (/api/admin/** e /api/upload)

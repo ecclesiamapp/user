@@ -138,6 +138,7 @@ export function CathedralHeader({
   ];
 
   const CATEDRAL_ITEMS = [
+    { href: '/ano-jubilar', icon: Calendar, title: 'Ano Jubilar (2026–2027)', sub: 'Programação oficial dos 100 Anos da Paróquia' },
     { href: '/historia', icon: BookOpen, title: 'História & Fé Centenária', sub: 'Linha do tempo histórica da fundação até hoje' },
     { href: '/historia#parocos', icon: User, title: 'Pároco & Bispos Diocesanos', sub: 'Pe. Irineu Sales e sucessão apostólica' },
     { href: '/historia#patrimonio', icon: Church, title: 'Patrimônio Sacro & Vitrais', sub: 'Vitrais Casa Conrado de 1957 e sinos históricos' },

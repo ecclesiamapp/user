@@ -52,12 +52,18 @@ test('proxy bloqueia portal.catedraldecolatina.org.br sem cookie e libera após 
     assert.ok(unauthRes.headers.get('location')?.includes('/acesso-piloto'));
     assert.equal(unauthRes.headers.get('x-robots-tag'), 'noindex, nofollow');
 
-    // 2. /api/healthz permanece acessível para monitoramento
+    // 2. /api/healthz e /robots.txt permanecem acessíveis sem redirect
     const healthReq = new NextRequest('https://portal.catedraldecolatina.org.br/api/healthz', {
       headers: { host: 'portal.catedraldecolatina.org.br' },
     });
     const healthRes = await proxy(healthReq);
     assert.equal(healthRes.status, 200);
+
+    const robotsReq = new NextRequest('https://portal.catedraldecolatina.org.br/robots.txt', {
+      headers: { host: 'portal.catedraldecolatina.org.br' },
+    });
+    const robotsRes = await proxy(robotsReq);
+    assert.equal(robotsRes.status, 200);
 
     // 3. Com cookie HMAC válido: libera acesso normalmente mantendo noindex
     const token = await createPilotGateToken('SenhaPilotoTeste2026!');
@@ -70,6 +76,15 @@ test('proxy bloqueia portal.catedraldecolatina.org.br sem cookie e libera após 
     const authRes = await proxy(authReq);
     assert.equal(authRes.status, 200);
     assert.equal(authRes.headers.get('x-robots-tag'), 'noindex, nofollow');
+
+    // 4. Fail-closed: mesmo sem STAGING_GATE_PASSWORD e via x-forwarded-host, portal.* continua bloqueado
+    delete process.env.STAGING_GATE_PASSWORD;
+    const failClosedReq = new NextRequest('https://portal.catedraldecolatina.org.br/', {
+      headers: { 'x-forwarded-host': 'portal.catedraldecolatina.org.br' },
+    });
+    const failClosedRes = await proxy(failClosedReq);
+    assert.equal(failClosedRes.status, 307);
+    assert.ok(failClosedRes.headers.get('location')?.includes('/acesso-piloto'));
   } finally {
     if (prevSecret === undefined) {
       delete process.env.STAGING_GATE_PASSWORD;

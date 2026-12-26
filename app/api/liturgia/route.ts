@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server';
 import { formatBrasiliaDate } from '@/lib/timezone';
+import {
+  getCanonicalLiturgicalFallback,
+  normalizeLiturgicalResponseForDate,
+} from '@/lib/liturgy';
 
 export interface LiturgiaApiResponse {
   data: string;
@@ -62,11 +66,13 @@ export async function GET() {
       data.segundaLeitura !== null &&
       'texto' in data.segundaLeitura;
 
+    const normalizedMeta = normalizeLiturgicalResponseForDate(data.cor, data.liturgia);
+
     const normalized = {
       isLive: true,
       data: data.data || formatBrasiliaDate(),
-      celebrationTitle: data.liturgia || 'Tempo Comum • Liturgia da Palavra',
-      colorName: data.cor || 'Verde',
+      celebrationTitle: normalizedMeta.celebrationName,
+      colorName: normalizedMeta.colorName,
       dia: data.dia || null,
       primeiraLeitura: data.primeiraLeitura || null,
       salmo: data.salmo || null,
@@ -84,11 +90,12 @@ export async function GET() {
     console.warn('Falha ao obter liturgia da API externa, acionando fallback canônico:', error);
 
     const now = new Date();
+    const canonical = getCanonicalLiturgicalFallback(now);
     const fallback = {
       isLive: false,
       data: formatBrasiliaDate(now),
-      celebrationTitle: 'Tempo Comum • Celebração da Eucaristia',
-      colorName: 'Verde',
+      celebrationTitle: canonical.celebrationTitle,
+      colorName: canonical.colorName,
       dia: 'Deus eterno e todo-poderoso, aumentai em nós a fé, a esperança e a caridade; e, para alcançarmos o que prometeis, fazei-nos amar o que ordenais.',
       primeiraLeitura: {
         referencia: 'Gl 3, 7-14',

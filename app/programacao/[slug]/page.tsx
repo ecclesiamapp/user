@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { createPublicClient } from '@/utils/supabase/server';
 import { ParishSpecialEvent, ParishEventDay, Community } from '@/types';
 import { FALLBACK_SPECIAL_EVENTS, FALLBACK_EVENT_DAYS, getEventTheme } from '@/lib/events';
+import { FALLBACK_JUBILEE_EVENTS } from '@/lib/jubilee';
 import { fallbackCommunities } from '@/lib/communities';
 
 import { CathedralHeader } from '@/components/layout/CathedralHeader';
@@ -42,7 +43,9 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
   }
 
   if (!event) {
-    event = FALLBACK_SPECIAL_EVENTS.find((e) => e.slug === slug);
+    event =
+      FALLBACK_SPECIAL_EVENTS.find((e) => e.slug === slug) ||
+      FALLBACK_JUBILEE_EVENTS.find((e) => e.slug === slug);
   }
 
   if (!event) {
@@ -105,7 +108,9 @@ export default async function ParishSpecialEventPage({ params }: EventPageProps)
   }
 
   if (!event) {
-    event = FALLBACK_SPECIAL_EVENTS.find((e) => e.slug === slug);
+    event =
+      FALLBACK_SPECIAL_EVENTS.find((e) => e.slug === slug) ||
+      FALLBACK_JUBILEE_EVENTS.find((e) => e.slug === slug);
   }
 
   if (!event) {

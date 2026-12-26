@@ -14,6 +14,10 @@ import { ParishSpecialEvent } from '@/types';
 import { FALLBACK_SPECIAL_EVENTS, formatEventDateRange, getEventTheme } from '@/lib/events';
 import { CathedralHeader } from '@/components/layout/CathedralHeader';
 import { CathedralFooter } from '@/components/home/CathedralFooter';
+import {
+  JubileeCornerOrnament,
+  JubileeSealBadge,
+} from '@/components/jubilee/JubileeBrandElements';
 
 export const metadata: Metadata = {
   title: 'Grandes Festas & Solenidades • Catedral de Colatina',
@@ -43,6 +47,7 @@ export default async function ProgramacoesIndexPage() {
       .select('*')
       .eq('parish_id', parish.id)
       .neq('status', 'rascunho')
+      .neq('event_type', 'ano_jubilar')
       .order('start_date', { ascending: false });
 
     if (!error && data && data.length > 0) {
@@ -94,7 +99,29 @@ export default async function ProgramacoesIndexPage() {
         </section>
 
         {/* Lista de Festas */}
-        <section className="max-w-[1140px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <section className="max-w-[1140px] mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+          {/* Atalho Dedicado para a Programação do Ano Jubilar (2026–2027) */}
+          <div className="relative rounded-2xl border-2 border-[#B47F18]/55 bg-[#FBF7EE] dark:bg-[var(--dash-surface)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md overflow-hidden">
+            <JubileeCornerOrnament position="top-left" />
+            <JubileeCornerOrnament position="top-right" />
+            <div className="relative z-10 space-y-2">
+              <JubileeSealBadge label="Ano Jubilar • 2026–2027" />
+              <h2 className="font-cinzel text-lg sm:text-xl font-bold text-[var(--dash-text-primary)]">
+                Programação do Ano Jubilar Paroquial
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--dash-text-secondary)]">
+                Acesse a linha do tempo completa com os 20 marcos jubilares dos 100 Anos da Paróquia Sagrado Coração de Jesus.
+              </p>
+            </div>
+            <Link
+              href="/ano-jubilar"
+              className="relative z-10 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#681317] hover:bg-[#8B1E22] text-[#FAF6F0] text-xs sm:text-sm font-bold shadow-sm transition-all min-h-[44px] shrink-0"
+            >
+              <span>Ver Ano Jubilar</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {events.map((ev) => {
               const formattedDates = formatEventDateRange(ev.start_date, ev.end_date);

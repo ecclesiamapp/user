@@ -32,11 +32,13 @@ export async function POST(req: NextRequest) {
   try {
     const expectedSecret = process.env.STAGING_GATE_PASSWORD || '';
     if (!expectedSecret) {
-      return NextResponse.json({
-        ok: true,
-        redirectTo: '/',
-        gateDisabled: true,
-      });
+      return NextResponse.json(
+        {
+          error:
+            'Ambiente de homologação protegido, mas a variável STAGING_GATE_PASSWORD não está configurada na Vercel.',
+        },
+        { status: 503 }
+      );
     }
 
     const clientIp = extractClientIp(req.headers);

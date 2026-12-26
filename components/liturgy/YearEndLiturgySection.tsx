@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { getBrasiliaDateParts } from '@/lib/timezone';
 import {
   Calendar,
   Clock,
@@ -79,7 +80,14 @@ export function YearEndLiturgySection() {
         <div className="relative z-10 max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 text-[#FFCC36] text-xs font-bold uppercase tracking-widest">
             <Calendar className="w-3.5 h-3.5 text-[#FFA82A]" />
-            <span>Tempo do Advento & Solenidade do Natal</span>
+            <span>
+              {(() => {
+                const { month, day } = getBrasiliaDateParts();
+                return (month === 12 && day >= 25) || (month === 1 && day <= 12)
+                  ? 'Oitava & Tempo do Natal do Senhor'
+                  : 'Tempo do Advento & Solenidade do Natal';
+              })()}
+            </span>
           </div>
 
           <h2 className="font-cinzel text-2xl sm:text-4xl font-bold tracking-tight uppercase text-white leading-tight">

@@ -301,12 +301,14 @@
 * **Objetivo:** Fechar as pendências operacionais, visuais e canônicas antes da apresentação oficial do portal ao Pe. Irineu.
 
 ### Tarefas Técnicas & Entregas:
-- [ ] **TASK-98:** **Auditoria na rota de acesso** (fluxo `ecclesiamapp.com.br/login` vs `portal.catedraldecolatina.org.br`, DNS/Vercel, trava `/acesso-piloto` e redirecionamentos no `proxy.ts`). *(~25 a 35 min)*
+- [x] **TASK-98:** **Auditoria na rota de acesso** (fluxo `ecclesiamapp.com.br/login` vs `portal.catedraldecolatina.org.br`, DNS/Vercel, trava `/acesso-piloto` e redirecionamentos no `proxy.ts`). *(~25 a 35 min)*
 - [ ] **TASK-99:** **Conclusão do cadastro da Catedral como cliente** (dados oficiais da paróquia, usuários administrativos, convite por e-mail e validação multi-tenant). *(~20 a 30 min)*
 - [ ] **TASK-100:** **Auditoria de acesso público** (navegação anônima de fiéis no portal, rotas públicas sem bloqueios indevidos e performance mobile). *(~25 a 35 min)*
-- [ ] **TASK-101:** **Auditoria de design do Hero do portal** (análise e ajustes visuais com base no *print Marcella* — tipografia, espaçamento, contraste e responsividade mobile/desktop). *(~30 a 45 min)*
+- [x] **TASK-101:** **Auditoria de design do Hero do portal** (análise e ajustes visuais com base no *print Marcella* — tipografia, espaçamento, contraste e responsividade mobile/desktop). *(~30 a 45 min)*
 - [ ] **TASK-102:** **Varredura de termos inconsistentes com o catolicismo** (auditoria completa de textos, labels e documentação contra termos inadequados — ex. *Culto*, *Altar/Púlpito*, *Comunidade/CEB*, *Catedral*). *(~20 a 30 min)*
 - [ ] **TASK-103:** **Plano de apresentação do portal ao Pe. Irineu** (roteiro executivo, demonstração guiada das entregas e pontos-chave para validação com o pároco). *(~30 a 40 min)*
+- [x] **TASK-104:** **Programação do Ano Jubilar Paroquial (2026–2027)** — Rota `/ano-jubilar`, linha do tempo mensal dos 20 marcos jubilares, filtro por abrangência/mês, migração SQL/seed em `parish_special_events`, gestão no Admin e CTA no Banner do Centenário. *(~45 a 60 min)*
+- [ ] **TASK-105:** **Auditoria dos banners dos eventos do Ano Jubilar (`/programacao/jubilar-*`)** — Aplicar a identidade visual oficial do Ano Jubilar (arte comemorativa, selo *100 Anos • Ano Jubilar* em vez de *Solenidade Especial*, ornamentação vinho/ouro e standart) no `EventHeroSection` para todos os eventos `event_type === 'ano_jubilar'`. *(~20 a 30 min)*
 
 
 

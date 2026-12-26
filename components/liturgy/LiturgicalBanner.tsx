@@ -14,15 +14,18 @@ import {
 import { Modal, Button, Badge } from '@/components/ui';
 import {
   NormalizedLiturgicalData,
+  getCanonicalLiturgicalFallback,
   getLiturgicalColorTheme,
   LiturgicalColorTheme,
 } from '@/lib/liturgy';
 
+const canonicalFallback = getCanonicalLiturgicalFallback();
+
 const initialLiturgicalData: NormalizedLiturgicalData = {
   isLive: false,
-  data: new Date().toLocaleDateString('pt-BR'),
-  celebrationTitle: 'Tempo Comum • 27ª Semana da Vida da Igreja',
-  colorName: 'Verde',
+  data: canonicalFallback.dateStr,
+  celebrationTitle: canonicalFallback.celebrationTitle,
+  colorName: canonicalFallback.colorName,
   dia: 'Deus eterno e todo-poderoso, que no vosso imenso amor de Pai nos concedeis mais do que merecemos e pedimos, infundi em nós vossa misericórdia.',
   primeiraLeitura: {
     referencia: 'Gl 3, 7-14',
@@ -48,7 +51,9 @@ const initialLiturgicalData: NormalizedLiturgicalData = {
 export function LiturgicalBanner() {
   const [liturgy, setLiturgy] = useState<NormalizedLiturgicalData>(initialLiturgicalData);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [theme, setTheme] = useState<LiturgicalColorTheme>(getLiturgicalColorTheme('Verde'));
+  const [theme, setTheme] = useState<LiturgicalColorTheme>(
+    getLiturgicalColorTheme(canonicalFallback.colorName)
+  );
 
   useEffect(() => {
     async function fetchLiturgy() {

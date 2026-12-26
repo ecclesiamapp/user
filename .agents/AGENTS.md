@@ -32,9 +32,10 @@ Sempre que o usuário utilizar frases de gatilho para colocar o app no ar (como 
 ## Idioma de Comunicação (Planos de Implementação)
 Sempre escreva os Planos de Implementação (`implementation_plan.md`) e quaisquer artefatos de planejamento em **Português**, a menos que o usuário solicite explicitamente outro idioma.
 
-## Regra de Exibição de Código SQL
-**ATENÇÃO ABSOLUTA E INQUEBRÁVEL:** Toda vez que uma migração SQL (`.sql`) for implementada, criada ou necessária, o código SQL **OBRIGATORIAMENTE** deve ser exibido na íntegra em um bloco Markdown DIRETAMENTE na sua resposta no chat. 
-**NUNCA, SOB NENHUMA HIPÓTESE**, assuma que o usuário vai abrir o arquivo gerado para copiar o código. O usuário precisa colar o código no banco de dados e você deve servi-lo no chat sem que ele precise pedir. Falhar nesta regra é inaceitável.
+## Regra de Execução via MCP e Exibição de Código SQL
+**ATENÇÃO ABSOLUTA E INQUEBRÁVEL:** Toda vez que uma migração SQL (`.sql`) for implementada, criada ou necessária:
+1. **Execução Automática via MCP:** Execute-a automaticamente no banco via servidor MCP do Supabase (`execute_sql` / `apply_migration`) sem esperar que o usuário peça.
+2. **Fallback & Transparência no Chat:** Sempre exiba o código SQL na íntegra em um bloco Markdown DIRETAMENTE na resposta no chat (e, caso o servidor MCP do Supabase não esteja conectado/autenticado na sessão, informe claramente que a execução automática não foi possível para que o usuário possa colar no SQL Editor).
 
 ## Auditoria Anti-Monolito Contínua
 Você está expressamente proibido de permitir que componentes React cresçam de forma descontrolada.

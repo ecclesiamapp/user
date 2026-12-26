@@ -370,6 +370,70 @@ html {
   animation: gpu-fade-in 200ms ease-out both;
 }
 
+@keyframes jubilee-banner-unroll {
+  0% {
+    clip-path: inset(0 0 91% 0);
+    transform: translate3d(0, -4px, 0) scaleY(0.96);
+    transform-origin: top center;
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: translate3d(0, 0, 0) scaleY(1);
+    transform-origin: top center;
+  }
+}
+
+@keyframes jubilee-roll-creases {
+  0% {
+    top: 7%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  82% {
+    top: 88%;
+    opacity: 0.55;
+  }
+  100% {
+    top: 94%;
+    opacity: 0;
+  }
+}
+
+@keyframes jubilee-banner-sway {
+  0% {
+    transform: rotateZ(0deg);
+  }
+  45% {
+    transform: rotateZ(1.3deg);
+  }
+  70% {
+    transform: rotateZ(-0.75deg);
+  }
+  86% {
+    transform: rotateZ(0.32deg);
+  }
+  100% {
+    transform: rotateZ(0deg);
+  }
+}
+
+.animate-jubilee-banner-unroll {
+  animation: jubilee-banner-unroll 1.45s cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  will-change: clip-path, transform;
+}
+
+.animate-jubilee-roll-creases {
+  animation: jubilee-roll-creases 1.45s cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  will-change: top, opacity;
+}
+
+.animate-jubilee-banner-sway {
+  animation: jubilee-banner-sway 2.2s cubic-bezier(0.37, 0, 0.63, 1) 120ms both;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -381,6 +445,9 @@ html {
   .animate-advent-halo,
   .animate-gpu-fade-up,
   .animate-gpu-fade-in,
+  .animate-jubilee-banner-unroll,
+  .animate-jubilee-roll-creases,
+  .animate-jubilee-banner-sway,
   .animate-pulse,
   .animate-ping {
     animation: none !important;

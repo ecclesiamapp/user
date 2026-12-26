@@ -14,7 +14,13 @@ import {
   Play,
   Volume2
 } from 'lucide-react';
-import { useLiturgicalContext, getLiturgicalButtonStyle } from '@/components/brand/BrandContext';
+import {
+  useLiturgicalContext,
+} from '@/components/brand/BrandContext';
+import {
+  HeroJubileeBannerDesktop,
+  HeroJubileeBannerMobileBadge,
+} from '@/components/home/HeroJubileeBanner';
 
 interface HomeHeroSectionProps {
   parishName?: string;
@@ -44,100 +50,81 @@ export function HomeHeroSection({
 
   return (
     <div className="relative w-full -mt-20">
-      {/* 1. HERO MONUMENTAL IMERSIVO (Catedral de Colatina • Acervo Oficial) */}
-      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] pt-36 pb-28 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center overflow-hidden bg-[var(--brand-contrast-dark)]">
-        
-        {/* Fotografia Oficial da Catedral de Colatina em Alta Resolução (Interior - Nave Central e Altar) */}
-        <div 
+      {/* 1. HERO MONUMENTAL IMERSIVO (Design System Oficial • Vinho Sagrado & Tipografia Editorial) */}
+      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] pt-36 pb-28 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center overflow-hidden bg-[#4A0C0F]">
+        {/* Fotografia Oficial da Catedral de Colatina (Presbitério & Crucifixo centralizados) */}
+        <div
           className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 scale-105 z-0"
           style={{
             backgroundImage: `url('/images/home/catedral-hero-coro.webp')`,
           }}
         />
 
-        {/* Gradiente Cinematográfico Translúcido (Basalto Catedral #16181B para máxima legibilidade) */}
-        <div 
+        {/* Color Wash Duotone em Vinho Sagrado (#681317) */}
+        <div
+          className="absolute inset-0 pointer-events-none z-1 bg-[#681317]/75 mix-blend-multiply"
+          aria-hidden="true"
+        />
+        <div
           className="absolute inset-0 pointer-events-none z-2"
           style={{
-            background: 'linear-gradient(to bottom, rgba(var(--brand-contrast-dark-rgb), 0.45) 0%, rgba(var(--brand-contrast-dark-rgb), 0.65) 50%, rgba(var(--brand-contrast-dark-rgb), 0.95) 100%)',
+            background:
+              'linear-gradient(180deg, rgba(74, 12, 15, 0.58) 0%, rgba(104, 19, 23, 0.68) 55%, rgba(58, 9, 12, 0.88) 100%)',
           }}
+          aria-hidden="true"
         />
 
-        {/* Conteúdo Centralizado Monumental com Tipografia Sacra Cinzel & Cormorant */}
-        <div className="relative z-10 max-w-4xl mx-auto space-y-6">
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand-gold-500)] tracking-[0.18em] uppercase font-sans drop-shadow-sm">
-              <Church className="w-3.5 h-3.5 text-[var(--brand-gold-500)]" />
-              <span>Casa de Fé, Oração e Acolhimento</span>
-            </div>
-          </div>
+        {/* Estandarte Oficial 100 Anos (Desktop/Tablet) */}
+        <HeroJubileeBannerDesktop />
 
-          <h1 className="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-[0.08em] uppercase leading-[1.15] drop-shadow-xl">
-            Bem-vindo à Catedral do <span className="text-[var(--brand-gold-500)]">Sagrado Coração de Jesus</span>
+        {/* Conteúdo Centralizado Editorial */}
+        <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-center space-y-4 sm:space-y-5">
+          <HeroJubileeBannerMobileBadge />
+
+          <span className="font-cinzel text-sm sm:text-xl font-semibold text-[#FAF6F0]/95 tracking-[0.32em] uppercase drop-shadow-sm">
+            Paróquia
+          </span>
+
+          <h1 className="font-cinzel text-[clamp(1.65rem,4.3vw,4.25rem)] md:whitespace-nowrap font-bold text-[#FAF6F0] leading-[1.08] tracking-[0.03em] drop-shadow-xl">
+            Sagrado Coração de Jesus
           </h1>
 
-          <p className="font-serif italic text-base sm:text-xl text-[#F8F7F4]/90 leading-relaxed max-w-2xl mx-auto font-light drop-shadow-md">
-            A Casa Mãe da Diocese de Colatina abre seus braços e seu coração para acolher você e sua família em comunidade.
+          <span className="font-cinzel text-base sm:text-2xl font-semibold text-[#FAF6F0]/95 tracking-[0.36em] uppercase drop-shadow-sm">
+            Catedral
+          </span>
+
+          <p className="font-sans text-sm sm:text-base text-[#FAF6F0]/90 leading-relaxed max-w-xl mx-auto font-normal pt-1 drop-shadow-md">
+            A casa mãe da Diocese de Colatina abre seus braços e seu coração para acolher você e sua família em comunidade!
           </p>
 
-          {/* Botões de Ação na Dobra de Destaque */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-sans">
-            <Link
-              href="/agenda-liturgica"
-              style={getLiturgicalButtonStyle(liturgicalTheme)}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border hover:brightness-110 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer min-h-[44px]"
+          {/* CTA Principal Pill + Ação Ao Vivo */}
+          <div className="pt-3 flex flex-wrap items-center justify-center gap-3 font-sans">
+            <a
+              href="#horarios-hoje"
+              className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#FAF6F0] hover:bg-[#F3EADF] text-[#1E1412] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl transition-all hover:scale-[1.02] min-h-[44px]"
             >
-              <Clock className="w-4 h-4" />
-              <span>Agenda Litúrgica</span>
-            </Link>
+              SEJA BEM VINDO!
+            </a>
 
-            <button
-              onClick={() => setModalOpen(true)}
-              type="button"
-              className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[var(--brand-contrast-dark)]/95 text-white font-bold text-xs sm:text-sm uppercase tracking-wider border shadow-lg transition-all cursor-pointer group min-h-[44px] ${
-                isLive
-                  ? 'hover:bg-[#8B1E22]/60 border-[#D32F2F]'
-                  : 'hover:bg-[#8B1E22]/40 border-[#C8A463]/50'
-              }`}
-            >
-              {isLive ? (
-                <span className="relative flex h-3 w-3">
+            {isLive && (
+              <button
+                onClick={() => setModalOpen(true)}
+                type="button"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#4A0C0F]/85 hover:bg-[#681317] text-[#FAF6F0] font-bold text-xs uppercase tracking-wider border border-[#FAF6F0]/35 shadow-lg transition-all cursor-pointer min-h-[44px]"
+              >
+                <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D32F2F] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#D32F2F]" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D32F2F]" />
                 </span>
-              ) : (
-                <Play className="w-4 h-4 text-[var(--brand-gold-500)] shrink-0" />
-              )}
-              <span>{isLive ? 'Assistir Missa Ao Vivo' : 'Assistir Santas Missas'}</span>
-            </button>
-          </div>
-
-          {/* Badge Informativo do Vídeo Ambiente Ativo */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs text-[#C8A463] font-sans">
-            <span className="inline-flex items-center gap-1.5 font-medium tracking-wide">
-              {isLive ? (
-                <Radio className="w-3.5 h-3.5 shrink-0 text-[#D32F2F] animate-pulse" />
-              ) : (
-                <Play className="w-3.5 h-3.5 shrink-0 text-[var(--brand-gold-500)]" />
-              )}
-              <span>
-                {isLive ? 'Transmissão Ao Vivo Ativa' : 'Canal Oficial da Catedral'}
-              </span>
-              <span className="hidden sm:inline" aria-hidden="true">•</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center px-2 sm:px-0 underline hover:text-white font-bold cursor-pointer transition-colors"
-            >
-              {isLive ? 'Abrir Transmissão com som' : 'Ver celebrações no YouTube'}
-            </button>
+                <span>Missa Ao Vivo</span>
+              </button>
+            )}
           </div>
         </div>
       </section>
 
       {/* 2. FLOATING SCHEDULE CARD (St. Patrick's "Today's Schedule" — 3 Colunas Alabastro / Modo Escuro Nobre) */}
-      <div className="relative z-20 max-w-[1240px] mx-auto px-4 sm:px-6 -mt-16 sm:-mt-20">
+      <div id="horarios-hoje" className="relative z-20 max-w-[1240px] mx-auto px-4 sm:px-6 -mt-16 sm:-mt-20">
         <div
           className="bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] shadow-xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#E8DFD3] dark:divide-[#2E353F] transition-colors duration-200"
         >

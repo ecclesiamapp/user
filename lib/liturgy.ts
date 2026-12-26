@@ -3,6 +3,8 @@
  * Conforme ESCOPO_CALENDARIO_LITURGICO.md e API da CNBB
  */
 
+import { formatBrasiliaDate, getBrasiliaDateParts } from './timezone';
+
 export type LiturgicalColor = 'verde' | 'roxo' | 'vermelho' | 'branco' | 'rosa';
 
 export interface LiturgicalReadingItem {
@@ -201,18 +203,23 @@ export function inferLiturgicalSeason(
   }
   if (titleLower.includes('comum')) return 'Tempo Comum';
 
-  // Parse da data dd/mm/yyyy ou fallback para data atual
-  let refDate = new Date();
-  if (dateStr) {
-    const match = dateStr.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-    if (match) {
-      refDate = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]), 12, 0, 0);
-    }
+  // Parse da data dd/mm/yyyy ou fallback para data atual no fuso de Brasília
+  let year: number;
+  let month: number;
+  let day: number;
+  const match = dateStr ? dateStr.match(/^(\d{2})\/(\d{2})\/(\d{4})$/) : null;
+  if (match) {
+    day = Number(match[1]);
+    month = Number(match[2]);
+    year = Number(match[3]);
+  } else {
+    const br = getBrasiliaDateParts();
+    year = br.year;
+    month = br.month;
+    day = br.day;
   }
 
-  const year = refDate.getFullYear();
-  const month = refDate.getMonth() + 1;
-  const day = refDate.getDate();
+  const refDate = new Date(year, month - 1, day, 12, 0, 0);
 
   // Cálculo exato do 1º Domingo do Advento (4 domingos antes do Natal)
   const christmas = new Date(year, 11, 25, 12, 0, 0);
@@ -236,6 +243,112 @@ export function inferLiturgicalSeason(
   return 'Tempo Comum';
 }
 
+export interface CanonicalLiturgicalFallback {
+  colorName: string;
+  celebrationTitle: string;
+  season: string;
+  dateStr: string;
+}
+
+/**
+ * Retorna o estado litúrgico canônico do dia no fuso de Brasília (America/Sao_Paulo),
+ * garantindo fidelidade na Solenidade do Natal, Oitava do Natal (25/12 a 01/01) e Tempo do Natal.
+ */
+export function getCanonicalLiturgicalFallback(date?: Date): CanonicalLiturgicalFallback {
+  const { year, month, day } = getBrasiliaDateParts(date);
+  const dateStr = formatBrasiliaDate(date);
+
+  if (month === 12 && day === 25) {
+    return {
+      colorName: 'Branco / Dourado',
+      celebrationTitle: 'Solenidade do Natal do Senhor',
+      season: 'Tempo do Natal',
+      dateStr,
+    };
+  }
+
+  if (month === 12 && day >= 26) {
+    return {
+      colorName: 'Branco / Dourado',
+      celebrationTitle: 'Oitava do Natal • Tempo do Natal',
+      season: 'Tempo do Natal',
+      dateStr,
+    };
+  }
+
+  if (month === 1 && day === 1) {
+    return {
+      colorName: 'Branco / Dourado',
+      celebrationTitle: 'Solenidade de Santa Maria, Mãe de Deus • Oitava do Natal',
+      season: 'Tempo do Natal',
+      dateStr,
+    };
+  }
+
+  if (month === 1 && day >= 2 && day <= 12) {
+    return {
+      colorName: 'Branco / Dourado',
+      celebrationTitle: 'Tempo do Natal',
+      season: 'Tempo do Natal',
+      dateStr,
+    };
+  }
+
+  const season = inferLiturgicalSeason('', dateStr);
+  if (season === 'Tempo do Advento') {
+    return {
+      colorName: 'Roxo',
+      celebrationTitle: 'Tempo do Advento • Preparação para o Natal',
+      season,
+      dateStr,
+    };
+  }
+
+  return {
+    colorName: 'Verde',
+    celebrationTitle: 'Tempo Comum • Celebração da Eucaristia',
+    season: 'Tempo Comum',
+    dateStr,
+  };
+}
+
+export function normalizeLiturgicalResponseForDate(
+  rawColor?: string,
+  rawTitle?: string,
+  date?: Date
+): { colorName: string; celebrationName: string; season: string } {
+  const fallback = getCanonicalLiturgicalFallback(date);
+  const { month, day } = getBrasiliaDateParts(date);
+  const isChristmasSeason = (month === 12 && day >= 25) || (month === 1 && day <= 12);
+
+  let colorName = (rawColor || '').trim() || fallback.colorName;
+  let celebrationName = (rawTitle || '').trim() || fallback.celebrationTitle;
+  const titleLower = celebrationName.toLowerCase();
+  const colorLower = colorName.toLowerCase();
+
+  if (isChristmasSeason) {
+    // Em festas de mártires dentro da Oitava (ex: Santo Estêvão em 26/12), preserva Vermelho;
+    // caso contrário, evita Verde/Roxo indevido no Tempo do Natal.
+    if (!colorLower.includes('vermelh') && !colorLower.includes('red')) {
+      colorName = 'Branco / Dourado';
+    }
+    if (titleLower.includes('advento') || titleLower.includes('tempo comum')) {
+      celebrationName = fallback.celebrationTitle;
+    }
+    return {
+      colorName,
+      celebrationName,
+      season: 'Tempo do Natal',
+    };
+  }
+
+  return {
+    colorName,
+    celebrationName,
+    season: inferLiturgicalSeason(celebrationName, fallback.dateStr, colorName),
+  };
+}
+
 export interface DailyLiturgicalContextData {
   colorName: string;
   celebrationName: string;
@@ -244,8 +357,8 @@ export interface DailyLiturgicalContextData {
 
 /**
  * Formata o rótulo central da faixa litúrgica:
- * - Em festas de santos/mártires (especialmente cor vermelha) ou solenidades, exibe o nome da celebração/santo.
- * - Nos demais dias, exibe o tempo litúrgico (ex.: "Tempo do Advento").
+ * - Em festas de santos/mártires (especialmente cor vermelha), Natal/Oitava ou solenidades, exibe a celebração.
+ * - Nos demais dias, exibe o tempo litúrgico.
  */
 export function getLiturgicalStripLabel(
   season: string,
@@ -262,12 +375,19 @@ export function getLiturgicalStripLabel(
     celLower.includes('mártir') ||
     celLower.includes('martir') ||
     celLower.includes('solenidade') ||
+    celLower.includes('oitava') ||
+    celLower.includes('natal') ||
+    celLower.includes('epifania') ||
+    celLower.includes('sagrada família') ||
     celLower.includes('festa') ||
     celLower.includes('nossa senhora') ||
     /^(são|santa|santo)\s/i.test(cel);
 
   if (isSpecialFeast && cel) {
     return cel;
+  }
+  if (season === 'Tempo do Natal') {
+    return getCanonicalLiturgicalFallback().celebrationTitle;
   }
   return season || 'Tempo Comum';
 }
@@ -276,6 +396,7 @@ export function getLiturgicalStripLabel(
  * Obtém cor, celebração e tempo litúrgico do dia no servidor com cache de 1h.
  */
 export async function getDailyLiturgicalContext(): Promise<DailyLiturgicalContextData> {
+  const fallback = getCanonicalLiturgicalFallback();
   try {
     const response = await fetch('https://liturgia.up.railway.app/', {
       signal: AbortSignal.timeout(2500),
@@ -287,24 +408,18 @@ export async function getDailyLiturgicalContext(): Promise<DailyLiturgicalContex
     });
     if (!response.ok) {
       return {
-        colorName: 'Verde',
-        celebrationName: '',
-        season: inferLiturgicalSeason('', undefined, 'Verde'),
+        colorName: fallback.colorName,
+        celebrationName: fallback.celebrationTitle,
+        season: fallback.season,
       };
     }
     const data = (await response.json()) as { cor?: string; liturgia?: string };
-    const colorName = data.cor || 'Verde';
-    const celebrationName = data.liturgia || '';
-    return {
-      colorName,
-      celebrationName,
-      season: inferLiturgicalSeason(celebrationName, undefined, colorName),
-    };
+    return normalizeLiturgicalResponseForDate(data.cor, data.liturgia);
   } catch {
     return {
-      colorName: 'Verde',
-      celebrationName: '',
-      season: inferLiturgicalSeason('', undefined, 'Verde'),
+      colorName: fallback.colorName,
+      celebrationName: fallback.celebrationTitle,
+      season: fallback.season,
     };
   }
 }

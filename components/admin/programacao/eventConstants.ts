@@ -4,6 +4,7 @@ export const EVENT_TYPES = [
   { value: 'liturgico_global', label: 'Solenidade do Calendário Universal', description: 'Semana Santa, Corpus Christi, Natal, Pentecostes' },
   { value: 'padroeiro_ceb', label: 'Festa de Padroeiro de Comunidade (CEB)', description: 'Festa anual da comunidade (CEB) paroquial' },
   { value: 'solenidade_especial', label: 'Celebração ou Jubileu Especial', description: 'Ordinações, crisma paroquial, aniversários de dedicação' },
+  { value: 'ano_jubilar', label: 'Ano Jubilar (Centenário 2026–2027)', description: 'Eventos oficiais da programação do Ano Jubilar Paroquial' },
 ] as const;
 
 import { EVENT_COLOR_PRESETS } from '@/lib/events';
@@ -33,6 +34,8 @@ export function getEventTypeBadge(type: string) {
       return { label: 'Universal / Tríduo', bg: 'bg-purple-500/15 text-purple-300 border-purple-500/30' };
     case 'padroeiro_ceb':
       return { label: 'Festa da CEB', bg: 'bg-blue-500/15 text-blue-300 border-blue-500/30' };
+    case 'ano_jubilar':
+      return { label: 'Ano Jubilar', bg: 'bg-amber-500/15 text-amber-300 border-amber-500/30' };
     case 'solenidade_especial':
     default:
       return { label: 'Solenidade', bg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' };
