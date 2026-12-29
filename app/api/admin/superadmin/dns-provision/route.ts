@@ -91,10 +91,10 @@ export async function POST(req: NextRequest) {
       dns: dnsResult,
       createdMailboxes: createdBoxes,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("[API_DNS_PROVISION_ERROR]", err);
     return NextResponse.json(
-      { error: err.message || "Erro no provisionador DNS Cloudflare." },
+      { error: "Erro no provisionador DNS Cloudflare." },
       { status: 500 }
     );
   }

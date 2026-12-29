@@ -52,7 +52,8 @@ export async function GET(req: NextRequest) {
     .limit(100);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error('[admin/historia/sugestoes GET]', error.message);
+    return NextResponse.json({ error: 'Falha ao listar sugestões.' }, { status: 500 });
   }
 
   const items = await Promise.all(
@@ -113,7 +114,8 @@ export async function PATCH(req: NextRequest) {
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error('[admin/historia/sugestoes PATCH]', error.message);
+    return NextResponse.json({ error: 'Falha ao atualizar sugestão.' }, { status: 500 });
   }
 
   return NextResponse.json({ item: data });
@@ -145,7 +147,8 @@ export async function DELETE(req: NextRequest) {
     .eq('parish_id', targetParishId);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error('[admin/historia/sugestoes DELETE]', error.message);
+    return NextResponse.json({ error: 'Falha ao excluir sugestão.' }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });

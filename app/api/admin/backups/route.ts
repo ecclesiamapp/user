@@ -38,8 +38,9 @@ export async function GET(req: NextRequest) {
     const snapshots = await listParishBackupSnapshots(parishId);
     return NextResponse.json({ snapshots, parishId });
   } catch (err) {
+    console.error('[admin/backups GET]', err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Erro ao consultar backups da paróquia.' },
+      { error: 'Erro ao consultar backups da paróquia.' },
       { status: 500 }
     );
   }
@@ -73,8 +74,9 @@ export async function POST(req: NextRequest) {
     });
     return NextResponse.json({ ok: true, result });
   } catch (err) {
+    console.error('[admin/backups POST]', err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Erro ao gerar backup da paróquia.' },
+      { error: 'Erro ao gerar backup da paróquia.' },
       { status: 500 }
     );
   }

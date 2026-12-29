@@ -78,10 +78,10 @@ export async function GET(req: NextRequest) {
         transationalSubdomain: "notificacoes.catedraldecolatina.org.br",
       },
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("[API_EMAILS_EXCEPTION]", err);
     return NextResponse.json(
-      { error: err.message || "Erro interno do servidor." },
+      { error: "Erro interno do servidor." },
       { status: 500 }
     );
   }
@@ -192,10 +192,10 @@ export async function POST(req: NextRequest) {
       mailbox: newMailbox,
       message: `Caixa postal ${emailAddress} criada com sucesso!`,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("[API_EMAILS_POST_EXCEPTION]", err);
     return NextResponse.json(
-      { error: err.message || "Falha ao processar solicitação." },
+      { error: "Falha ao processar solicitação." },
       { status: 500 }
     );
   }
@@ -267,9 +267,10 @@ export async function PATCH(req: NextRequest) {
       mailbox: updated,
       message: "Caixa postal atualizada com sucesso!",
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    console.error("[API_EMAILS_PATCH_EXCEPTION]", err);
     return NextResponse.json(
-      { error: err.message || "Erro ao atualizar." },
+      { error: "Erro ao atualizar caixa postal." },
       { status: 500 }
     );
   }
@@ -323,9 +324,10 @@ export async function DELETE(req: NextRequest) {
       success: true,
       message: "Caixa postal removida com sucesso.",
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    console.error("[API_EMAILS_DELETE_EXCEPTION]", err);
     return NextResponse.json(
-      { error: err.message || "Erro ao excluir." },
+      { error: "Erro ao excluir caixa postal." },
       { status: 500 }
     );
   }

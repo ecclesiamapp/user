@@ -103,7 +103,8 @@ export async function PATCH(req: NextRequest) {
     .eq('clergy_id', body.clergyId);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error('[admin/secretaria/google-calendar PATCH]', error.message);
+    return NextResponse.json({ error: 'Falha ao atualizar configuração do Google Calendar.' }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });
@@ -136,7 +137,8 @@ export async function DELETE(req: NextRequest) {
     .eq('clergy_id', clergyId);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error('[admin/secretaria/google-calendar DELETE]', error.message);
+    return NextResponse.json({ error: 'Falha ao desconectar Google Calendar.' }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });

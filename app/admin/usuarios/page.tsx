@@ -54,16 +54,22 @@ export default function UsuariosAdminPage() {
     setTimeout(() => setFeedbackMsg(null), 4000);
   }, []);
 
+  const activeParishId = activeParish?.id;
+
   // Buscar Usuários e Logs
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      // 1. Buscar perfis sem expor access_code
-      const { data: usersData, error: usersErr } = await supabase
+      // 1. Buscar perfis sem expor access_code (isolado por paróquia ativa)
+      let usersQuery = supabase
         .from('user_profiles')
         .select(USER_PROFILE_SAFE_COLUMNS)
         .order('role')
         .order('name');
+      if (activeParishId) {
+        usersQuery = usersQuery.eq('parish_id', activeParishId);
+      }
+      const { data: usersData, error: usersErr } = await usersQuery;
 
       if (usersErr) {
         console.error('Erro ao buscar perfis:', usersErr);
@@ -72,12 +78,16 @@ export default function UsuariosAdminPage() {
         setUsers(usersData as UserProfile[]);
       }
 
-      // 2. Buscar logs
-      const { data: logsData, error: logsErr } = await supabase
+      // 2. Buscar logs (isolado por paróquia ativa)
+      let logsQuery = supabase
         .from('community_activity_logs')
         .select('*')
         .order('created_at', { ascending: false })
         .limit(50);
+      if (activeParishId) {
+        logsQuery = logsQuery.eq('parish_id', activeParishId);
+      }
+      const { data: logsData, error: logsErr } = await logsQuery;
 
       if (!logsErr && logsData) {
         setActivityLogs(logsData as CommunityActivityLog[]);
@@ -87,7 +97,7 @@ export default function UsuariosAdminPage() {
     } finally {
       setLoading(false);
     }
-  }, [supabase, showFeedback]);
+  }, [supabase, showFeedback, activeParishId]);
 
   useEffect(() => {
     fetchData();

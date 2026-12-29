@@ -53,7 +53,7 @@ export async function GET(req: NextRequest) {
   } catch (err) {
     console.error('[Cron Backup] Erro:', err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Erro ao gerar backup automático.' },
+      { error: 'Erro ao gerar backup automático.' },
       { status: 500 }
     );
   }

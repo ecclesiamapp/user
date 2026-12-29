@@ -1,4 +1,30 @@
-import { BaseEmailResult, DEFAULT_FROM_EMAIL, escapeHtml, resend } from '@/utils/resend';
+import { type BaseEmailResult, DEFAULT_FROM_EMAIL, escapeHtml, resend } from '@/utils/resend';
+
+export const DEFAULT_SAAS_ADMIN_URL = 'https://ecclesiamapp.com.br';
+
+/**
+ * Resolve a URL base do painel SaaS para links de login e convite administrativo.
+ * Nunca retorna o domínio público da paróquia (pois `/admin` e `/login` são bloqueados lá pelo proxy).
+ */
+export function resolveSaasAdminBaseUrl(
+  requestOrigin?: string | null,
+  configuredSaasUrl: string | undefined = process.env.NEXT_PUBLIC_SAAS_URL
+): string {
+  const configured = configuredSaasUrl?.trim();
+  if (configured && /^https?:\/\//i.test(configured)) {
+    return configured.replace(/\/+$/, '');
+  }
+
+  const origin = (requestOrigin || '').trim().replace(/\/+$/, '');
+  if (
+    origin &&
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)
+  ) {
+    return origin;
+  }
+
+  return DEFAULT_SAAS_ADMIN_URL;
+}
 
 export interface SendUserInviteEmailParams {
   to: string;

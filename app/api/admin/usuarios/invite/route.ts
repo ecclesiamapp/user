@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { requireAuthenticatedAdmin, recordServerAuditEvent } from '@/lib/security/serverAuth';
 import { checkServerRateLimit, extractClientIp, recordServerRateLimitFailure } from '@/lib/security/rateLimit';
-import { sendUserInviteEmail } from '@/lib/notifications/sendUserInviteEmail';
+import {
+  resolveSaasAdminBaseUrl,
+  sendUserInviteEmail,
+} from '@/lib/notifications/sendUserInviteEmail';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,19 +32,6 @@ function formatRoleLabel(role: string, communityName?: string | null): string {
     default:
       return 'Colaborador Paroquial';
   }
-}
-
-function resolveSaasAdminBaseUrl(req: NextRequest): string {
-  const origin = req.nextUrl.origin.replace(/\/+$/, '');
-  if (
-    origin.includes('localhost') ||
-    origin.includes('127.0.0.1') ||
-    origin.includes('ecclesiamapp.com.br') ||
-    origin.endsWith('.vercel.app')
-  ) {
-    return origin;
-  }
-  return 'https://ecclesiamapp.com.br';
 }
 
 /**
@@ -122,7 +112,7 @@ export async function POST(req: NextRequest) {
     if (comm?.name) communityName = comm.name;
   }
 
-  const baseUrl = resolveSaasAdminBaseUrl(req);
+  const baseUrl = resolveSaasAdminBaseUrl(req.nextUrl.origin);
   const loginUrl = `${baseUrl}/login`;
   let actionLink: string | null = null;
 

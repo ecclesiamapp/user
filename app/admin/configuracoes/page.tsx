@@ -15,6 +15,7 @@ import {
 import { SocialIcon } from '@/components/home/FooterSocialLinks';
 import { ParishBackupCard } from '@/components/admin/configuracoes/ParishBackupCard';
 import { createClient } from '@/utils/supabase/client';
+import { useAdminCommunity } from '@/components/admin/context/AdminCommunityContext';
 import {
   CATEDRAL_PARISH_ID,
   DEFAULT_BRAND_IDENTITY,
@@ -23,6 +24,9 @@ import {
 } from '@/lib/brand';
 
 export default function ConfiguracoesAdminPage() {
+  const { activeParish } = useAdminCommunity();
+  const targetParishId = activeParish?.id || CATEDRAL_PARISH_ID;
+
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -49,7 +53,7 @@ export default function ConfiguracoesAdminPage() {
         const { data, error } = await supabase
           .from('parishes')
           .select('name, diocese, address, whatsapp_number, pix_key, pix_key_type, brand_identity')
-          .eq('id', CATEDRAL_PARISH_ID)
+          .eq('id', targetParishId)
           .single();
 
         if (!error && data) {
@@ -80,7 +84,7 @@ export default function ConfiguracoesAdminPage() {
       }
     }
     loadParish();
-  }, []);
+  }, [targetParishId]);
 
   const handleSave = async () => {
     try {
@@ -118,7 +122,7 @@ export default function ConfiguracoesAdminPage() {
           pix_key_type: pixKeyType,
           brand_identity: updatedIdentity,
         })
-        .eq('id', CATEDRAL_PARISH_ID);
+        .eq('id', targetParishId);
 
       if (error) throw error;
 

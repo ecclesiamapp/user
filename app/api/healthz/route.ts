@@ -32,11 +32,11 @@ export async function GET() {
     const latencyMs = Date.now() - startTime;
 
     if (error) {
+      console.error('[healthz] Erro na verificação do banco:', error.message);
       return NextResponse.json(
         {
           status: 'degraded',
           database: 'error',
-          error: error.message,
           latencyMs,
           timestamp: new Date().toISOString()
         },

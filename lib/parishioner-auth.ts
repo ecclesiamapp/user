@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/client';
-import { ParishionerSession } from '@/types/parishioner';
-import { PastoralAppointment, MassIntention } from '@/types';
-import { CATEDRAL_PARISH_ID } from './movements';
+import type { ParishionerSession } from '@/types/parishioner';
+import type { PastoralAppointment, MassIntention } from '@/types';
+import { CATEDRAL_PARISH_ID } from './brand';
 
 const SESSION_STORAGE_KEY = 'ecclesiam_parishioner_session';
 
@@ -75,9 +75,14 @@ export async function fetchParishionerAppointments(
   protocol?: string | null
 ): Promise<PastoralAppointment[]> {
   try {
-    const supabase = createClient();
     const cleanPhone = phone.replace(/\D/g, '');
     const safeProtocol = protocol ? sanitizePostgrestFilterToken(protocol) : '';
+
+    if (cleanPhone.length < 10 && safeProtocol.length < 6) {
+      return [];
+    }
+
+    const supabase = createClient();
 
     // 1. Tentar via RPC Segura (RLS Hardening)
     const { data: rpcData, error: rpcError } = await supabase.rpc(
@@ -126,9 +131,14 @@ export async function fetchParishionerIntentions(
   protocol?: string | null
 ): Promise<MassIntention[]> {
   try {
-    const supabase = createClient();
     const cleanPhone = phone.replace(/\D/g, '');
     const safeProtocol = protocol ? sanitizePostgrestFilterToken(protocol) : '';
+
+    if (cleanPhone.length < 10 && safeProtocol.length < 6) {
+      return [];
+    }
+
+    const supabase = createClient();
 
     // 1. Tentar via RPC Segura (RLS Hardening)
     const { data: rpcData, error: rpcError } = await supabase.rpc(
@@ -177,31 +187,32 @@ export async function cancelParishionerAppointment(
   parishionerPhone?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const supabase = createClient();
-
-    // 1. Tentar via RPC Segura com validação de telefone
-    if (parishionerPhone) {
-      const { data: rpcData, error: rpcError } = await supabase.rpc(
-        'cancel_parishioner_appointment',
-        {
-          p_appointment_id: appointmentId,
-          p_phone: parishionerPhone,
-        }
-      );
-
-      if (!rpcError && rpcData === true) {
-        return { success: true };
-      }
+    const cleanPhone = (parishionerPhone || '').replace(/\D/g, '');
+    if (!appointmentId || cleanPhone.length < 10) {
+      return {
+        success: false,
+        error: 'Informe o telefone com DDD cadastrado no agendamento para confirmar o cancelamento.',
+      };
     }
 
-    // 2. Fallback direto
-    const { error } = await supabase
-      .from('pastoral_appointments')
-      .update({ status: 'cancelado', updated_at: new Date().toISOString() })
-      .eq('id', appointmentId);
+    const supabase = createClient();
+    const { data: rpcData, error: rpcError } = await supabase.rpc(
+      'cancel_parishioner_appointment',
+      {
+        p_appointment_id: appointmentId,
+        p_phone: cleanPhone,
+      }
+    );
 
-    if (error) {
-      return { success: false, error: error.message };
+    if (rpcError) {
+      return { success: false, error: rpcError.message };
+    }
+
+    if (rpcData !== true) {
+      return {
+        success: false,
+        error: 'Não foi possível localizar ou validar a titularidade deste agendamento.',
+      };
     }
 
     return { success: true };
