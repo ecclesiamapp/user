@@ -91,11 +91,11 @@ export function CathedralSpecialEventBanner({ event }: CathedralSpecialEventBann
             />
             <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
               <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border backdrop-blur-md"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border"
                 style={{
-                  backgroundColor: `rgba(${theme.pageBgRgb}, 0.78)`,
+                  backgroundColor: `rgba(${theme.pageBgRgb}, 0.88)`,
                   color: theme.secondary,
-                  borderColor: `${theme.secondary}55`,
+                  borderColor: `${theme.secondary}45`,
                 }}
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -103,7 +103,7 @@ export function CathedralSpecialEventBanner({ event }: CathedralSpecialEventBann
               </span>
 
               <span
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold tracking-wide"
                 style={{
                   backgroundColor: theme.secondary,
                   color: theme.ctaTextOnSecondary,

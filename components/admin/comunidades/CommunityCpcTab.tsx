@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Users, Plus, Trash2, Edit2, Check, User, Phone, Mail, Sparkles, Image as ImageIcon } from 'lucide-react';
+import { Users, Plus, Trash2, Edit2, Check, User, Phone, Mail, Image as ImageIcon } from 'lucide-react';
 import { CommunityLeader } from '@/types';
 import { Button, Input } from '@/components/ui';
 import { ImageUploaderField } from '@/components/admin/shared/ImageUploaderField';
@@ -129,7 +129,7 @@ export function CommunityCpcTab({ leaders = [], onChange }: CommunityCpcTabProps
         <div className="p-4 sm:p-5 rounded-2xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] space-y-4 animate-in fade-in duration-200">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
+              <Users className="w-3.5 h-3.5" />
               <span>{editingIndex !== null ? 'Editar Membro do CPC' : 'Novo Membro do CPC'}</span>
             </span>
           </div>

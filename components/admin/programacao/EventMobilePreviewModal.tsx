@@ -14,7 +14,6 @@ import {
   PartyPopper, 
   User, 
   Users, 
-  Sparkles,
   ChevronRight
 } from 'lucide-react';
 import { ParishSpecialEvent, ParishEventDay } from '@/types';
@@ -135,7 +134,7 @@ export function EventMobilePreviewModal({
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center">
-                  <Sparkles className="w-8 h-8 text-[#FFCC36] mb-1" />
+                  <Calendar className="w-8 h-8 text-[#FFCC36] mb-1" />
                   <span className="text-[10px] text-zinc-400">Cartaz Oficial</span>
                 </div>
               )}

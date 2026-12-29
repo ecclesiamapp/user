@@ -61,11 +61,11 @@ export function EventHeroMobileView({
           </Link>
           <ChevronRight className="w-3.5 h-3.5" style={{ color: eventTheme.textMuted }} />
           <Link
-            href="/programacao"
+            href={event.event_type === 'ano_jubilar' ? '/ano-jubilar' : '/programacao'}
             className="font-medium inline-flex items-center min-h-[44px]"
             style={{ color: eventTheme.secondary }}
           >
-            Programação
+            {event.event_type === 'ano_jubilar' ? 'Ano Jubilar' : 'Programação'}
           </Link>
           <ChevronRight className="w-3.5 h-3.5" style={{ color: eventTheme.textMuted }} />
           <span
@@ -78,28 +78,24 @@ export function EventHeroMobileView({
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider border"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold tracking-wide border"
             style={{
               backgroundColor: `${eventTheme.primary}E6`,
               color: eventTheme.accent,
-              borderColor: `${eventTheme.secondary}75`,
+              borderColor: `${eventTheme.secondary}65`,
             }}
           >
             <CalendarDays className="w-3.5 h-3.5" style={{ color: eventTheme.secondary }} />
             <span>{badgeLabel}</span>
           </span>
 
-          <div
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border"
-            style={{
-              backgroundColor: `${eventTheme.surfaceBg}CC`,
-              borderColor: eventTheme.borderSubtle,
-              color: eventTheme.secondary,
-            }}
+          <span
+            className="inline-flex items-center gap-1.5 text-xs font-semibold"
+            style={{ color: eventTheme.secondary }}
           >
             <Calendar className="w-3.5 h-3.5" style={{ color: eventTheme.secondary }} />
             <span>{formattedDate}</span>
-          </div>
+          </span>
         </div>
       </div>
 
@@ -133,9 +129,9 @@ export function EventHeroMobileView({
                 onOpenLightbox();
               }}
               aria-label="Ver arte em tela cheia"
-              className="absolute top-2.5 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border backdrop-blur-md min-h-[44px] cursor-pointer"
+              className="absolute top-2.5 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border min-h-[44px] cursor-pointer shadow-md"
               style={{
-                backgroundColor: `rgba(${eventTheme.pageBgRgb}, 0.72)`,
+                backgroundColor: `rgba(${eventTheme.pageBgRgb}, 0.88)`,
                 color: eventTheme.textPrimary,
                 borderColor: `${eventTheme.secondary}55`,
               }}

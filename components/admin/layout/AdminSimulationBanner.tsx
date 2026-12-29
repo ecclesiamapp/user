@@ -13,7 +13,7 @@ export function AdminSimulationBanner() {
   }
 
   const roleText =
-    currentUser.role === 'superadmin' ? 'Superadmin (SaaS)' :
+    currentUser.role === 'superadmin' ? 'Administração Master' :
     currentUser.role === 'paroco' ? 'Pároco' :
     currentUser.role === 'vigario' ? 'Vigário Paroquial' :
     currentUser.role === 'secretaria' ? 'Secretaria Paroquial' :

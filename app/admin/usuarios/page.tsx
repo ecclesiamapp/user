@@ -250,8 +250,8 @@ export default function UsuariosAdminPage() {
   };
 
   const visibleUsers = useMemo(() => {
-    return isSuperadmin ? users : users.filter((u) => u.role !== 'superadmin');
-  }, [users, isSuperadmin]);
+    return users.filter((u) => u.role !== 'superadmin');
+  }, [users]);
 
   const pendingCount = useMemo(() => {
     return visibleUsers.filter((u) => u.status === 'pendente').length;
@@ -421,7 +421,7 @@ export default function UsuariosAdminPage() {
         onSave={handleSaveUser}
         userToEdit={userToEdit}
         communities={communities}
-        allowSuperadmin={isSuperadmin}
+        allowSuperadmin={false}
       />
 
       <UserInviteModal

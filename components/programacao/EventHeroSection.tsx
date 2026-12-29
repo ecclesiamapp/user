@@ -19,6 +19,10 @@ import { EventLightboxModal } from './EventLightboxModal';
 import { EventHeroMobileView } from './EventHeroMobileView';
 import { resolveMediaUrl } from '@/lib/media/fallback';
 import { ParishImage } from '@/components/ui/ParishImage';
+import {
+  JubileeCornerOrnament,
+  JubileeMottoFooterStrip,
+} from '@/components/jubilee/JubileeBrandElements';
 
 interface EventHeroSectionProps {
   event: ParishSpecialEvent;
@@ -33,9 +37,15 @@ export function EventHeroSection({
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const eventTheme = getEventTheme(event);
 
-  const formattedDate = formatEventDateRange(event.start_date, event.end_date);
-  const locationName = event.community_name || 'Catedral Sagrado Coração de Jesus (Sede)';
-  const heroImageUrl = resolveMediaUrl(event.banner_url, 'landscape');
+  const isJubilee = event.event_type === 'ano_jubilar';
+  const baseDate = formatEventDateRange(event.start_date, event.end_date);
+  const formattedDate = event.event_time_label ? `${baseDate} • ${event.event_time_label}` : baseDate;
+  const locationName =
+    event.location_label || event.community_name || 'Catedral Sagrado Coração de Jesus (Sede)';
+  const heroImageUrl =
+    isJubilee && !event.banner_url
+      ? '/images/home/centenario-banner.webp'
+      : resolveMediaUrl(event.banner_url, 'landscape');
 
   const canonicalUrl = `https://catedraldecolatina.org.br/programacao/${event.slug}`;
   const [currentUrl, setCurrentUrl] = useState(canonicalUrl);
@@ -56,6 +66,8 @@ export function EventHeroSection({
         return 'Solenidade Universal';
       case 'padroeiro_ceb':
         return 'Festa da Comunidade (CEB)';
+      case 'ano_jubilar':
+        return 'Ano Jubilar • 100 Anos';
       default:
         return 'Solenidade Especial';
     }
@@ -77,6 +89,12 @@ export function EventHeroSection({
       >
         {/* VERSÃO DESKTOP (lg+): ARTE 16:9 FULL-BLEED + MOLDURA NOS 4 CANTOS */}
         <div className="hidden lg:flex relative w-full lg:aspect-[16/8.4] lg:min-h-[630px] lg:max-h-[740px] flex-col justify-between">
+          {isJubilee && (
+            <>
+              <JubileeCornerOrnament position="top-left" />
+              <JubileeCornerOrnament position="top-right" />
+            </>
+          )}
           {heroImageUrl ? (
             <ParishImage
               src={heroImageUrl}
@@ -134,11 +152,11 @@ export function EventHeroSection({
                 </Link>
                 <ChevronRight className="w-3.5 h-3.5" style={{ color: eventTheme.textMuted }} />
                 <Link
-                  href="/programacao"
+                  href={isJubilee ? '/ano-jubilar' : '/programacao'}
                   className="hover:opacity-85 transition-opacity font-medium inline-flex items-center min-h-[36px]"
                   style={{ color: eventTheme.secondary }}
                 >
-                  Programação Especial
+                  {isJubilee ? 'Ano Jubilar (2026–2027)' : 'Programação Especial'}
                 </Link>
                 <ChevronRight className="w-3.5 h-3.5" style={{ color: eventTheme.textMuted }} />
                 <span
@@ -151,11 +169,11 @@ export function EventHeroSection({
 
               <div>
                 <span
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider border shadow-lg"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold tracking-wide border shadow-md"
                   style={{
                     backgroundColor: `${eventTheme.primary}F0`,
                     color: eventTheme.accent,
-                    borderColor: `${eventTheme.secondary}80`,
+                    borderColor: `${eventTheme.secondary}65`,
                   }}
                 >
                   <CalendarDays className="w-3.5 h-3.5" style={{ color: eventTheme.secondary }} />
@@ -165,28 +183,24 @@ export function EventHeroSection({
             </div>
 
             {/* VÉRTICE 2 — TOPO DIREITO: Data, Localização e "Ver Arte" */}
-            <div className="flex flex-col items-end gap-2 text-right">
-              <div className="inline-flex items-center gap-2 flex-wrap justify-end">
-                <div
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border shadow-lg min-h-[38px]"
-                  style={{
-                    backgroundColor: `rgba(${rgb}, 0.85)`,
-                    borderColor: `${eventTheme.secondary}45`,
-                    color: eventTheme.secondary,
-                  }}
+            <div className="flex flex-col items-end gap-1.5 text-right">
+              <div className="inline-flex items-center gap-3 flex-wrap justify-end">
+                <span
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+                  style={{ color: eventTheme.secondary }}
                 >
-                  <Calendar className="w-3.5 h-3.5" style={{ color: eventTheme.secondary }} />
+                  <Calendar className="w-3.5 h-3.5 shrink-0" />
                   <span>{formattedDate}</span>
-                </div>
+                </span>
 
                 {heroImageUrl && (
                   <button
                     type="button"
                     onClick={() => setLightboxOpen(true)}
                     title="Contemplar arte limpa em tela cheia"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all hover:brightness-115 shadow-lg min-h-[38px] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all hover:brightness-115 shadow-md min-h-[38px] cursor-pointer"
                     style={{
-                      backgroundColor: `rgba(${rgb}, 0.85)`,
+                      backgroundColor: `rgba(${rgb}, 0.88)`,
                       color: eventTheme.textPrimary,
                       borderColor: `${eventTheme.secondary}45`,
                     }}
@@ -197,17 +211,13 @@ export function EventHeroSection({
                 )}
               </div>
 
-              <div
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
-                style={{
-                  backgroundColor: `rgba(${rgb}, 0.78)`,
-                  borderColor: `${eventTheme.secondary}28`,
-                  color: eventTheme.textSecondary,
-                }}
+              <span
+                className="inline-flex items-center gap-1.5 text-xs drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]"
+                style={{ color: eventTheme.textSecondary }}
               >
                 <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: eventTheme.secondary }} />
                 <span className="font-medium">{locationName}</span>
-              </div>
+              </span>
             </div>
           </div>
 
@@ -333,6 +343,7 @@ export function EventHeroSection({
           eventTheme={eventTheme}
           onOpenLightbox={() => setLightboxOpen(true)}
         />
+        {isJubilee && <JubileeMottoFooterStrip compact />}
       </section>
 
       <EventLightboxModal

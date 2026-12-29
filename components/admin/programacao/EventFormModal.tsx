@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Sparkles, AlertCircle } from 'lucide-react';
+import { X, CalendarDays, AlertCircle } from 'lucide-react';
 import { ParishSpecialEvent, Community, EventType, EventStatus, EventColorPreset } from '@/types';
 import { createClient } from '@/utils/supabase/client';
 import { EVENT_COLOR_PRESETS } from '@/lib/events';
@@ -214,7 +214,7 @@ export function EventFormModal({
         <div className="flex items-center justify-between pb-4 border-b border-[var(--dash-border)]">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-[#8B1E22]/15 text-[#8B1E22] dark:text-[#FFCC36] border border-[#C8A463]/30">
-              <Sparkles className="w-5 h-5" />
+              <CalendarDays className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-bold text-lg sm:text-xl text-[var(--dash-text-primary)]">

@@ -165,7 +165,7 @@ export function YearEndLiturgySection() {
                     {ev.categoryLabel}
                   </span>
                   {ev.isHeadquarters ? (
-                    <Badge variant="matriz" className="text-[11px]">Catedral Matriz</Badge>
+                    <Badge variant="matriz" className="text-[11px]">Catedral Diocesana</Badge>
                   ) : (
                     <Badge variant="ceb" className="text-[11px]">CEB / Comunidade</Badge>
                   )}

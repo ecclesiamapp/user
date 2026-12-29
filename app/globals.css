@@ -383,24 +383,6 @@ html {
   }
 }
 
-@keyframes jubilee-roll-creases {
-  0% {
-    top: 7%;
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.85;
-  }
-  82% {
-    top: 88%;
-    opacity: 0.55;
-  }
-  100% {
-    top: 94%;
-    opacity: 0;
-  }
-}
-
 @keyframes jubilee-banner-sway {
   0% {
     transform: rotateZ(0deg);
@@ -424,11 +406,6 @@ html {
   will-change: clip-path, transform;
 }
 
-.animate-jubilee-roll-creases {
-  animation: jubilee-roll-creases 1.45s cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
-  will-change: top, opacity;
-}
-
 .animate-jubilee-banner-sway {
   animation: jubilee-banner-sway 2.2s cubic-bezier(0.37, 0, 0.63, 1) 120ms both;
   will-change: transform;
@@ -446,7 +423,6 @@ html {
   .animate-gpu-fade-up,
   .animate-gpu-fade-in,
   .animate-jubilee-banner-unroll,
-  .animate-jubilee-roll-creases,
   .animate-jubilee-banner-sway,
   .animate-pulse,
   .animate-ping {

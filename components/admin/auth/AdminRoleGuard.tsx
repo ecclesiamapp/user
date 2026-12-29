@@ -14,7 +14,7 @@ interface AdminRoleGuardProps {
 }
 
 const ROLE_LABELS: Record<UserRole, string> = {
-  superadmin: 'Superadmin (SaaS)',
+  superadmin: 'Administração Master',
   paroco: 'Pároco',
   vigario: 'Vigário Paroquial',
   secretaria: 'Secretaria Paroquial',
@@ -66,14 +66,16 @@ export function AdminRoleGuard({
               Perfis com permissão autorizada:
             </span>
             <div className="flex flex-wrap justify-center gap-1.5 mt-1">
-              {allowedRoles.map((r) => (
-                <span
-                  key={r}
-                  className="px-2 py-0.5 rounded-md bg-[var(--dash-surface)] border border-[var(--dash-border)] text-[11px] font-semibold text-[var(--dash-text-primary)]"
-                >
-                  {ROLE_LABELS[r]}
-                </span>
-              ))}
+              {allowedRoles
+                .filter((r) => r !== 'superadmin')
+                .map((r) => (
+                  <span
+                    key={r}
+                    className="px-2 py-0.5 rounded-md bg-[var(--dash-surface)] border border-[var(--dash-border)] text-[11px] font-semibold text-[var(--dash-text-primary)]"
+                  >
+                    {ROLE_LABELS[r]}
+                  </span>
+                ))}
             </div>
           </div>
 
@@ -85,7 +87,7 @@ export function AdminRoleGuard({
               </span>
               <div className="flex flex-wrap justify-center gap-1.5">
                 {allUsers
-                  .filter((u) => allowedRoles.includes(u.role))
+                  .filter((u) => u.role !== 'superadmin' && allowedRoles.includes(u.role))
                   .slice(0, 3)
                   .map((u) => (
                     <button

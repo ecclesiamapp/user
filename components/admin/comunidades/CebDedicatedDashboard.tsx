@@ -13,7 +13,6 @@ import {
   Edit3, 
   HeartHandshake, 
   Clock, 
-  Sparkles,
   Phone,
   Newspaper,
   ShieldCheck
@@ -128,7 +127,7 @@ export function CebDedicatedDashboard({
         <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/30 text-xs">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4" />
+              <Church className="w-4 h-4" />
             </div>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--dash-text-muted)] block">Padroeiro(a) & Solenidade</span>

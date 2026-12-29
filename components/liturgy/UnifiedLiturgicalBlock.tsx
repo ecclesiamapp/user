@@ -34,6 +34,7 @@ export function UnifiedLiturgicalBlock({ initialSaint }: UnifiedLiturgicalBlockP
           id="gaveta-liturgia-diaria"
           data-open={isLiturgyOpen}
           aria-hidden={!isLiturgyOpen}
+          inert={!isLiturgyOpen}
           className={`accordion-panel w-full ${isLiturgyOpen ? '' : 'pointer-events-none'}`}
         >
           <div className="accordion-inner">

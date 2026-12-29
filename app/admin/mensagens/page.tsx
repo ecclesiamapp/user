@@ -5,7 +5,6 @@ import {
   BookOpen,
   Plus,
   Star,
-  Sparkles,
   Loader2,
   Check,
   Church,
@@ -224,7 +223,7 @@ export default function AdminMensagensPage() {
       {/* Card Informativo de Destaque da Home */}
       <div className="p-4 rounded-2xl bg-[var(--dash-surface)] border border-[var(--dash-border)] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--dash-text-secondary)]">
         <div className="flex items-center gap-2.5">
-          <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+          <BookOpen className="w-4 h-4 text-amber-500 shrink-0" />
           <span>
             <strong>Regra Visual:</strong> Apenas <strong>1 mensagem</strong> fica ativa em destaque solene na Home por vez, preservando foco e elegância.
           </span>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Landmark } from 'lucide-react';
 import { JUBILEE_MOTTO } from '@/lib/jubilee';
 
 /**
@@ -45,8 +45,8 @@ export function JubileeCornerOrnament({
  */
 export function JubileeSealBadge({ label = '100 Anos • 24/12/2026 a 24/12/2027' }: { label?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#681317] text-[#FAF6F0] border border-[#C8A463]/70 text-xs font-bold uppercase tracking-wider shadow-xs">
-      <Sparkles className="w-3.5 h-3.5 text-[#FFCC36] shrink-0" />
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#681317] text-[#FAF6F0] border border-[#C8A463]/60 text-xs font-bold tracking-wide shadow-xs">
+      <Landmark className="w-3.5 h-3.5 text-[#FFCC36] shrink-0" />
       <span>{label}</span>
     </span>
   );

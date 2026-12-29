@@ -19,13 +19,11 @@ import {
   LiturgicalColorTheme,
 } from '@/lib/liturgy';
 
-const canonicalFallback = getCanonicalLiturgicalFallback();
-
 const initialLiturgicalData: NormalizedLiturgicalData = {
   isLive: false,
-  data: canonicalFallback.dateStr,
-  celebrationTitle: canonicalFallback.celebrationTitle,
-  colorName: canonicalFallback.colorName,
+  data: '',
+  celebrationTitle: 'Liturgia do Dia',
+  colorName: 'Branco / Dourado',
   dia: 'Deus eterno e todo-poderoso, que no vosso imenso amor de Pai nos concedeis mais do que merecemos e pedimos, infundi em nós vossa misericórdia.',
   primeiraLeitura: {
     referencia: 'Gl 3, 7-14',
@@ -52,10 +50,19 @@ export function LiturgicalBanner() {
   const [liturgy, setLiturgy] = useState<NormalizedLiturgicalData>(initialLiturgicalData);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [theme, setTheme] = useState<LiturgicalColorTheme>(
-    getLiturgicalColorTheme(canonicalFallback.colorName)
+    getLiturgicalColorTheme(initialLiturgicalData.colorName)
   );
 
   useEffect(() => {
+    const fb = getCanonicalLiturgicalFallback();
+    setLiturgy((prev) => ({
+      ...prev,
+      data: fb.dateStr,
+      celebrationTitle: fb.celebrationTitle,
+      colorName: fb.colorName,
+    }));
+    setTheme(getLiturgicalColorTheme(fb.colorName));
+
     async function fetchLiturgy() {
       try {
         const res = await fetch('/api/liturgia');
@@ -96,7 +103,7 @@ export function LiturgicalBanner() {
 
               <span className="text-xs font-semibold text-[var(--dash-text-primary)]/80 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#8B1E22] dark:text-[#FFA82A]" />
-                {liturgy.data}
+                {liturgy.data || 'Liturgia de Hoje'}
               </span>
 
               {liturgy.isLive && (

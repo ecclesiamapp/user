@@ -10,7 +10,6 @@ import {
   ChevronRight,
   Edit3,
   Calendar,
-  Sparkles,
   ExternalLink,
   Church,
   Eye,
@@ -57,7 +56,7 @@ export function CommunityCard({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 flex-wrap">
             {community.is_headquarters ? (
-              <Badge variant="matriz">Igreja Matriz (Sede)</Badge>
+              <Badge variant="matriz">Catedral Diocesana (Sede)</Badge>
             ) : (
               <Badge variant="ceb">Comunidade (CEB)</Badge>
             )}
@@ -104,7 +103,7 @@ export function CommunityCard({
           <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--dash-text-secondary)] pt-1">
             {community.foundation_year && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)]">
-                <Sparkles className="w-3 h-3 text-amber-400" />
+                <Church className="w-3 h-3 text-amber-400" />
                 Fundada em {community.foundation_year}
               </span>
             )}

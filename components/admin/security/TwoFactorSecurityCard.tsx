@@ -131,7 +131,7 @@ export function TwoFactorSecurityCard() {
               </h3>
               {isRecommendedRole && (
                 <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                  Recomendado ({currentUser?.role})
+                  Recomendado para Administradores
                 </span>
               )}
             </div>

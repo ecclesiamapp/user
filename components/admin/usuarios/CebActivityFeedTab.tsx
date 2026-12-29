@@ -114,7 +114,7 @@ export function CebActivityFeedTab({
                         : 'border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10'
                     }`}
                   >
-                    {isParish ? '🏛️ Matriz Paroquial' : '⛪ Coordenação Local'}
+                    {isParish ? '🏛️ Catedral Diocesana' : '⛪ Coordenação Local'}
                   </Badge>
 
                   <span className="text-xs font-bold text-[var(--dash-text-primary)]">

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Calendar, FileText, Users, Clock, ShieldCheck, Sparkles, BookOpen } from 'lucide-react';
+import { Calendar, FileText, Users, Clock, ShieldCheck, Heart, BookOpen } from 'lucide-react';
 import { AppointmentsManagerTab } from '@/components/admin/secretaria/AppointmentsManagerTab';
 import { SacramentsManagerTab } from '@/components/admin/secretaria/SacramentsManagerTab';
 import { ClergyManagerTab } from '@/components/admin/secretaria/ClergyManagerTab';
@@ -71,7 +71,7 @@ export default function AdminSecretariaPage() {
               : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)] hover:bg-[var(--dash-surface-hover)]'
           }`}
         >
-          <Sparkles className="w-4 h-4" />
+          <Heart className="w-4 h-4" />
           <span>Intenções para Santa Missa</span>
         </button>
 

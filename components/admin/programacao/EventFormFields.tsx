@@ -2,7 +2,6 @@
 
 import React from 'react';
 import {
-  Sparkles,
   Calendar,
   MapPin,
   Loader2,
@@ -337,7 +336,7 @@ export function EventFormFields({
             </>
           ) : (
             <>
-              <Sparkles className="w-4 h-4 text-amber-200" />
+              <Calendar className="w-4 h-4 text-amber-200" />
               <span>{isEditing ? 'Atualizar Festa' : 'Criar Festa'}</span>
             </>
           )}

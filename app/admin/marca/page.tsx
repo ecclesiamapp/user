@@ -16,7 +16,7 @@ export default function AdminMarcaPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
             <Shield className="w-3.5 h-3.5" />
-            <span>Acesso Exclusivo MAIN ADMIN (Superadmin)</span>
+            <span>Acesso Exclusivo à Governança de Marca</span>
           </div>
 
           <Link

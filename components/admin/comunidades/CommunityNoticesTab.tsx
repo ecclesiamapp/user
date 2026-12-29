@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Bell, Plus, Trash2, Edit2, Check, Sparkles, Printer, RefreshCw } from 'lucide-react';
+import { Bell, Plus, Trash2, Edit2, Check, Printer, RefreshCw } from 'lucide-react';
 import { CommunityNotice } from '@/types';
 import { Button, Input } from '@/components/ui';
 import { NoticeValiditySelector } from '@/components/admin/shared/NoticeValiditySelector';
@@ -161,7 +161,7 @@ export function CommunityNoticesTab({ notices = [], onChange }: CommunityNotices
         <div className="p-4 sm:p-5 rounded-2xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] space-y-4 animate-in fade-in duration-200">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
+              <Bell className="w-3.5 h-3.5" />
               <span>{editingIndex !== null ? 'Editar Comunicado' : 'Novo Comunicado'}</span>
             </span>
           </div>

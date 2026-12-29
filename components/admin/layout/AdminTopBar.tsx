@@ -164,7 +164,7 @@ export function AdminTopBar({ onOpenMobileMenu }: AdminTopBarProps) {
 
         {/* Status de Conexão */}
         <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-600">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           <span className="hidden sm:inline">Online</span>
         </div>
 

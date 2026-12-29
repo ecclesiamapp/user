@@ -209,7 +209,7 @@ export function CommunitiesMap({
                         : 'bg-black/80 text-white/90 opacity-0 group-hover:opacity-100'
                     }`}
                   >
-                    {comm.is_headquarters ? 'Matriz' : comm.name.replace('Comunidade ', '')}
+                    {comm.is_headquarters ? 'Catedral' : comm.name.replace('Comunidade ', '')}
                   </div>
                 </button>
               );
@@ -246,7 +246,7 @@ export function CommunitiesMap({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-[#8B1E22]/10 text-[#8B1E22] dark:text-[#FFA82A]">
-                {activeCommunity.is_headquarters ? 'Igreja Matriz' : 'Comunidade Eclesial'}
+                {activeCommunity.is_headquarters ? 'Catedral Diocesana' : 'Comunidade Eclesial'}
               </span>
               <span className="text-xs text-[var(--dash-text-muted)]">
                 {activeCommunity.neighborhood || activeCommunity.city}

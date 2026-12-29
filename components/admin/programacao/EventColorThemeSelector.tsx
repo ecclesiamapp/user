@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Palette, Check, Sparkles } from 'lucide-react';
+import { Palette, Check } from 'lucide-react';
 import { EventColorPreset } from '@/types';
 import { EVENT_COLOR_PRESETS } from '@/lib/events';
 
@@ -97,7 +97,7 @@ export function EventColorThemeSelector({
       {selectedPreset === 'custom' && (
         <div className="p-4 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/40 space-y-3 animate-in fade-in duration-200">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFA82A] flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Palette className="w-3.5 h-3.5" />
             <span>Configuração de Cores Personalizadas (Hex)</span>
           </span>
 

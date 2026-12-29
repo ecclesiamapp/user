@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { 
   Calendar, 
   MapPin, 
-  Sparkles, 
   Smartphone, 
   Edit3, 
   Trash2, 
@@ -59,7 +58,7 @@ export function EventCard({
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center">
             <div className="w-12 h-12 rounded-2xl bg-[#8B1E22]/20 border border-[#C8A463]/40 flex items-center justify-center text-[#FFCC36] mb-2 shadow-inner">
-              <Sparkles className="w-6 h-6" />
+              <CalendarDays className="w-6 h-6" />
             </div>
             <span className="text-xs font-semibold text-[var(--dash-text-muted)]">
               Cartaz não enviado

@@ -1,6 +1,6 @@
 export const EVENT_TYPES = [
   { value: 'copadroeira', label: 'Festa da Co-Padroeira', description: 'Festividade mariana e da padroeira secundária da paróquia' },
-  { value: 'padroeiro_matriz', label: 'Padroeiro Principal (Matriz)', description: 'Solenidade do Sagrado Coração de Jesus' },
+  { value: 'padroeiro_matriz', label: 'Padroeiro Principal (Catedral)', description: 'Solenidade do Sagrado Coração de Jesus' },
   { value: 'liturgico_global', label: 'Solenidade do Calendário Universal', description: 'Semana Santa, Corpus Christi, Natal, Pentecostes' },
   { value: 'padroeiro_ceb', label: 'Festa de Padroeiro de Comunidade (CEB)', description: 'Festa anual da comunidade (CEB) paroquial' },
   { value: 'solenidade_especial', label: 'Celebração ou Jubileu Especial', description: 'Ordinações, crisma paroquial, aniversários de dedicação' },
@@ -29,7 +29,7 @@ export function getEventTypeBadge(type: string) {
     case 'copadroeira':
       return { label: 'Co-Padroeira', bg: 'bg-[#FFA82A]/15 text-[#FFCC36] border-[#FFA82A]/30' };
     case 'padroeiro_matriz':
-      return { label: 'Padroeiro Matriz', bg: 'bg-[#8B1E22]/20 text-rose-300 border-[#8B1E22]/40' };
+      return { label: 'Padroeiro Catedral', bg: 'bg-[#8B1E22]/20 text-rose-300 border-[#8B1E22]/40' };
     case 'liturgico_global':
       return { label: 'Universal / Tríduo', bg: 'bg-purple-500/15 text-purple-300 border-purple-500/30' };
     case 'padroeiro_ceb':

@@ -16,11 +16,16 @@ const RATE_CFG = {
 };
 
 function resolveSafeRedirectBase(request: NextRequest): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configured && configured.startsWith('http')) {
-    return configured.replace(/\/+$/, '');
+  const origin = request.nextUrl.origin.replace(/\/+$/, '');
+  if (
+    origin.includes('localhost') ||
+    origin.includes('127.0.0.1') ||
+    origin.includes('ecclesiamapp.com.br') ||
+    origin.endsWith('.vercel.app')
+  ) {
+    return origin;
   }
-  return request.nextUrl.origin;
+  return 'https://ecclesiamapp.com.br';
 }
 
 export async function POST(request: NextRequest) {
@@ -83,7 +88,7 @@ export async function POST(request: NextRequest) {
 
     if (mode === 'reset') {
       const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
-        redirectTo: `${redirectBase}/admin?reset=1`,
+        redirectTo: `${redirectBase}/api/auth/callback?next=${encodeURIComponent('/admin?reset=1')}`,
       });
       if (error) {
         console.error('[auth/magic-link] resetPasswordForEmail:', error.message);
@@ -105,8 +110,8 @@ export async function POST(request: NextRequest) {
     const { error } = await supabase.auth.signInWithOtp({
       email: cleanEmail,
       options: {
-        emailRedirectTo: `${redirectBase}/admin`,
-        shouldCreateUser: false,
+        emailRedirectTo: `${redirectBase}/api/auth/callback?next=%2Fadmin`,
+        shouldCreateUser: hasServiceRoleKey(),
       },
     });
 

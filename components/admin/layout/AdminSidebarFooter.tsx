@@ -34,7 +34,7 @@ export function AdminSidebarFooter({
     if (!currentUser) return 'Secretaria Paroquial';
     switch (currentUser.role) {
       case 'superadmin':
-        return 'Superadmin (SaaS)';
+        return 'Administração Master';
       case 'paroco':
         return 'Pároco';
       case 'vigario':

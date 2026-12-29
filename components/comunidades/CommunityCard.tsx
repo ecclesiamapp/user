@@ -147,12 +147,8 @@ export function CommunityCard({ community, schedules = [], onSelectOnMap }: Comm
 
         {/* Horários de Missas e Celebrações da Comunidade */}
         {communitySchedules.length > 0 && (
-          <div className="space-y-1.5 pt-1">
-            <div className="flex items-center gap-1 text-[11px] font-bold text-[var(--dash-text-muted)] uppercase tracking-wider">
-              <Clock className="w-3 h-3 text-[#8B1E22]" />
-              <span>Celebrações & Missas</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
+          <div className="pt-1 flex flex-wrap items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-[#8B1E22] dark:text-[#FFA82A] shrink-0 mr-0.5" />
               {communitySchedules.map((sch) => (
                 <div
                   key={sch.id}
@@ -162,12 +158,11 @@ export function CommunityCard({ community, schedules = [], onSelectOnMap }: Comm
                     {sch.day_of_week.split('-')[0]}:
                   </span>
                   <span>{sch.time}</span>
-                  <span className="text-[10px] text-[var(--dash-text-muted)]">
+                  <span className="text-xs text-[var(--dash-text-muted)]">
                     ({sch.type === 'missa' ? 'Missa' : 'Celebração'})
                   </span>
                 </div>
               ))}
-            </div>
           </div>
         )}
       </div>

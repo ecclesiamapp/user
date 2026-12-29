@@ -11,7 +11,6 @@ import {
   Scissors, 
   Eye, 
   Church, 
-  Sparkles,
   CheckCircle2,
   HelpCircle,
   Download
@@ -58,7 +57,7 @@ export default function MateriaisImpressaoAdminPage() {
       <div className="p-6 rounded-3xl bg-[var(--dash-surface)] border border-[var(--dash-border)] shadow-md grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
         <div className="lg:col-span-2 space-y-3">
           <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
-            <Sparkles className="w-4 h-4" />
+            <Printer className="w-4 h-4" />
             Objetivo da Campanha nos Bancos
           </div>
           <h2 className="text-lg sm:text-xl font-bold text-[var(--dash-text-primary)] font-serif">

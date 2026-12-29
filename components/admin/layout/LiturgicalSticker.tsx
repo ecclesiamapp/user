@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useAdminAppearance } from '@/components/admin/context/AdminAppearanceContext';
-import { Sparkles, Calendar, Info } from 'lucide-react';
+import { Calendar, Info } from 'lucide-react';
 import { LiturgicalColor } from '@/lib/liturgy';
 
 export function LiturgicalSticker() {
@@ -56,15 +56,15 @@ export function LiturgicalSticker() {
       <div
         className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold tracking-wide flex items-center gap-1.5 border shadow-sm transition-all cursor-pointer select-none whitespace-nowrap ${style.pill}`}
       >
-        <span className={`w-2 h-2 rounded-full animate-pulse shrink-0 ${style.dot}`} />
+        <span className={`w-2 h-2 rounded-full shrink-0 ${style.dot}`} />
         <span>{liturgy.tempoLiturgico}</span>
       </div>
 
       {/* Tooltip com Contexto Canônico */}
       {showTooltip && (
         <div className="absolute right-0 top-full mt-2 w-64 p-3 rounded-2xl bg-[#16181B] text-[#EAE3D9] border border-[#C8A463]/40 shadow-xl z-50 text-xs space-y-1.5 animate-fade-in pointer-events-none">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#FFCC36] uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#FFCC36] tracking-wide">
+            <Calendar className="w-3.5 h-3.5" />
             <span>Calendário Litúrgico</span>
           </div>
           <p className="font-semibold text-white leading-tight">

@@ -47,7 +47,7 @@ export function ConfessionsModal({ isOpen, onClose }: ConfessionsModalProps) {
           </div>
 
           <Badge variant="matriz" className="text-[11px] font-bold uppercase tracking-wider mb-2">
-            Sacramento do Perdão & Adoração
+            Sacramento da Reconciliação & Adoração
           </Badge>
           <h2 className="font-cinzel text-xl sm:text-2xl font-bold uppercase tracking-wide">
             Confissões na Catedral

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   Calendar,
   Newspaper,
-  Sparkles,
+  Palette,
   Clock,
   CheckCircle2,
   Church,
@@ -268,7 +268,7 @@ export default function AdminDashboardPage() {
         <Card className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold flex items-center gap-2 text-[var(--dash-text-primary)]">
-              <Sparkles className="w-4 h-4 text-[var(--primary)]" />
+              <Palette className="w-4 h-4 text-[var(--primary)]" />
               Identidade Visual & Theming
             </h2>
             <Link href="/admin/marca" className="text-xs font-semibold text-[var(--primary)] hover:underline">

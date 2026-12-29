@@ -51,7 +51,7 @@ export function HomeHeroSection({
   return (
     <div className="relative w-full -mt-20">
       {/* 1. HERO MONUMENTAL IMERSIVO (Design System Oficial • Vinho Sagrado & Tipografia Editorial) */}
-      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] pt-36 pb-28 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center overflow-hidden bg-[#4A0C0F]">
+      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] pt-[218px] md:pt-36 pb-28 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center overflow-hidden bg-[#4A0C0F]">
         {/* Fotografia Oficial da Catedral de Colatina (Presbitério & Crucifixo centralizados) */}
         <div
           className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 scale-105 z-0"
@@ -74,13 +74,12 @@ export function HomeHeroSection({
           aria-hidden="true"
         />
 
-        {/* Estandarte Oficial 100 Anos (Desktop/Tablet) */}
+        {/* Estandarte Oficial 100 Anos (Desktop/Tablet e Mobile) */}
         <HeroJubileeBannerDesktop />
+        <HeroJubileeBannerMobileBadge />
 
         {/* Conteúdo Centralizado Editorial */}
         <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-center space-y-4 sm:space-y-5">
-          <HeroJubileeBannerMobileBadge />
-
           <span className="font-cinzel text-sm sm:text-xl font-semibold text-[#FAF6F0]/95 tracking-[0.32em] uppercase drop-shadow-sm">
             Paróquia
           </span>
@@ -164,12 +163,12 @@ export function HomeHeroSection({
             </Link>
           </div>
 
-          {/* Coluna 2: Sacramento do Perdão (Confissões) */}
+          {/* Coluna 2: Sacramento da Reconciliação (Confissões) */}
           <div className="flex flex-col justify-between space-y-3 pt-6 md:pt-0 md:px-6">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[#B75319] dark:text-[#FFA82A] text-xs font-bold uppercase tracking-wider">
                 <HeartHandshake className="w-3 h-3 text-[#B75319] dark:text-[#FFA82A]" />
-                Sacramento do Perdão
+                Sacramento da Reconciliação
               </span>
               <h3 className="font-cinzel text-lg font-bold text-[var(--dash-text-primary)] uppercase tracking-wide mt-2">
                 Confissões & Atendimento
@@ -214,7 +213,7 @@ export function HomeHeroSection({
               href="#secretaria"
               className="inline-flex items-center gap-1 text-xs font-bold text-[var(--brand-twilight)] dark:text-[#FFCC36] hover:text-[#FFA82A] transition-colors pt-2 min-h-[44px]"
             >
-              <span>Pedir certidão ou agendamento</span>
+              <span>Solicitar agendamento</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </a>
           </div>

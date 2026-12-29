@@ -141,17 +141,17 @@ export default async function ComunidadesPage() {
             </p>
           </div>
 
-          {/* Chips Inferiores Padronizados */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--dash-surface)]/10 border border-white/10 text-xs font-semibold text-[#FFA82A] backdrop-blur-xs">
+          {/* Resumo Editorial Padronizado */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-[#FFA82A]/95">
+            <span className="inline-flex items-center gap-1.5">
               <Church className="w-3.5 h-3.5 shrink-0" />
               <span>12 Comunidades (CEBs)</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--dash-surface)]/10 border border-white/10 text-xs font-semibold text-[#FFA82A] backdrop-blur-xs">
+            <span className="inline-flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 shrink-0" />
               <span>Rotas Maps & Waze</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--dash-surface)]/10 border border-white/10 text-xs font-semibold text-[#FFA82A] backdrop-blur-xs">
+            <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 shrink-0" />
               <span>Diocese de Colatina</span>
             </span>

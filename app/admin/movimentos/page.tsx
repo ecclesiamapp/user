@@ -6,7 +6,6 @@ import {
   Calendar,
   FileCheck,
   ShieldCheck,
-  Sparkles,
   Loader2,
   RefreshCw,
 } from 'lucide-react';
@@ -169,7 +168,7 @@ export default function AdminMovimentosPage() {
               : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)] hover:bg-[var(--dash-surface-secondary)]'
           }`}
         >
-          <Sparkles className="w-4 h-4" />
+          <Users className="w-4 h-4" />
           <span>Dados dos Movimentos</span>
         </button>
       </div>

@@ -10,7 +10,6 @@ import {
   Loader2, 
   Check, 
   AlertCircle, 
-  Sparkles,
   HeartHandshake,
   Users,
   PartyPopper,
@@ -354,7 +353,7 @@ export function DayScheduleBuilderModal({
             <div className="p-4 sm:p-5 rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/30 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#FFA82A] flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4" />
+                  <CalendarDays className="w-4 h-4" />
                   <span>Configuração do Dia #{selectedDayIndex + 1}</span>
                 </span>
 

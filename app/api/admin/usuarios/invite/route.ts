@@ -31,12 +31,17 @@ function formatRoleLabel(role: string, communityName?: string | null): string {
   }
 }
 
-function resolvePortalBaseUrl(req: NextRequest): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configured && configured.startsWith('http')) {
-    return configured.replace(/\/+$/, '');
+function resolveSaasAdminBaseUrl(req: NextRequest): string {
+  const origin = req.nextUrl.origin.replace(/\/+$/, '');
+  if (
+    origin.includes('localhost') ||
+    origin.includes('127.0.0.1') ||
+    origin.includes('ecclesiamapp.com.br') ||
+    origin.endsWith('.vercel.app')
+  ) {
+    return origin;
   }
-  return req.nextUrl.origin;
+  return 'https://ecclesiamapp.com.br';
 }
 
 /**
@@ -117,7 +122,7 @@ export async function POST(req: NextRequest) {
     if (comm?.name) communityName = comm.name;
   }
 
-  const baseUrl = resolvePortalBaseUrl(req);
+  const baseUrl = resolveSaasAdminBaseUrl(req);
   const loginUrl = `${baseUrl}/login`;
   let actionLink: string | null = null;
 
@@ -127,7 +132,7 @@ export async function POST(req: NextRequest) {
         type: 'invite',
         email: target.email,
         options: {
-          redirectTo: `${baseUrl}/admin`,
+          redirectTo: `${baseUrl}/api/auth/callback?next=%2Fadmin`,
           data: {
             full_name: target.name,
             parish_id: target.parish_id,
@@ -152,7 +157,7 @@ export async function POST(req: NextRequest) {
         type: 'recovery',
         email: target.email,
         options: {
-          redirectTo: `${baseUrl}/admin?reset=1`,
+          redirectTo: `${baseUrl}/api/auth/callback?next=${encodeURIComponent('/admin?reset=1')}`,
         },
       });
 

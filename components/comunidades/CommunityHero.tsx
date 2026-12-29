@@ -43,7 +43,7 @@ export function CommunityHero({
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <div className="inline-flex items-center gap-2 text-[#8B1E22] text-xs font-bold uppercase tracking-widest">
                 <Church className="w-3.5 h-3.5" />
-                <span>{community.is_headquarters ? 'Igreja Matriz • Catedral' : 'Comunidade Eclesial de Base'}</span>
+                <span>{community.is_headquarters ? 'Catedral Diocesana' : 'Comunidade Eclesial de Base'}</span>
               </div>
               <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-semibold tracking-wide shadow-xs ${activeTheme.heroPillClass}`}>
                 <span className={`w-2 h-2 rounded-full ${activeTheme.dotClass}`} />

@@ -79,7 +79,7 @@ export function CommunityHeader({ community, googleMapsUrl }: CommunityHeaderPro
             </div>
             <div className="min-w-0">
               <span className="text-[10px] uppercase font-bold text-amber-600 tracking-wider block">
-                {community.is_headquarters ? 'Igreja Matriz' : 'Comunidade Eclesial'}
+                {community.is_headquarters ? 'Catedral Diocesana' : 'Comunidade Eclesial'}
               </span>
               <p className="text-sm font-bold text-[#2D1A16] truncate font-serif">
                 {community.name}

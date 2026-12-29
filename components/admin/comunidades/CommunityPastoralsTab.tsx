@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { HeartHandshake, Plus, Trash2, Edit2, Check, Sparkles, Clock, User, BookOpen } from 'lucide-react';
+import { HeartHandshake, Plus, Trash2, Edit2, Check, Clock, User, BookOpen } from 'lucide-react';
 import { CommunityPastoralGroup } from '@/types';
 import { Button, Input } from '@/components/ui';
 
@@ -119,7 +119,7 @@ export function CommunityPastoralsTab({ pastoralGroups = [], onChange }: Communi
         <div className="p-4 sm:p-5 rounded-2xl bg-[var(--dash-surface-secondary)] border border-[var(--dash-border)] space-y-4 animate-in fade-in duration-200">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
+              <HeartHandshake className="w-3.5 h-3.5" />
               <span>{editingIndex !== null ? 'Editar Pastoral' : 'Vincular Nova Pastoral'}</span>
             </span>
           </div>
