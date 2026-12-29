@@ -51,7 +51,7 @@ export function HomeHeroSection({
   return (
     <div className="relative w-full -mt-20">
       {/* 1. HERO MONUMENTAL IMERSIVO (Design System Oficial • Vinho Sagrado & Tipografia Editorial) */}
-      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] pt-[218px] md:pt-36 pb-28 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center overflow-hidden bg-[#4A0C0F]">
+      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] pt-[218px] md:pt-[248px] lg:pt-[274px] xl:pt-[294px] pb-28 px-4 sm:px-6 lg:px-8 flex flex-col justify-center md:justify-start items-center text-center overflow-hidden bg-[#4A0C0F]">
         {/* Fotografia Oficial da Catedral de Colatina (Presbitério & Crucifixo centralizados) */}
         <div
           className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 scale-105 z-0"
