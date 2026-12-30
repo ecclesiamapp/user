@@ -10,7 +10,8 @@ import {
   EyeOff,
   Sparkles,
   Church,
-  Calendar
+  Calendar,
+  UserCheck,
 } from 'lucide-react';
 import { MassSchedule } from '@/types';
 import { Badge } from '@/components/ui';
@@ -78,13 +79,21 @@ export function ScheduleItem({
           {schedule.description || `${schedule.day_of_week} às ${schedule.time}`}
         </p>
 
-        <p className="text-xs text-[var(--dash-text-secondary)] flex items-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
-          <span className="font-semibold text-[var(--dash-text-primary)]">
-            {schedule.community?.name || schedule.location_name || 'Comunidade Paroquial'}
+        <p className="text-xs text-[var(--dash-text-secondary)] flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
+            <span className="font-semibold text-[var(--dash-text-primary)]">
+              {schedule.community?.name || schedule.location_name || 'Comunidade Paroquial'}
+            </span>
+            {schedule.community?.is_headquarters && (
+              <span className="text-xs text-amber-500 font-semibold">(Sede)</span>
+            )}
           </span>
-          {schedule.community?.is_headquarters && (
-            <span className="text-[11px] text-amber-400 font-semibold">(Sede)</span>
+          {schedule.clergy?.name && (
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              <UserCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>{schedule.clergy.name}</span>
+            </span>
           )}
         </p>
       </div>

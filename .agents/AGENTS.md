@@ -127,3 +127,17 @@ Por determinação expressa do desenvolvedor (28/10/2026):
 - **O Ecclesiam App NÃO faz captação nem controle do dízimo cadastrado:** O app opera estritamente no campo **pastoral, litúrgico, informativo e catequético** (dimensões bíblicas do dízimo, transparência visual de obras e divulgação da chave PIX oficial da paróquia).
 - **Proibição de Cards e Dashboards Financeiros:** É terminantemente proibido exibir cards ou métricas com valores arrecadados (ex: 'DÍZIMO / PIX (MÊS) R$ 8.420,00') no dashboard do Ecclesiam App. No lugar de métricas financeiras, o dashboard deve exibir métricas estritamente pastorais e de atendimento (ex: 'Secretaria & Intenções', 'Rede Paroquial', 'Missas Semanais', 'Avisos e Notícias').
 
+## Diretriz Mandatória: Composição e Hierarquia de Modais (Anti-Densidade)
+Por determinação expressa do desenvolvedor (30/12/2026), modais de criação/edição **NUNCA** devem empilhar mais de 6–7 campos distintos ou múltiplos blocos temáticos em uma única rolagem vertical longa:
+- **Separação Obrigatória em Abas Hierárquicas:**
+  1. **`1. Essencial`:** apenas campos obrigatórios e decisões principais (Título, Tipo, Vínculo, Datas, Status).
+  2. **`2. Pastoral` / Conteúdo (Opcional):** textos complementares, tema, lema e descrições.
+  3. **`3. Visual & URL` / Avançado:** cores/paleta, upload de imagem, slug e configurações técnicas.
+- **Rodapé Fixo:** botões de `Cancelar` e `Salvar/Atualizar` ficam fixos fora da área de rolagem (`max-h-[60vh] overflow-y-auto` apenas no conteúdo da aba ativa), com `min-h-[44px]`.
+- **Referência:** `components/admin/programacao/EventFormFields.tsx` e `.agents/skills/ux_ui_auditor/SKILL.md`.
+
+## Diretriz Mandatória: Isolamento de Escopo na Agenda Litúrgica (Sede vs Comunidades)
+Por determinação expressa do desenvolvedor (30/12/2026):
+- **Admin da Catedral / Sede (`/admin/horarios`):** deve exibir e gerenciar **exclusivamente os horários da Catedral (Sede)** (`community.is_headquarters = true`), sem misturar horários das Comunidades (CEBs).
+- **Admin das Comunidades (`/admin/comunidades` / contexto da CEB):** os horários de cada Comunidade (CEB) ficam isolados dentro da página/painel administrativo da respectiva comunidade.
+

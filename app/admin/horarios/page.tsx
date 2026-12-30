@@ -2,19 +2,41 @@
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Plus, RefreshCw, Church, CheckCircle2, Filter, Clock } from 'lucide-react';
+import {
+  Plus,
+  RefreshCw,
+  Church,
+  CheckCircle2,
+  Filter,
+  CalendarDays,
+  HeartHandshake,
+} from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
 import { Community, MassSchedule } from '@/types';
 import { Button, Card, Badge, Select } from '@/components/ui';
-import { ScheduleItem, ScheduleFormModal } from '@/components/admin/horarios';
+import {
+  ScheduleFormModal,
+  ScheduleGroupedList,
+  ScheduleGroupMode,
+} from '@/components/admin/horarios';
+
+type ScheduleSector = 'celebracoes' | 'secretaria';
+
+const CELEBRATION_TYPES: MassSchedule['type'][] = [
+  'missa',
+  'celebracao_palavra',
+  'adoracao',
+];
+const SECRETARIA_TYPES: MassSchedule['type'][] = ['confissao', 'expediente'];
 
 function HorariosContent() {
   const searchParams = useSearchParams();
-  const initialCommunityParam = searchParams.get('community_id') || 'all';
+  const communityParam = searchParams.get('community_id') || '';
 
   const [schedules, setSchedules] = useState<MassSchedule[]>([]);
   const [communities, setCommunities] = useState<Community[]>([]);
-  const [selectedCommunityId, setSelectedCommunityId] = useState<string>(initialCommunityParam);
+  const [clergyList, setClergyList] = useState<Array<{ id: string; name: string; role?: string }>>([]);
+  const [activeSector, setActiveSector] = useState<ScheduleSector>('celebracoes');
   const [selectedType, setSelectedType] = useState<string>('all');
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -25,13 +47,19 @@ function HorariosContent() {
 
   const supabase = createClient();
 
-  // Sincronizar com param da URL caso mude externamente
-  useEffect(() => {
-    const param = searchParams.get('community_id');
-    if (param) {
-      setSelectedCommunityId(param);
+  const headquartersCommunity = useMemo(
+    () => communities.find((c) => c.is_headquarters) || communities[0] || null,
+    [communities]
+  );
+
+  const scopedCommunity = useMemo(() => {
+    if (communityParam) {
+      return communities.find((c) => c.id === communityParam) || null;
     }
-  }, [searchParams]);
+    return headquartersCommunity;
+  }, [communities, communityParam, headquartersCommunity]);
+
+  const scopedCommunityId = scopedCommunity?.id || communityParam || '';
 
   const loadData = async () => {
     setLoading(true);
@@ -53,10 +81,21 @@ function HorariosContent() {
         setCommunities(comms as Community[]);
       }
 
-      // 3. Carregar Horários do Supabase
+      // 3. Carregar Clero Ativo
+      const { data: clergyRows } = await supabase
+        .from('clergy')
+        .select('id, name, role')
+        .eq('is_active', true)
+        .order('name');
+
+      if (clergyRows) {
+        setClergyList(clergyRows);
+      }
+
+      // 4. Carregar Horários do Supabase
       const { data: scheds, error } = await supabase
         .from('mass_schedules')
-        .select('*, community:communities(*)')
+        .select('*, community:communities(*), clergy:clergy(id, name, role, photo_url)')
         .order('time');
 
       if (!error && scheds) {
@@ -132,21 +171,40 @@ function HorariosContent() {
     loadData();
   };
 
-  // Filtragem combinada por Comunidade e Tipo
-  const filteredSchedules = useMemo(() => {
-    return schedules.filter((s) => {
-      const matchCommunity =
-        selectedCommunityId === 'all' || s.community_id === selectedCommunityId;
-      const matchType = selectedType === 'all' || s.type === selectedType;
-      return matchCommunity && matchType;
-    });
-  }, [schedules, selectedCommunityId, selectedType]);
+  const scopedSchedules = useMemo(() => {
+    if (!scopedCommunityId) return [];
+    return schedules.filter((s) => s.community_id === scopedCommunityId);
+  }, [schedules, scopedCommunityId]);
 
-  const selectedCommunityName = useMemo(() => {
-    if (selectedCommunityId === 'all') return 'Todas as Comunidades & Catedral';
-    const found = communities.find((c) => c.id === selectedCommunityId);
-    return found ? found.name : 'Comunidade Selecionada';
-  }, [communities, selectedCommunityId]);
+  const sectorCounts = useMemo(() => {
+    let celebracoes = 0;
+    let secretaria = 0;
+    for (const s of scopedSchedules) {
+      if (SECRETARIA_TYPES.includes(s.type)) {
+        secretaria++;
+      } else {
+        celebracoes++;
+      }
+    }
+    return { celebracoes, secretaria };
+  }, [scopedSchedules]);
+
+  // Filtragem combinada por Setor e Tipo dentro da Comunidade/Sede isolada
+  const filteredSchedules = useMemo(() => {
+    const allowedSectorTypes =
+      activeSector === 'celebracoes' ? CELEBRATION_TYPES : SECRETARIA_TYPES;
+
+    return scopedSchedules.filter((s) => {
+      const matchSector = allowedSectorTypes.includes(s.type);
+      const matchType = selectedType === 'all' || s.type === selectedType;
+      return matchSector && matchType;
+    });
+  }, [scopedSchedules, activeSector, selectedType]);
+
+  const handleSectorChange = (sector: ScheduleSector) => {
+    setActiveSector(sector);
+    setSelectedType('all');
+  };
 
   return (
     <div className="space-y-6">
@@ -186,81 +244,152 @@ function HorariosContent() {
         </div>
       )}
 
-      {/* Barra de Filtros (Comunidade & Tipo Litúrgico) */}
-      <Card className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-[var(--dash-text-secondary)] mb-1.5 flex items-center gap-1.5">
-            <Church className="w-3.5 h-3.5 text-[var(--primary)]" />
-            <span>Filtrar por Comunidade (CEB):</span>
-          </label>
-          <Select
-            value={selectedCommunityId}
-            onChange={(e) => setSelectedCommunityId(e.target.value)}
-          >
-            <option value="all">Todas as Comunidades & Catedral</option>
-            {communities.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.is_headquarters ? '⭐ ' : ''}{c.name}
-              </option>
-            ))}
-          </Select>
+      {/* Abas de Setorização: Celebrações vs Secretaria */}
+      <div
+        role="tablist"
+        aria-label="Setores da Agenda Litúrgica"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSector === 'celebracoes'}
+          onClick={() => handleSectorChange('celebracoes')}
+          className={`flex items-center justify-between gap-3 p-4 rounded-2xl border text-left transition-all cursor-pointer min-h-[56px] ${
+            activeSector === 'celebracoes'
+              ? 'border-[var(--primary)] bg-[var(--dash-surface)] shadow-sm ring-1 ring-[var(--primary)]/20'
+              : 'border-[var(--dash-border)] bg-[var(--dash-surface)]/60 hover:bg-[var(--dash-surface)]'
+          }`}
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                activeSector === 'celebracoes'
+                  ? 'bg-[var(--primary)]/15 text-[var(--primary)]'
+                  : 'bg-[var(--dash-surface-secondary)] text-[var(--dash-text-muted)]'
+              }`}
+            >
+              <Church className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-[var(--dash-text-primary)] truncate">
+                Celebrações Litúrgicas
+              </p>
+              <p className="text-xs text-[var(--dash-text-muted)] truncate">
+                Santa Missa, Celebração da Palavra e Adoração
+              </p>
+            </div>
+          </div>
+          <Badge variant={activeSector === 'celebracoes' ? 'active' : 'default'}>
+            {sectorCounts.celebracoes}
+          </Badge>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSector === 'secretaria'}
+          onClick={() => handleSectorChange('secretaria')}
+          className={`flex items-center justify-between gap-3 p-4 rounded-2xl border text-left transition-all cursor-pointer min-h-[56px] ${
+            activeSector === 'secretaria'
+              ? 'border-[var(--primary)] bg-[var(--dash-surface)] shadow-sm ring-1 ring-[var(--primary)]/20'
+              : 'border-[var(--dash-border)] bg-[var(--dash-surface)]/60 hover:bg-[var(--dash-surface)]'
+          }`}
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                activeSector === 'secretaria'
+                  ? 'bg-[var(--primary)]/15 text-[var(--primary)]'
+                  : 'bg-[var(--dash-surface-secondary)] text-[var(--dash-text-muted)]'
+              }`}
+            >
+              <HeartHandshake className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-[var(--dash-text-primary)] truncate">
+                Secretaria & Confissões
+              </p>
+              <p className="text-xs text-[var(--dash-text-muted)] truncate">
+                Atendimento de Confissões e Expediente Paroquial
+              </p>
+            </div>
+          </div>
+          <Badge variant={activeSector === 'secretaria' ? 'active' : 'default'}>
+            {sectorCounts.secretaria}
+          </Badge>
+        </button>
+      </div>
+
+      {/* Barra de Contexto Isolado (Sede ou Comunidade) & Tipo */}
+      <Card className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <div className="flex items-center gap-3 p-3 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)]/60">
+          <div className="w-9 h-9 rounded-xl bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center shrink-0">
+            <Church className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <span className="text-xs font-semibold text-[var(--dash-text-muted)] block">
+              {communityParam ? 'Comunidade em Edição' : 'Escopo Exclusivo da Sede'}
+            </span>
+            <p className="text-sm font-bold text-[var(--dash-text-primary)] truncate">
+              {scopedCommunity?.name || 'Catedral Sagrado Coração de Jesus (Sede)'}
+            </p>
+          </div>
         </div>
 
         <div>
           <label className="block text-xs font-semibold text-[var(--dash-text-secondary)] mb-1.5 flex items-center gap-1.5">
             <Filter className="w-3.5 h-3.5 text-[var(--primary)]" />
-            <span>Tipo de Celebração:</span>
+            <span>
+              {activeSector === 'celebracoes'
+                ? 'Tipo de Celebração:'
+                : 'Tipo de Atendimento:'}
+            </span>
           </label>
           <Select value={selectedType} onChange={(e) => setSelectedType(e.target.value)}>
-            <option value="all">Todos os Tipos de Celebração</option>
-            <option value="missa">Santa Missa</option>
-            <option value="celebracao_palavra">Celebração da Palavra</option>
-            <option value="adoracao">Adoração ao Santíssimo</option>
-            <option value="confissao">Atendimento de Confissões</option>
-            <option value="expediente">Expediente Paroquial</option>
+            {activeSector === 'celebracoes' ? (
+              <>
+                <option value="all">Todas as Celebrações</option>
+                <option value="missa">Santa Missa</option>
+                <option value="celebracao_palavra">Celebração da Palavra</option>
+                <option value="adoracao">Adoração ao Santíssimo</option>
+              </>
+            ) : (
+              <>
+                <option value="all">Todos os Atendimentos</option>
+                <option value="confissao">Atendimento de Confissões</option>
+                <option value="expediente">Expediente Paroquial</option>
+              </>
+            )}
           </Select>
         </div>
       </Card>
 
-      {/* Lista de Horários */}
-      <div className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] overflow-hidden shadow-xs">
-        <div className="p-4 border-b border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] text-xs font-semibold text-[var(--dash-text-secondary)] uppercase tracking-wider flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-amber-500" />
-            <span>Escala Litúrgica: {selectedCommunityName}</span>
-          </div>
-          <Badge variant="default">{filteredSchedules.length} Exibidos</Badge>
+      {/* Lista Agrupada por Dia da Semana */}
+      {loading ? (
+        <div className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] p-12 flex flex-col items-center justify-center space-y-3">
+          <RefreshCw className="w-8 h-8 animate-spin text-[var(--primary)]" />
+          <p className="text-sm text-[var(--dash-text-secondary)]">Carregando escala litúrgica...</p>
         </div>
-
-        {loading ? (
-          <div className="p-12 flex flex-col items-center justify-center space-y-3">
-            <RefreshCw className="w-8 h-8 animate-spin text-[var(--primary)]" />
-            <p className="text-sm text-[var(--dash-text-secondary)]">Carregando escala litúrgica...</p>
-          </div>
-        ) : filteredSchedules.length === 0 ? (
-          <div className="p-12 text-center space-y-2">
-            <p className="text-sm font-semibold text-[var(--dash-text-primary)]">
-              Nenhum horário encontrado para este filtro
-            </p>
-            <p className="text-xs text-[var(--dash-text-secondary)]">
-              Altere a comunidade selecionada ou clique em "Adicionar Horário" para cadastrar.
-            </p>
-          </div>
-        ) : (
-          <div className="divide-y divide-[var(--dash-border)]">
-            {filteredSchedules.map((schedule) => (
-              <ScheduleItem
-                key={schedule.id}
-                schedule={schedule}
-                onEdit={handleEdit}
-                onDelete={handleDelete}
-                onToggleActive={handleToggleActive}
-                isActionLoading={actionLoadingId === schedule.id}
-              />
-            ))}
-          </div>
-        )}
-      </div>
+      ) : filteredSchedules.length === 0 ? (
+        <div className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] p-12 text-center space-y-2">
+          <p className="text-sm font-semibold text-[var(--dash-text-primary)]">
+            Nenhum horário encontrado em {activeSector === 'celebracoes' ? 'Celebrações Litúrgicas' : 'Secretaria & Confissões'}
+          </p>
+          <p className="text-xs text-[var(--dash-text-secondary)]">
+            Clique em &quot;Adicionar Horário&quot; para cadastrar um horário para {scopedCommunity?.name || 'a Catedral'}.
+          </p>
+        </div>
+      ) : (
+        <ScheduleGroupedList
+          schedules={filteredSchedules}
+          groupBy="day"
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+          onToggleActive={handleToggleActive}
+          actionLoadingId={actionLoadingId}
+        />
+      )}
 
       {/* Modal de Formulário (Criação e Edição) */}
       <ScheduleFormModal
@@ -268,8 +397,10 @@ function HorariosContent() {
         onClose={() => setIsModalOpen(false)}
         onSuccess={handleSuccess}
         scheduleToEdit={scheduleToEdit}
-        communities={communities}
-        initialCommunityId={selectedCommunityId}
+        communities={scopedCommunity ? [scopedCommunity] : communities}
+        clergyList={clergyList}
+        initialCommunityId={scopedCommunityId}
+        initialType={activeSector === 'secretaria' ? 'confissao' : 'missa'}
         parishId={parishId}
       />
     </div>

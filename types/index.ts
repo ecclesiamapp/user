@@ -108,6 +108,13 @@ export interface MassSchedule {
   parish_id: string;
   community_id: string;
   community?: Community;
+  clergy_id?: string | null;
+  clergy?: {
+    id: string;
+    name: string;
+    role?: string;
+    photo_url?: string | null;
+  } | null;
   day_of_week: 'Domingo' | 'Segunda-feira' | 'Terça-feira' | 'Quarta-feira' | 'Quinta-feira' | 'Sexta-feira' | 'Sábado';
   time: string; // formato "07:00", "19:30"
   type: 'missa' | 'confissao' | 'adoracao' | 'expediente' | 'celebracao_palavra';

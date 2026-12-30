@@ -85,3 +85,16 @@ G:\Meu Drive\TRABALHOS\01 - NEGÓCIOS E PROJETOS ATIVOS\START\01 - CLIENTES E PR
 - `LOGO EA NEGATIVO.png` — Versão negativa (fundos escuros)
 
 > **Nota White-Label:** Esses ativos pertencem exclusivamente à marca **Ecclesiam App** (camada SaaS / administrativa / homologação). No portal público final da paróquia, utilize sempre o brasão/logo da paróquia cliente.
+
+---
+
+## 🧩 Regra de Composição e Hierarquia de Modais (Anti-Densidade)
+
+Modais de criação e edição **NUNCA** devem empilhar mais de 6–7 campos distintos ou múltiplos blocos temáticos em uma única rolagem vertical longa. Sempre que um modal possuir campos obrigatórios, conteúdos opcionais e configurações visuais/avançadas, aplique obrigatoriamente a **Arquitetura em 3 Camadas (Abas Hierárquicas)**:
+
+1. **Aba `1. Essencial` (Foco Primário):** apenas campos obrigatórios e decisões principais (ex: Título, Tipo, Local/Vínculo, Datas, Status/Visibilidade). Deve caber com folga na tela sem rolagem pesada.
+2. **Aba `2. Pastoral` / Conteúdo (Opcional):** textos complementares, tema, lema, observações e descrições longas.
+3. **Aba `3. Visual & URL` / Avançado:** paleta/tema cromático, upload de imagem/mídia, slug de URL e configurações técnicas.
+4. **Rodapé Fixo:** os botões de ação (`Cancelar` e `Salvar/Atualizar`) devem permanecer fixos fora da área de rolagem (`max-h-[60vh] overflow-y-auto` apenas no corpo da aba ativa), sempre acessíveis com `min-h-[44px]`.
+
+*Referência implementada:* [`EventFormFields.tsx`](file:///c:/Users/Start/ecclesiam-app/components/admin/programacao/EventFormFields.tsx).

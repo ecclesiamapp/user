@@ -13,13 +13,21 @@ import { createClient } from '@/utils/supabase/client';
 import { Community, MassSchedule } from '@/types';
 import { Button, Input, Select } from '@/components/ui';
 
+interface ClergyOption {
+  id: string;
+  name: string;
+  role?: string;
+}
+
 interface ScheduleFormModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess: (msg: string) => void;
   scheduleToEdit?: MassSchedule | null;
   communities: Community[];
+  clergyList?: ClergyOption[];
   initialCommunityId?: string;
+  initialType?: MassSchedule['type'];
   parishId: string;
 }
 
@@ -29,10 +37,13 @@ export function ScheduleFormModal({
   onSuccess,
   scheduleToEdit,
   communities,
+  clergyList = [],
   initialCommunityId,
+  initialType = 'missa',
   parishId,
 }: ScheduleFormModalProps) {
   const [communityId, setCommunityId] = useState('');
+  const [clergyId, setClergyId] = useState('');
   const [dayOfWeek, setDayOfWeek] = useState<MassSchedule['day_of_week']>('Domingo');
   const [time, setTime] = useState('07:00');
   const [type, setType] = useState<MassSchedule['type']>('missa');
@@ -47,6 +58,7 @@ export function ScheduleFormModal({
   useEffect(() => {
     if (scheduleToEdit) {
       setCommunityId(scheduleToEdit.community_id);
+      setClergyId(scheduleToEdit.clergy_id || '');
       setDayOfWeek(scheduleToEdit.day_of_week);
       setTime(scheduleToEdit.time);
       setType(scheduleToEdit.type);
@@ -58,14 +70,15 @@ export function ScheduleFormModal({
           ? initialCommunityId
           : communities[0]?.id || ''
       );
+      setClergyId('');
       setDayOfWeek('Domingo');
       setTime('07:00');
-      setType('missa');
+      setType(initialType);
       setDescription('');
       setIsActive(true);
     }
     setErrorMsg(null);
-  }, [scheduleToEdit, isOpen, initialCommunityId, communities]);
+  }, [scheduleToEdit, isOpen, initialCommunityId, initialType, communities]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -85,6 +98,7 @@ export function ScheduleFormModal({
       const payload = {
         parish_id: parishId,
         community_id: communityId,
+        clergy_id: clergyId || null,
         day_of_week: dayOfWeek,
         time: time.trim(),
         type,
@@ -201,6 +215,19 @@ export function ScheduleFormModal({
             <option value="adoracao">Adoração ao Santíssimo</option>
             <option value="confissao">Atendimento de Confissões</option>
             <option value="expediente">Expediente Paroquial</option>
+          </Select>
+
+          <Select
+            label="Sacerdote Responsável (Opcional)"
+            value={clergyId}
+            onChange={(e) => setClergyId(e.target.value)}
+          >
+            <option value="">Escala Paroquial / Sacerdote de Plantão</option>
+            {clergyList.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}{p.role ? ` (${p.role})` : ''}
+              </option>
+            ))}
           </Select>
 
           <Input
