@@ -313,6 +313,16 @@
 - [ ] **TASK-107:** **Personalizar cards do Ano Jubilar (`/ano-jubilar`) e eliminar redundância de `/programacao/jubilar-*`** — Enriquecer os cards de `/ano-jubilar` com descrição completa, horário, local, compartilhar no WhatsApp e mapa (modal/expansão direta no card), evitando redirecionamento redundante para páginas separadas sem conteúdo extra. *(~25 a 35 min)*
 - [ ] **TASK-108:** **Investigar erro `(stale) Webpack` / `getCanonicalLiturgicalFallback is not a function` em dev (Próxima Sessão)** — Auditar cache do Service Worker (`public/sw.js`) e chunks `.next/dev` para garantir bypass total de cache em desenvolvimento. *(~15 a 20 min)*
 
+---
+
+## 📋 FASE 24: Pós-Apresentação — Admin dos Mini-Sites das Comunidades & Níveis de Permissão
+* **Objetivo:** Refinar a experiência administrativa das Comunidades (CEBs), substituindo modais densos por páginas dedicadas e escopando o sistema de permissões (RBAC) após a apresentação ao pároco.
+
+### Tarefas Técnicas & Entregas:
+- [ ] **TASK-109:** **Auditar admin dos mini-sites das comunidades** (revisão ponta a ponta da gestão de cada CEB: horários isolados da comunidade, avisos, coordenação, fotos e integração com `/comunidades/[slug]`). *(~35 a 45 min)*
+- [ ] **TASK-110:** **Criar página administrativa dedicada para cada mini-site de comunidade** (substituir o modal atual — que ficou muito denso — por rota própria `/admin/comunidades/[id]` com abas hierárquicas e navegação limpa). *(~45 a 60 min)*
+- [ ] **TASK-111:** **Escopar o sistema de níveis de permissão (RBAC)** (definir e documentar via `/grill-me` à catedral de permissões por papel: `superadmin`, `paroco`, `vigario`, `secretaria`, `pascom`, `coordenador_ceb`, módulos e isolamento por comunidade/paróquia). *(~45 a 60 min)*
+
 
 
 

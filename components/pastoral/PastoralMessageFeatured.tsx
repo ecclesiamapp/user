@@ -97,9 +97,24 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
         </Link>
       </div>
 
-      {/* Seletor de Autor / Carta (Bispo à esquerda, Pároco à direita) */}
+      {/* Seletor de Autor / Carta (Bispo à esquerda, Pároco à direita) com pílula deslizante */}
       {messageList.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] shadow-2xs">
+        <div
+          className="relative grid p-1.5 bg-[var(--dash-surface)] rounded-2xl border border-[var(--dash-border)] shadow-2xs"
+          style={{
+            gridTemplateColumns: `repeat(${messageList.length}, minmax(0, 1fr))`,
+          }}
+        >
+          {/* Indicador deslizante horizontal acelerado por GPU */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-[#8B1E22] shadow-xs transition-transform duration-300 ease-out will-change-transform"
+            style={{
+              width: `calc((100% - 12px) / ${messageList.length})`,
+              transform: `translateX(${activeIndex * 100}%)`,
+            }}
+          />
+
           {messageList.map((msg, idx) => {
             const isSelected = idx === activeIndex;
             const isMsgBispo = msg.author_type === 'bispo';
@@ -109,10 +124,10 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
                 key={msg.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`flex-1 min-w-[200px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[44px] cursor-pointer text-left ${
+                className={`relative z-10 flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors duration-200 min-h-[44px] cursor-pointer text-left min-w-0 ${
                   isSelected
-                    ? 'bg-[#8B1E22] text-white shadow-xs'
-                    : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)] hover:bg-[var(--dash-bg)]'
+                    ? 'text-slate-50'
+                    : 'text-[var(--dash-text-secondary)] hover:text-[var(--dash-text-primary)]'
                 }`}
               >
                 <div className="w-7 h-7 rounded-lg overflow-hidden shrink-0 border border-white/20 bg-stone-800">
@@ -133,12 +148,12 @@ export function PastoralMessageFeatured({ message, messages }: PastoralMessageFe
                   )}
                 </div>
 
-                <div className="truncate">
+                <div className="truncate min-w-0">
                   <span className="block truncate">
                     {isMsgBispo ? 'Carta do Bispo' : 'Palavra do Pároco'}
                   </span>
                   <span
-                    className={`block text-[10px] font-normal truncate ${
+                    className={`block text-xs font-normal truncate transition-colors duration-200 ${
                       isSelected ? 'text-amber-200' : 'text-[var(--dash-text-muted)]'
                     }`}
                   >

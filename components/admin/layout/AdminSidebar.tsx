@@ -63,7 +63,7 @@ const NAV_GROUPS: NavGroup[] = [
     defaultOpen: true,
     items: [
       { href: '/admin/programacao', label: 'Festas & Solenidades', icon: CalendarDays },
-      { href: '/admin/horarios', label: 'Agenda Litúrgica', icon: Calendar },
+      { href: '/admin/horarios', label: 'Programação Paroquial', icon: Calendar },
       { href: '/admin/comunidades', label: '12 Comunidades', icon: MapPin },
       { href: '/admin/folhetos', label: 'Folhetos Litúrgicos', icon: FileText },
       { href: '/admin/movimentos', label: 'Movimentos', icon: Users },
@@ -132,7 +132,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
       const cebItems: NavItem[] = [
         { href: '/admin/comunidades', label: 'Minha Comunidade', icon: MapPin, exact: true },
       ];
-      if (hasModulePermission('horarios')) cebItems.push({ href: '/admin/horarios', label: 'Agenda Litúrgica', icon: Calendar });
+      if (hasModulePermission('horarios')) cebItems.push({ href: '/admin/horarios', label: 'Programação Paroquial', icon: Calendar });
       if (hasModulePermission('avisos')) cebItems.push({ href: '/admin/conteudo', label: 'Avisos da Comunidade', icon: Newspaper });
       if (hasModulePermission('galerias')) cebItems.push({ href: '/admin/galerias', label: 'Fotos & Galerias', icon: ImageIcon });
       if (hasModulePermission('dizimo')) cebItems.push({ href: '/admin/dizimo', label: 'Pastoral do Dízimo', icon: HeartHandshake });

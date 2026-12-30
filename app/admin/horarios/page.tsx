@@ -213,7 +213,7 @@ function HorariosContent() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold tracking-tight text-[var(--dash-text-primary)]">
-              Agenda Litúrgica e Celebrações
+              Programação Paroquial
             </h1>
             <Badge variant="active">{filteredSchedules.length} Horários</Badge>
           </div>
