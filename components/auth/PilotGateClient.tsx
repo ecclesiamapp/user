@@ -102,6 +102,8 @@ function PilotGateForm({ gate }: { gate: PublicStagingGateView }) {
           <div
             className="mx-auto w-16 h-16 rounded-2xl flex items-center justify-center overflow-hidden border shadow-xs"
             style={{
+              width: 64,
+              height: 64,
               backgroundColor: `${accentColor}12`,
               borderColor: `${accentColor}35`,
               color: accentColor,
@@ -111,7 +113,10 @@ function PilotGateForm({ gate }: { gate: PublicStagingGateView }) {
               <img
                 src={gate.logoUrl}
                 alt={`Brasão de ${gate.parishName}`}
+                width={52}
+                height={52}
                 onError={() => setLogoError(true)}
+                style={{ width: 52, height: 52, objectFit: 'contain' }}
                 className="w-full h-full object-contain p-1.5"
               />
             ) : (

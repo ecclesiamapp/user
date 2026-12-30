@@ -235,6 +235,9 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
               <img
                 src="/images/brand/ea-negativo.webp"
                 alt="Ecclesiam App"
+                width={24}
+                height={24}
+                style={{ width: 24, height: 24, objectFit: 'contain' }}
                 className="w-full h-full object-contain"
               />
             </div>

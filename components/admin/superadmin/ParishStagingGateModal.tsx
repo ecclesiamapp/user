@@ -369,6 +369,9 @@ export function ParishStagingGateModal({
                     <img
                       src={effectiveLogo}
                       alt={`Logo de ${parish.name}`}
+                      width={48}
+                      height={48}
+                      style={{ width: 48, height: 48, objectFit: 'contain' }}
                       className="w-full h-full object-contain p-1.5"
                     />
                   ) : (
