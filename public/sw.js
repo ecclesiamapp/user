@@ -5,7 +5,7 @@
  * Bloqueia expressamente rotas administrativas, autenticação, Área do Fiel (/meu-espaco) e mutações.
  */
 
-const CACHE_VERSION = 'ecclesiam-public-v6';
+const CACHE_VERSION = 'ecclesiam-public-v7';
 
 const PRECACHE_ASSETS = [
   '/manifest.webmanifest',
@@ -14,9 +14,11 @@ const PRECACHE_ASSETS = [
 ];
 
 const BLOCKED_PATH_PREFIXES = [
+  '/acesso-piloto',
   '/admin',
   '/login',
   '/meu-espaco',
+  '/api/pilot-access',
   '/api/admin',
   '/api/auth',
   '/api/upload',
@@ -157,6 +159,9 @@ async function networkFirstNavigation(request) {
   const cache = await caches.open(CACHE_VERSION);
   try {
     const networkResponse = await fetch(request);
+    if (networkResponse.type === 'opaqueredirect') {
+      return networkResponse;
+    }
     if (isResponseCacheable(networkResponse)) {
       cache.put(request, networkResponse.clone()).catch(() => undefined);
     }
