@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import {
   MapPin,
@@ -23,19 +23,33 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl';
 interface CommunitiesMapProps {
   communities: Community[];
   selectedCommunityId?: string;
+  focusTrigger?: number;
   onSelectCommunity?: (community: Community) => void;
 }
 
 export function CommunitiesMap({
   communities,
   selectedCommunityId,
+  focusTrigger = 0,
   onSelectCommunity
 }: CommunitiesMapProps) {
   const { theme: liturgicalTheme } = useLiturgicalContext();
   const [activeId, setActiveId] = useState<string>(
     selectedCommunityId || communities.find((c) => c.is_headquarters)?.id || communities[0]?.id || ''
   );
-  const [mapMode, setMapMode] = useState<'vector' | 'satellite'>('vector');
+  const [mapMode, setMapMode] = useState<'vector' | 'satellite'>(
+    focusTrigger > 0 ? 'satellite' : 'vector'
+  );
+
+  // Ao clicar em "Ver no mapa" em um card, foca a comunidade e abre diretamente a aba Navegador GPS
+  useEffect(() => {
+    if (selectedCommunityId) {
+      setActiveId(selectedCommunityId);
+    }
+    if (focusTrigger > 0) {
+      setMapMode('satellite');
+    }
+  }, [selectedCommunityId, focusTrigger]);
 
   const activeCommunity = useMemo(() => {
     return communities.find((c) => c.id === activeId) || communities[0];
@@ -284,10 +298,10 @@ export function CommunitiesMap({
             </a>
 
             <Link
-              href={`/comunidades/${slug}`}
+              href={activeCommunity.is_headquarters ? '/' : `/comunidades/${slug}`}
               className="inline-flex items-center gap-1 text-xs font-bold text-[var(--dash-text-primary)] hover:text-[#8B1E22] bg-[var(--dash-bg)] border border-[var(--dash-border)] px-3 py-2.5 rounded-xl transition-all min-h-[44px]"
             >
-              <span>Ver Comunidade</span>
+              <span>{activeCommunity.is_headquarters ? 'Acessar Portal' : 'Acessar Mini-Site'}</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
           </div>

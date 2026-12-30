@@ -58,18 +58,36 @@ test('proxy retorna 401 JSON para /api/admin/** e /api/upload sem sessão JWT', 
   }
 });
 
-test('proxy bloqueia /admin e /login no domínio público da paróquia', async () => {
-  const reqParishAdmin = new NextRequest(
-    'https://catedraldecolatina.org.br/admin',
-    {
-      headers: { host: 'catedraldecolatina.org.br' },
+test('proxy redireciona /admin no domínio da paróquia para /login local ou SaaS conforme flag', async () => {
+  const prevFlag = process.env.ENFORCE_SAAS_ADMIN_DOMAIN;
+  try {
+    delete process.env.ENFORCE_SAAS_ADMIN_DOMAIN;
+    const reqParishAdmin = new NextRequest(
+      'https://catedraldecolatina.org.br/admin',
+      {
+        headers: { host: 'catedraldecolatina.org.br' },
+      }
+    );
+    const resLocal = await proxy(reqParishAdmin);
+    assert.equal(resLocal.status, 307);
+    assert.equal(
+      resLocal.headers.get('location'),
+      'https://catedraldecolatina.org.br/login'
+    );
+
+    process.env.ENFORCE_SAAS_ADMIN_DOMAIN = 'true';
+    const resSaas = await proxy(reqParishAdmin);
+    assert.equal(resSaas.status, 307);
+    assert.equal(
+      resSaas.headers.get('location'),
+      'https://ecclesiamapp.com.br/login'
+    );
+  } finally {
+    if (prevFlag === undefined) {
+      delete process.env.ENFORCE_SAAS_ADMIN_DOMAIN;
+    } else {
+      process.env.ENFORCE_SAAS_ADMIN_DOMAIN = prevFlag;
     }
-  );
-  const res = await proxy(reqParishAdmin);
-  assert.equal(res.status, 307);
-  assert.equal(
-    res.headers.get('location'),
-    'https://ecclesiamapp.com.br/login'
-  );
+  }
 });
 

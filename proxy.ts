@@ -106,8 +106,9 @@ export async function proxy(request: NextRequest) {
   }
 
   // 1. No domínio público da Paróquia (ex: catedraldecolatina.org.br):
-  // Bloquear qualquer acesso a /admin ou /login e enviar para o domínio SaaS ecclesiamapp.com.br
+  // Redireciona /admin ou /login para ecclesiamapp.com.br apenas quando ENFORCE_SAAS_ADMIN_DOMAIN=true
   if (
+    process.env.ENFORCE_SAAS_ADMIN_DOMAIN === 'true' &&
     isParishPublicDomain &&
     (pathname.startsWith('/admin') || pathname.startsWith('/login'))
   ) {

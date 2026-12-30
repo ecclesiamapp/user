@@ -141,3 +141,10 @@ Por determinação expressa do desenvolvedor (30/12/2026):
 - **Admin da Catedral / Sede (`/admin/horarios`):** deve exibir e gerenciar **exclusivamente os horários da Catedral (Sede)** (`community.is_headquarters = true`), sem misturar horários das Comunidades (CEBs).
 - **Admin das Comunidades (`/admin/comunidades` / contexto da CEB):** os horários de cada Comunidade (CEB) ficam isolados dentro da página/painel administrativo da respectiva comunidade.
 
+## Diretriz Mandatória: Regra de Escopo da Sede (Catedral / Paróquia Principal) na Galeria de Comunidades (Todos os Clientes)
+Por determinação expressa do desenvolvedor (30/12/2026), válida como regra padrão para **todos os futuros clientes (multi-tenant)** do Ecclesiam App:
+- **A Sede NÃO possui Mini-Site próprio:** O portal principal da paróquia/catedral (`/`) já é o site oficial da Sede. Portanto, não deve ser renderizado um mini-site em `/comunidades/[slug]` para registros com `is_headquarters = true`.
+- **Card da Sede em `/comunidades`:** O card da Sede (`community.is_headquarters = true`) existe na galeria exclusivamente para indicar que a Catedral/Paróquia Sede também faz parte da rede de comunidades. Todos os seus pontos de clique (miniatura, título e botão principal — ex: *"Acessar Portal da Catedral"* ou *"Acessar Portal da Paróquia"*) devem apontar diretamente para `/`.
+- **Proteção na Rota Dinâmica (`/comunidades/[slug]`):** Caso haja acesso direto ao slug da Sede, a página deve executar `redirect('/')` antes de renderizar o layout de mini-site.
+
+

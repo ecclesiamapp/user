@@ -49,3 +49,10 @@ Por determinação expressa do desenvolvedor (28/10/2026):
 - **O Ecclesiam App NÃO faz captação nem controle do dízimo cadastrado:** O app opera estritamente no campo **pastoral, litúrgico, informativo e catequético** (dimensões bíblicas do dízimo, transparência visual de obras e divulgação da chave PIX oficial da paróquia).
 - **Proibição de Cards e Dashboards Financeiros:** É terminantemente proibido exibir cards ou métricas com valores arrecadados (ex: 'DÍZIMO / PIX (MÊS) R$ 8.420,00') no dashboard do Ecclesiam App. No lugar de métricas financeiras, o dashboard deve exibir métricas estritamente pastorais e de atendimento (ex: 'Secretaria & Intenções', 'Rede Paroquial', 'Missas Semanais', 'Avisos e Notícias').
 
+## 🏛️ Diretriz Mandatória: Regra de Escopo da Sede (Sem Mini-Site Próprio — Todos os Clientes)
+Por determinação expressa do desenvolvedor (30/12/2026), válida para **todos os futuros clientes** do Ecclesiam App:
+- **A Sede (`is_headquarters = true`) não possui mini-site próprio:** O portal principal (`/`) já cumpre esse papel.
+- **Card da Sede em `/comunidades`:** Serve apenas para indicar que a Catedral/Paróquia Sede também é uma comunidade, devendo apontar e retornar diretamente para `/` (nunca abrir `/comunidades/[slug]`).
+- **Rota `/comunidades/[slug]`:** Se o registro for `is_headquarters = true`, deve redirecionar (`redirect('/')`) sem renderizar mini-site.
+
+

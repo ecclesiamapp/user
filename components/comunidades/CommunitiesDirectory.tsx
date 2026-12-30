@@ -28,6 +28,23 @@ export function CommunitiesDirectory({ communities, schedules = [] }: Communitie
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('todas');
   const [viewMode, setViewMode] = useState<'grid' | 'map' | 'both'>('grid');
   const [focusedCommunityId, setFocusedCommunityId] = useState<string | undefined>(undefined);
+  const [mapFocusTrigger, setMapFocusTrigger] = useState(0);
+
+  const categoryCounts = useMemo(() => {
+    let matriz = 0;
+    let grupos = 0;
+    let cebs = 0;
+    for (const comm of communities) {
+      const isMatriz = comm.is_headquarters;
+      const isGrupo =
+        comm.name.toLowerCase().includes('grupo') ||
+        comm.name.toLowerCase().includes('reflexão');
+      if (isMatriz) matriz += 1;
+      else if (isGrupo) grupos += 1;
+      else cebs += 1;
+    }
+    return { matriz, cebs, grupos };
+  }, [communities]);
 
   // Filtros combinados de busca e categoria
   const filteredCommunities = useMemo(() => {
@@ -55,14 +72,17 @@ export function CommunitiesDirectory({ communities, schedules = [] }: Communitie
 
   const handleSelectOnMap = (community: Community) => {
     setFocusedCommunityId(community.id);
+    setMapFocusTrigger((prev) => prev + 1);
     if (viewMode === 'grid') {
       setViewMode('both');
     }
-    // Scroll suave até o container do mapa
-    const mapElement = document.getElementById('mapa-diocesano');
-    if (mapElement) {
-      mapElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    // Aguarda a montagem do container do mapa antes do scroll suave
+    setTimeout(() => {
+      const mapElement = document.getElementById('mapa-diocesano');
+      if (mapElement) {
+        mapElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
   };
 
   const clearSearch = () => {
@@ -150,7 +170,7 @@ export function CommunitiesDirectory({ communities, schedules = [] }: Communitie
                 : 'bg-[var(--dash-bg)] text-[var(--dash-text-secondary)] hover:bg-[var(--dash-surface)] border border-[var(--dash-border)]'
             }`}
           >
-            Catedral (1)
+            Catedral ({categoryCounts.matriz})
           </button>
 
           <button
@@ -161,7 +181,7 @@ export function CommunitiesDirectory({ communities, schedules = [] }: Communitie
                 : 'bg-[var(--dash-bg)] text-[var(--dash-text-secondary)] hover:bg-[var(--dash-surface)] border border-[var(--dash-border)]'
             }`}
           >
-            Comunidades Eclesiais (10)
+            Comunidades Eclesiais ({categoryCounts.cebs})
           </button>
 
           <button
@@ -172,7 +192,7 @@ export function CommunitiesDirectory({ communities, schedules = [] }: Communitie
                 : 'bg-[var(--dash-bg)] text-[var(--dash-text-secondary)] hover:bg-[var(--dash-surface)] border border-[var(--dash-border)]'
             }`}
           >
-            Grupos de Reflexão (1)
+            Grupos de Reflexão ({categoryCounts.grupos})
           </button>
         </div>
       </div>
@@ -192,6 +212,7 @@ export function CommunitiesDirectory({ communities, schedules = [] }: Communitie
           <CommunitiesMap
             communities={filteredCommunities}
             selectedCommunityId={focusedCommunityId}
+            focusTrigger={mapFocusTrigger}
           />
         </section>
       )}

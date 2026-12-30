@@ -21,6 +21,7 @@ function resolveSafeRedirectBase(request: NextRequest): string {
     origin.includes('localhost') ||
     origin.includes('127.0.0.1') ||
     origin.includes('ecclesiamapp.com.br') ||
+    origin.includes('catedraldecolatina.org.br') ||
     origin.endsWith('.vercel.app')
   ) {
     return origin;

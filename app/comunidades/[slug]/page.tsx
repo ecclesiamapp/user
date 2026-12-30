@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Image as ImageIcon } from 'lucide-react';
 import { createPublicClient } from '@/utils/supabase/server';
 import { Card } from '@/components/ui';
@@ -103,6 +103,11 @@ export default async function CommunityDetailPage({ params }: Props) {
 
   if (!community) {
     notFound();
+  }
+
+  // Regra de Escopo Multi-Tenant: a Sede (Catedral/Paróquia Principal) não possui mini-site próprio; retorna ao Portal
+  if (community.is_headquarters) {
+    redirect('/');
   }
 
   // 2, 3, 3.1 e 4. Buscar horários, galerias, eventos, paróquia e avisos paroquiais em paralelo

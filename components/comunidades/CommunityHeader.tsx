@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Church, MapPin, Menu, X, ArrowLeft, Navigation, Sparkles, Phone, ShieldCheck } from 'lucide-react';
+import { Church, Menu, X, ArrowLeft, Navigation, ShieldCheck, Home, LayoutGrid } from 'lucide-react';
 import { Community } from '@/types';
 import { AccessibilityFontScaleControl } from './AccessibilityFontScaleControl';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
@@ -28,12 +28,30 @@ export function CommunityHeader({ community, googleMapsUrl }: CommunityHeaderPro
 
   return (
     <header className="sticky top-0 z-40 w-full transition-all">
-      {/* 1. Top Utility Bar Discreta de Afiliação à Catedral com Controle de Acessibilidade */}
+      {/* 1. Top Utility Bar com Rotas Claras de Retorno e Acessibilidade */}
       <div className="w-full bg-[var(--chrome-red)] border-b border-[var(--chrome-red-border)] py-1.5 px-3 sm:px-6 transition-colors duration-200">
-        <div className="max-w-[1240px] mx-auto flex items-center justify-between gap-2 text-[11px] text-[#C8A463]">
-          <div className="flex items-center gap-1.5 font-medium truncate">
-            <span className="text-[#FFA82A]">✝</span>
-            <span className="truncate">Paróquia Catedral do Sagrado Coração de Jesus • Diocese de Colatina</span>
+        <div className="max-w-[1240px] mx-auto flex items-center justify-between gap-2 text-xs text-[#F6F2EB]">
+          <div className="flex items-center gap-2 min-w-0">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--dash-surface)]/10 hover:bg-[var(--dash-surface)]/20 border border-[#C8A463]/35 text-[#F6F2EB] hover:text-[#FFA82A] font-semibold transition-colors shrink-0 min-h-[36px]"
+              title="Voltar para a página inicial do Portal da Catedral"
+            >
+              <Home className="w-3.5 h-3.5 text-[#FFA82A] shrink-0" />
+              <span>Portal da Catedral</span>
+            </Link>
+
+            <span className="text-[#C8A463]/60 hidden md:inline" aria-hidden="true">/</span>
+
+            <Link
+              href="/comunidades"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--dash-surface)]/10 hover:bg-[var(--dash-surface)]/20 border border-[#C8A463]/35 text-[#F6F2EB] hover:text-[#FFA82A] font-semibold transition-colors shrink-0 min-h-[36px]"
+              title="Ver todas as comunidades da paróquia"
+            >
+              <LayoutGrid className="w-3.5 h-3.5 text-[#FFA82A] shrink-0" />
+              <span className="hidden sm:inline">Todas as Comunidades</span>
+              <span className="sm:hidden">Comunidades</span>
+            </Link>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -47,21 +65,13 @@ export function CommunityHeader({ community, googleMapsUrl }: CommunityHeaderPro
             {hasAdminSession && (
               <Link
                 href="/admin/comunidades"
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 hover:text-amber-200 border border-amber-500/40 text-[10px] font-bold transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 hover:text-amber-200 border border-amber-500/40 text-xs font-bold transition-colors min-h-[36px]"
                 title="Voltar ao Painel da Comunidade"
               >
-                <ShieldCheck className="w-3 h-3 text-amber-400" />
-                <span>Painel Admin</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+                <span className="hidden sm:inline">Painel Admin</span>
               </Link>
             )}
-
-            <Link
-              href="/comunidades"
-              className="hidden sm:inline-flex items-center gap-1 text-[#EAE3D9]/70 hover:text-white transition-colors py-0.5"
-            >
-              <ArrowLeft className="w-3 h-3 text-[#FFA82A]" />
-              <span>Todas as Comunidades</span>
-            </Link>
           </div>
         </div>
       </div>
@@ -167,13 +177,25 @@ export function CommunityHeader({ community, googleMapsUrl }: CommunityHeaderPro
                 </Link>
               )}
 
-              <Link
-                href="/comunidades"
-                className="w-full inline-flex items-center justify-center gap-2 py-2 rounded-xl bg-[var(--dash-surface-secondary)] text-xs text-[var(--dash-text-secondary)] min-h-[40px]"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Voltar ao Portal da Paróquia</span>
-              </Link>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <Link
+                  href="/comunidades"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[var(--dash-bg)] border border-[var(--dash-border)] text-xs font-semibold text-[var(--dash-text-primary)] hover:border-[#8B1E22]/50 min-h-[44px]"
+                >
+                  <LayoutGrid className="w-4 h-4 text-[#8B1E22] dark:text-[#FFA82A]" />
+                  <span>Todas as Comunidades</span>
+                </Link>
+
+                <Link
+                  href="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#8B1E22] hover:bg-[#6E171B] text-xs font-bold text-white min-h-[44px]"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Portal da Catedral</span>
+                </Link>
+              </div>
             </div>
           </div>
         )}

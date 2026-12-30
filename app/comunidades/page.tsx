@@ -62,16 +62,30 @@ export default async function ComunidadesPage() {
     created_at: new Date().toISOString(),
   };
 
-  // 2. Buscar Comunidades ativas do Supabase com fallback seguro
+  // 2. Buscar Comunidades ativas do Supabase com fallback seguro e deduplicação
   let communities: Community[] = fallbackCommunitiesList;
   const dbCommunities = communitiesRes.data;
   if (dbCommunities && dbCommunities.length > 0) {
-    // Mesclar dados do banco com coordenadas geográficas do fallback
-    communities = dbCommunities.map((dbComm: Community) => {
+    // Filtrar pela paróquia principal quando houver múltiplas paróquias no banco
+    const scopedCommunities = parishesData?.[0]?.id
+      ? dbCommunities.filter((c: Community) => !c.parish_id || c.parish_id === parish.id)
+      : dbCommunities;
+
+    const sourceList = scopedCommunities.length > 0 ? scopedCommunities : dbCommunities;
+
+    // Deduplicar por slug/nome normalizado (evita duplicatas de Catedral no grid)
+    const uniqueMap = new Map<string, Community>();
+    for (const dbComm of sourceList as Community[]) {
+      const normalizedKey = (dbComm.slug || dbComm.name)
+        .toLowerCase()
+        .replace(/\s*\(sede\)\s*/g, '')
+        .trim();
+
       const fallback = fallbackCommunitiesList.find(
         (f) => f.slug === dbComm.slug || f.name.toLowerCase() === dbComm.name.toLowerCase()
       );
-      return {
+
+      const enriched: Community = {
         ...dbComm,
         latitude: dbComm.latitude || fallback?.latitude,
         longitude: dbComm.longitude || fallback?.longitude,
@@ -81,7 +95,16 @@ export default async function ComunidadesPage() {
         address: dbComm.address || fallback?.address,
         neighborhood: dbComm.neighborhood || fallback?.neighborhood,
       };
-    });
+
+      const existing = uniqueMap.get(normalizedKey);
+      if (!existing) {
+        uniqueMap.set(normalizedKey, enriched);
+      } else if (!existing.banner_url && enriched.banner_url) {
+        uniqueMap.set(normalizedKey, enriched);
+      }
+    }
+
+    communities = Array.from(uniqueMap.values());
   }
 
   // 3. Buscar horários de celebrações ativas
