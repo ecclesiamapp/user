@@ -231,8 +231,12 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
       <div className="shrink-0 px-4 py-3.5 border-b border-[#262A30] flex items-center justify-between bg-[#131417]">
         {isSuperadminRoute ? (
           <Link href="/admin/superadmin" className="flex items-center gap-2.5 group overflow-hidden">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-300 shrink-0">
-              <ShieldCheck className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center shrink-0 overflow-hidden p-1.5">
+              <img
+                src="/images/brand/ea-negativo.webp"
+                alt="Ecclesiam App"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="overflow-hidden">
               <h2 className="text-[13px] font-bold truncate text-[#FAF6F0]">Ecclesiam SaaS</h2>

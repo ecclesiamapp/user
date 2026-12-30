@@ -5,9 +5,15 @@ import { proxy } from '@/proxy';
 import {
   PILOT_GATE_COOKIE_NAME,
   createPilotGateToken,
+  createTenantGateToken,
   isStagingGateHost,
   verifyPilotGateToken,
+  verifyTenantGateToken,
 } from '@/lib/security/pilotGate';
+import {
+  decryptGatePassword,
+  encryptGatePassword,
+} from '@/lib/security/gateCrypto';
 
 test('isStagingGateHost protege apenas portal.catedraldecolatina.org.br e *.vercel.app', () => {
   assert.equal(isStagingGateHost('portal.catedraldecolatina.org.br'), true);
@@ -90,6 +96,46 @@ test('proxy bloqueia portal.catedraldecolatina.org.br sem cookie e libera após 
       delete process.env.STAGING_GATE_PASSWORD;
     } else {
       process.env.STAGING_GATE_PASSWORD = prevSecret;
+    }
+  }
+});
+
+test('Criptografia AES-256-GCM e token Multi-Tenant validam paróquia e versão', async () => {
+  const prevKey = process.env.GATE_ENCRYPTION_KEY;
+  process.env.GATE_ENCRYPTION_KEY = 'chave-teste-aes-ecclesiam-2026';
+
+  try {
+    const encrypted = encryptGatePassword('Catedral@2026');
+    assert.ok(encrypted.startsWith('v1:'));
+    assert.equal(decryptGatePassword(encrypted), 'Catedral@2026');
+    assert.equal(decryptGatePassword('corrompido'), null);
+
+    const token = await createTenantGateToken(
+      'hmac-secret-test',
+      'parish-uuid-1',
+      3,
+      Date.now() + 60_000
+    );
+
+    assert.equal(
+      await verifyTenantGateToken(token, 'hmac-secret-test', 'parish-uuid-1', 3),
+      true
+    );
+    // Outra paróquia não aceita o token
+    assert.equal(
+      await verifyTenantGateToken(token, 'hmac-secret-test', 'parish-uuid-2', 3),
+      false
+    );
+    // Troca de senha/versão invalida o token antigo imediatamente
+    assert.equal(
+      await verifyTenantGateToken(token, 'hmac-secret-test', 'parish-uuid-1', 4),
+      false
+    );
+  } finally {
+    if (prevKey === undefined) {
+      delete process.env.GATE_ENCRYPTION_KEY;
+    } else {
+      process.env.GATE_ENCRYPTION_KEY = prevKey;
     }
   }
 });

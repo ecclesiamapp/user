@@ -16,6 +16,7 @@ import {
   Users,
   MapPin,
   Palette,
+  Lock,
 } from 'lucide-react';
 import { Parish, ParishSubscriptionStatus } from '@/types';
 import { Button, Card, Badge } from '@/components/ui';
@@ -27,6 +28,8 @@ interface ParishesTenantTabProps {
   communityCountsByParish: Record<string, number>;
   onSelectActiveParish: (parishId: string) => void;
   onOpenBrandStudio: (parish: Parish) => void;
+  onOpenStagingGate: (parish: Parish) => void;
+  gateStatusByParish?: Record<string, { gateEnabled: boolean; hasCustomPassword: boolean }>;
   onUpdateParish: (parishId: string, updates: Partial<Parish>) => Promise<boolean>;
   onOpenProvisionModal: () => void;
 }
@@ -65,6 +68,8 @@ export function ParishesTenantTab({
   communityCountsByParish,
   onSelectActiveParish,
   onOpenBrandStudio,
+  onOpenStagingGate,
+  gateStatusByParish = {},
   onUpdateParish,
   onOpenProvisionModal,
 }: ParishesTenantTabProps) {
@@ -127,6 +132,8 @@ export function ParishesTenantTab({
           const isCurrentTenant = parish.id === activeParishId;
           const isEditing = editingId === parish.id;
           const isSaving = savingId === parish.id;
+          const gateStatus = gateStatusByParish[parish.id];
+          const isGateActive = Boolean(gateStatus?.gateEnabled);
 
           return (
             <Card
@@ -306,6 +313,21 @@ export function ParishesTenantTab({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onOpenStagingGate(parish)}
+                    className={`rounded-xl text-xs font-bold border flex items-center gap-1.5 min-h-[36px] ${
+                      isGateActive
+                        ? 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/15'
+                        : 'border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] hover:bg-[var(--dash-surface-hover)] text-[var(--dash-text-primary)]'
+                    }`}
+                    title={`Configurar Gate de Homologação de ${parish.name}`}
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>{isGateActive ? 'Gate Ativo' : 'Gate'}</span>
+                  </Button>
+
                   <Button
                     size="sm"
                     variant="outline"

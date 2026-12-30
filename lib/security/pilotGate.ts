@@ -89,3 +89,53 @@ export async function verifyPilotGateToken(
   const expectedSig = await signPayloadHmac(payload, secret);
   return constantTimeEqual(providedSig.toLowerCase(), expectedSig.toLowerCase());
 }
+
+/**
+ * Token Multi-Tenant para Gate de Homologação por Paróquia:
+ * Formato: `${expiresAtMs}.${parishId}.${version}.${hmacSha256}`
+ * Quando o Super Admin altera a senha ou alterna o gate, `version` incrementa
+ * e invalida imediatamente sessões anteriores.
+ */
+export async function createTenantGateToken(
+  secret: string,
+  parishId: string,
+  version: number,
+  expiresAtMs: number = Date.now() + PILOT_GATE_TTL_MS
+): Promise<string> {
+  const payload = `${expiresAtMs}.${parishId}.${version}`;
+  const sig = await signPayloadHmac(payload, secret);
+  return `${payload}.${sig}`;
+}
+
+export async function verifyTenantGateToken(
+  token: string | undefined | null,
+  secret: string,
+  expectedParishId: string,
+  expectedVersion: number,
+  nowMs: number = Date.now()
+): Promise<boolean> {
+  if (!token || !secret || !expectedParishId) return false;
+  const parts = token.split('.');
+  if (parts.length !== 4) return false;
+
+  const [expiresStr, parishId, versionStr, providedSig] = parts;
+  if (
+    !/^\d+$/.test(expiresStr) ||
+    !/^\d+$/.test(versionStr) ||
+    !/^[0-9a-f]{64}$/i.test(providedSig)
+  ) {
+    return false;
+  }
+
+  if (parishId !== expectedParishId) return false;
+  if (Number(versionStr) !== expectedVersion) return false;
+
+  const expiresAtMs = Number(expiresStr);
+  if (!Number.isFinite(expiresAtMs) || expiresAtMs <= nowMs) {
+    return false;
+  }
+
+  const payload = `${expiresStr}.${parishId}.${versionStr}`;
+  const expectedSig = await signPayloadHmac(payload, secret);
+  return constantTimeEqual(providedSig.toLowerCase(), expectedSig.toLowerCase());
+}

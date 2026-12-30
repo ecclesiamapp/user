@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   PILOT_GATE_COOKIE_NAME,
   PILOT_GATE_TTL_MS,
-  constantTimeEqual,
   createPilotGateToken,
+  createTenantGateToken,
 } from '@/lib/security/pilotGate';
 import {
   checkServerRateLimit,
@@ -11,6 +11,11 @@ import {
   recordServerRateLimitFailure,
   resetServerRateLimit,
 } from '@/lib/security/rateLimit';
+import {
+  getGateHmacSecret,
+  resolveStagingGateByHost,
+  verifyStagingGatePasswordForHost,
+} from '@/lib/security/stagingGateService';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,19 +33,63 @@ function sanitizeNextPath(raw: unknown): string {
   return trimmed;
 }
 
-export async function POST(req: NextRequest) {
+function extractRequestHost(req: NextRequest): string {
+  return (
+    req.headers.get('x-forwarded-host') ||
+    req.headers.get('host') ||
+    ''
+  );
+}
+
+export async function GET(req: NextRequest) {
   try {
-    const expectedSecret = process.env.STAGING_GATE_PASSWORD || '';
-    if (!expectedSecret) {
-      return NextResponse.json(
-        {
-          error:
-            'Ambiente de homologação protegido, mas a variável STAGING_GATE_PASSWORD não está configurada na Vercel.',
+    const host = extractRequestHost(req);
+    const gate = await resolveStagingGateByHost(host, { bypassCache: true });
+
+    if (!gate) {
+      return NextResponse.json({
+        ok: true,
+        gate: {
+          parishName: 'Catedral do Sagrado Coração de Jesus',
+          primaryColor: '#6a1216',
+          logoUrl: null,
+          gateEnabled: true,
+          badgeText: 'Ambiente de Homologação',
+          title: 'Catedral do Sagrado Coração de Jesus',
+          subtitle:
+            'Novo portal em fase final de implantação para a Solenidade do Natal 2026. Acesso restrito à equipe pastoral e comunicação.',
+          buttonText: 'Acessar Portal Piloto',
+          footerText: 'Diocese de Colatina • Acesso protegido',
         },
-        { status: 503 }
-      );
+      });
     }
 
+    return NextResponse.json({
+      ok: true,
+      gate: {
+        parishName: gate.parishName,
+        primaryColor: gate.primaryColor,
+        logoUrl: gate.logoUrl,
+        gateEnabled: gate.gateEnabled,
+        badgeText: gate.badgeText,
+        title: gate.title,
+        subtitle: gate.subtitle,
+        buttonText: gate.buttonText,
+        footerText: gate.footerText,
+      },
+    });
+  } catch (err) {
+    console.error('[api/pilot-access] Erro ao carregar configuração pública do gate:', err);
+    return NextResponse.json(
+      { error: 'Erro ao carregar configuração do acesso.' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const host = extractRequestHost(req);
     const clientIp = extractClientIp(req.headers);
     const rateKey = `pilot-gate:${clientIp}`;
     const limit = checkServerRateLimit(rateKey, PILOT_GATE_RATE_CFG);
@@ -60,12 +109,27 @@ export async function POST(req: NextRequest) {
 
     if (!submittedPassword) {
       return NextResponse.json(
-        { error: 'Informe a senha de acesso ao ambiente piloto.' },
+        { error: 'Informe a senha de acesso ao ambiente de homologação.' },
         { status: 400 }
       );
     }
 
-    if (!constantTimeEqual(submittedPassword, expectedSecret)) {
+    const verification = await verifyStagingGatePasswordForHost(
+      host,
+      submittedPassword
+    );
+
+    if (!verification.configured) {
+      return NextResponse.json(
+        {
+          error:
+            'Ambiente de homologação protegido, mas nenhuma senha foi configurada no Super Admin ou na variável STAGING_GATE_PASSWORD.',
+        },
+        { status: 503 }
+      );
+    }
+
+    if (!verification.ok) {
       const failState = recordServerRateLimitFailure(rateKey, PILOT_GATE_RATE_CFG);
       return NextResponse.json(
         {
@@ -79,7 +143,17 @@ export async function POST(req: NextRequest) {
 
     resetServerRateLimit(rateKey);
 
-    const token = await createPilotGateToken(expectedSecret);
+    const hmacSecret = getGateHmacSecret();
+    const token = verification.gate
+      ? await createTenantGateToken(
+          hmacSecret,
+          verification.gate.parishId,
+          verification.gate.gateVersion
+        )
+      : await createPilotGateToken(
+          process.env.STAGING_GATE_PASSWORD || hmacSecret
+        );
+
     const response = NextResponse.json({ ok: true, redirectTo });
 
     response.cookies.set(PILOT_GATE_COOKIE_NAME, token, {

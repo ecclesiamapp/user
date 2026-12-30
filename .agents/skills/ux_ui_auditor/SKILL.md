@@ -65,3 +65,23 @@ Apresente o resumo de progresso das fases e entregue o **Card Executivo do Próx
 3. **Glassmorphism**: Aplicação de `backdrop-blur-md` ou `backdrop-blur-xl`.
 4. **Otimização de Espaços**: Quando formulários ou cards deixarem espaços vazios na tela, organize-os em duas colunas (`grid grid-cols-1 lg:grid-cols-2`).
 5. **Regra White-Label**: Garantir ausência do termo ou logo "Ecclesiam" nas páginas públicas do portal do fiel.
+
+---
+
+## 🎨 Fonte Oficial da Identidade Visual do Ecclesiam App (SaaS)
+
+Sempre que for necessário utilizar logotipos, ícones, marcas d'água, favicons ou referências visuais da marca institucional **Ecclesiam App** (ex: painel Super Admin, tela de login SaaS `ecclesiamapp.com.br`, selos discretos no Gate de Homologação `/acesso-piloto`, materiais e apresentações), a **fonte oficial e obrigatória** de ativos é a pasta:
+
+```text
+G:\Meu Drive\TRABALHOS\01 - NEGÓCIOS E PROJETOS ATIVOS\START\01 - CLIENTES E PROJETOS\01 CLIENTES\2026\FREELANCE 2026\09 ECCLESIAM APP\OUT
+```
+
+**Ativos oficiais disponíveis nesta pasta:**
+- `LOGO ECCLESIAM APP.png` — Logotipo principal
+- `LOGO ECCLESIAM APP COLLOR.png` — Logotipo colorido
+- `ÍCONE ECCLESIAM APP.png` — Ícone / símbolo principal
+- `ÍCONE ECCLESIAM APP 2.png` — Ícone / símbolo alternativo
+- `LOGO EA FUNDO AZUL.png` — Versão aplicada em fundo azul institucional
+- `LOGO EA NEGATIVO.png` — Versão negativa (fundos escuros)
+
+> **Nota White-Label:** Esses ativos pertencem exclusivamente à marca **Ecclesiam App** (camada SaaS / administrativa / homologação). No portal público final da paróquia, utilize sempre o brasão/logo da paróquia cliente.

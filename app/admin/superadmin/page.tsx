@@ -34,6 +34,7 @@ import {
   CredentialsSupportTab,
   SecurityAuditTab,
   BackupsTab,
+  ParishStagingGateModal,
 } from '@/components/admin/superadmin';
 import { BrandStudioPanel } from '@/components/admin/brand';
 
@@ -51,6 +52,10 @@ export default function SuperadminHubPage() {
 
   const [activeTab, setActiveTab] = useState<SuperadminTab>('parishes');
   const [brandStudioParish, setBrandStudioParish] = useState<Parish | null>(null);
+  const [stagingGateParish, setStagingGateParish] = useState<Parish | null>(null);
+  const [gateStatusByParish, setGateStatusByParish] = useState<
+    Record<string, { gateEnabled: boolean; hasCustomPassword: boolean }>
+  >({});
   const [allUsers, setAllUsers] = useState<UserProfile[]>([]);
   const [allCommunities, setAllCommunities] = useState<Community[]>([]);
   const [auditLogs, setAuditLogs] = useState<SecurityAuditLog[]>([]);
@@ -80,6 +85,21 @@ export default function SuperadminHubPage() {
       if (usersRes.data) setAllUsers(usersRes.data as UserProfile[]);
       if (commsRes.data) setAllCommunities(commsRes.data as Community[]);
       if (logsRes.data) setAuditLogs(logsRes.data as SecurityAuditLog[]);
+
+      const gateRes = await fetch('/api/admin/superadmin/staging-gate').catch(() => null);
+      if (gateRes && gateRes.ok) {
+        const gateJson = await gateRes.json().catch(() => null);
+        if (gateJson?.ok && Array.isArray(gateJson.gates)) {
+          const map: Record<string, { gateEnabled: boolean; hasCustomPassword: boolean }> = {};
+          for (const g of gateJson.gates) {
+            map[g.parishId] = {
+              gateEnabled: Boolean(g.gateEnabled),
+              hasCustomPassword: Boolean(g.hasCustomPassword),
+            };
+          }
+          setGateStatusByParish(map);
+        }
+      }
     } catch (err) {
       console.warn('Erro ao carregar dados do Hub Superadmin:', err);
     }
@@ -485,6 +505,8 @@ export default function SuperadminHubPage() {
               setActiveParishId(parish.id);
               setBrandStudioParish(parish);
             }}
+            onOpenStagingGate={(parish) => setStagingGateParish(parish)}
+            gateStatusByParish={gateStatusByParish}
             onUpdateParish={handleUpdateParish}
             onOpenProvisionModal={() => setProvisionOpen(true)}
           />
@@ -515,6 +537,18 @@ export default function SuperadminHubPage() {
           isOpen={provisionOpen}
           onClose={() => setProvisionOpen(false)}
           onProvision={handleProvisionParish}
+        />
+
+        <ParishStagingGateModal
+          parish={stagingGateParish}
+          onClose={() => setStagingGateParish(null)}
+          onSaved={(parishId, gateEnabled, hasCustomPassword) => {
+            setGateStatusByParish((prev) => ({
+              ...prev,
+              [parishId]: { gateEnabled, hasCustomPassword },
+            }));
+          }}
+          onShowToast={(msg, isError) => showToast(msg, isError ? 'error' : 'success')}
         />
       </div>
     </AdminRoleGuard>

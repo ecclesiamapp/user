@@ -4,7 +4,14 @@ import {
   PILOT_GATE_COOKIE_NAME,
   isStagingGateHost,
   verifyPilotGateToken,
+  verifyTenantGateToken,
 } from '@/lib/security/pilotGate';
+import {
+  getGateHmacSecret,
+  isGateDbConfigured,
+  normalizeGateHost,
+  resolveStagingGateByHost,
+} from '@/lib/security/stagingGateService';
 
 const SAAS_LOGIN_DOMAIN = 'https://ecclesiamapp.com.br';
 
@@ -34,17 +41,49 @@ export async function proxy(request: NextRequest) {
     host.includes('ecclesiamapp.com.br') || host.startsWith('admin.');
   const isParishPublicDomain = host.includes('catedraldecolatina.org.br');
 
-  // 0. Trava de Pré-Lançamento (Staging Gate) em portal.catedraldecolatina.org.br e *.vercel.app
-  // Comportamento fail-closed: bloqueia por padrão nesses hosts, a menos que PILOT_GATE_DISABLED=true.
+  // 0. Trava de Pré-Lançamento (Staging Gate SaaS Multi-Paróquia)
+  // Comportamento fail-closed em hosts de homologação, controlável por paróquia via Super Admin,
+  // a menos que PILOT_GATE_DISABLED=true.
   const stagingGateSecret = process.env.STAGING_GATE_PASSWORD || '';
   const pilotGateDisabled = process.env.PILOT_GATE_DISABLED === 'true';
-  const requiresPilotGate = !pilotGateDisabled && isStagingGateHost(host);
+  const normalizedHost = normalizeGateHost(host);
+  const isLocalHost = normalizedHost === 'localhost' || normalizedHost === '127.0.0.1';
+
+  let requiresPilotGate = false;
+  let resolvedDbGate: Awaited<ReturnType<typeof resolveStagingGateByHost>> = null;
+
+  if (!pilotGateDisabled && !isEcclesiamSaasDomain && !isLocalHost && normalizedHost) {
+    if (isGateDbConfigured()) {
+      resolvedDbGate = await resolveStagingGateByHost(normalizedHost);
+    }
+
+    if (resolvedDbGate) {
+      requiresPilotGate = resolvedDbGate.gateEnabled;
+    } else {
+      requiresPilotGate = isStagingGateHost(host);
+    }
+  }
 
   if (requiresPilotGate && !isPilotGateExemptPath(pathname)) {
     const gateCookie = request.cookies.get(PILOT_GATE_COOKIE_NAME)?.value;
-    const isAuthorized = Boolean(stagingGateSecret)
-      ? await verifyPilotGateToken(gateCookie, stagingGateSecret)
-      : false;
+    let isAuthorized = false;
+
+    if (resolvedDbGate) {
+      const hmacSecret = getGateHmacSecret();
+      isAuthorized = await verifyTenantGateToken(
+        gateCookie,
+        hmacSecret,
+        resolvedDbGate.parishId,
+        resolvedDbGate.gateVersion
+      );
+      if (!isAuthorized && !resolvedDbGate.hasCustomPassword && stagingGateSecret) {
+        isAuthorized = await verifyPilotGateToken(gateCookie, stagingGateSecret);
+      }
+    } else {
+      isAuthorized = Boolean(stagingGateSecret)
+        ? await verifyPilotGateToken(gateCookie, stagingGateSecret)
+        : false;
+    }
 
     if (!isAuthorized) {
       if (pathname.startsWith('/api/')) {
