@@ -23,11 +23,14 @@ A IA deve acionar esta skill **imediatamente** sempre que o usuário digitar exp
 O documento canônico de referência é:
 👉 [`[documentation]/planejamento/PLANO_DESENVOLVIMENTO_NATAL_2026.md`](file:///c:/Users/Start/ecclesiam-app/%5Bdocumentation%5D/planejamento/PLANO_DESENVOLVIMENTO_NATAL_2026.md)
 
-Com os 4 Marcos Dominicais Litúrgicos:
+Com os Marcos do Projeto:
 1. **01/11/2026 (Solenidade de Todos os Santos):** Go-Live Fase 1 — Portal Oficial da Matriz.
 2. **22/11/2026 (Solenidade de Cristo Rei):** Go-Live Fase 2 — Mini-sites das 12 CEBs & Folhetos de Missa.
 3. **06/12/2026 (2º Domingo do Advento):** Go-Live Fase 3 — Secretaria On-line & Agendamentos.
 4. **25/12/2026 (Natividade do Senhor):** Solenidade do Natal — Consolidação Plena & PWA nos Celulares.
+5. **Em Andamento (desde 30/12/2026) — Avaliação & Homologação Piloto:** O site piloto está sob avaliação e homologação do Pároco Pe. Irineu.
+
+> **📌 Diretriz Obrigatória do Marco de Homologação:** De agora em diante, **todas** as ações, trilhas sugeridas e decisões técnicas devem levar em consideração que o site piloto está sob avaliação e homologação do Pe. Irineu — priorizando estabilidade absoluta do ambiente, clareza na demonstração ao pároco, coleta/aplicação rápida de feedbacks pastorais e zero mudanças disruptivas sem validação.
 
 ---
 

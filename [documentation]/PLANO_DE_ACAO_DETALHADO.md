@@ -306,12 +306,22 @@
 - [x] **TASK-100:** **Auditoria de acesso público** (navegação anônima de fiéis no portal, rotas públicas sem bloqueios indevidos e performance mobile). *(~25 a 35 min)*
 - [x] **TASK-101:** **Auditoria de design do Hero do portal** (análise e ajustes visuais com base no *print Marcella* — tipografia, espaçamento, contraste e responsividade mobile/desktop). *(~30 a 45 min)*
 - [x] **TASK-102:** **Varredura de termos inconsistentes com o catolicismo** (auditoria completa de textos, labels e documentação contra termos inadequados — ex. *Culto*, *Altar/Púlpito*, *Comunidade/CEB*, *Catedral*). *(~20 a 30 min)*
-- [ ] **TASK-103:** **Plano de apresentação do portal ao Pe. Irineu** (roteiro executivo, demonstração guiada das entregas e pontos-chave para validação com o pároco). *(~30 a 40 min)*
+- [x] **TASK-103:** **Plano de apresentação do portal ao Pe. Irineu** (roteiro executivo, demonstração guiada das entregas e pontos-chave para validação com o pároco). *(~30 a 40 min)*
 - [x] **TASK-104:** **Programação do Ano Jubilar Paroquial (2026–2027)** — Rota `/ano-jubilar`, linha do tempo mensal dos 20 marcos jubilares, filtro por abrangência/mês, migração SQL/seed em `parish_special_events`, gestão no Admin e CTA no Banner do Centenário. *(~45 a 60 min)*
 - [x] **TASK-105:** **Auditoria dos banners dos eventos do Ano Jubilar (`/programacao/jubilar-*`)** — Aplicar a identidade visual oficial do Ano Jubilar (arte comemorativa, selo *100 Anos • Ano Jubilar* em vez de *Solenidade Especial*, ornamentação vinho/ouro e standart) no `EventHeroSection` para todos os eventos `event_type === 'ano_jubilar'`. *(~20 a 30 min)*
-- [ ] **TASK-106:** **Personalização white-label do e-mail de Link de Acesso (`/api/auth/magic-link`)** — Substituir o e-mail padrão em inglês do Supabase Auth (`Confirm your email address`) por template HTML em português via Resend com identidade visual da paróquia/cliente (nome, brasão e paleta), usando `generateLink({ type: 'magiclink' })`. *(~20 a 30 min)*
-- [ ] **TASK-107:** **Personalizar cards do Ano Jubilar (`/ano-jubilar`) e eliminar redundância de `/programacao/jubilar-*`** — Enriquecer os cards de `/ano-jubilar` com descrição completa, horário, local, compartilhar no WhatsApp e mapa (modal/expansão direta no card), evitando redirecionamento redundante para páginas separadas sem conteúdo extra. *(~25 a 35 min)*
-- [ ] **TASK-108:** **Investigar erro `(stale) Webpack` / `getCanonicalLiturgicalFallback is not a function` em dev (Próxima Sessão)** — Auditar cache do Service Worker (`public/sw.js`) e chunks `.next/dev` para garantir bypass total de cache em desenvolvimento. *(~15 a 20 min)*
+- [x] **TASK-106:** **Personalização white-label do e-mail de Link de Acesso (`/api/auth/magic-link`)** — Substituir o e-mail padrão em inglês do Supabase Auth (`Confirm your email address`) por template HTML em português via Resend com identidade visual da paróquia/cliente (nome, brasão e paleta), usando `generateLink({ type: 'magiclink' })`. *(~20 a 30 min)*
+- [x] **TASK-107:** **Personalizar cards do Ano Jubilar (`/ano-jubilar`) e eliminar redundância de `/programacao/jubilar-*`** — Enriquecer os cards de `/ano-jubilar` com descrição completa, horário, local, compartilhar no WhatsApp e mapa (modal/expansão direta no card), evitando redirecionamento redundante para páginas separadas sem conteúdo extra. *(~25 a 35 min)*
+- [x] **TASK-108:** **Investigar erro `(stale) Webpack` / `getCanonicalLiturgicalFallback is not a function` em dev (Próxima Sessão)** — Auditar cache do Service Worker (`public/sw.js`) e chunks `.next/dev` para garantir bypass total de cache em desenvolvimento. *(~15 a 20 min)*
+
+---
+
+## 📋 FASE 24: Pós-Apresentação — Admin dos Mini-Sites das Comunidades & Níveis de Permissão
+* **Objetivo:** Refinar a experiência administrativa das Comunidades (CEBs), substituindo modais densos por páginas dedicadas e escopando o sistema de permissões (RBAC) após a apresentação ao pároco.
+
+### Tarefas Técnicas & Entregas:
+- [ ] **TASK-109:** **Auditar admin dos mini-sites das comunidades** (revisão ponta a ponta da gestão de cada CEB: horários isolados da comunidade, avisos, coordenação, fotos e integração com `/comunidades/[slug]`). *(~35 a 45 min)*
+- [ ] **TASK-110:** **Criar página administrativa dedicada para cada mini-site de comunidade** (substituir o modal atual — que ficou muito denso — por rota própria `/admin/comunidades/[id]` com abas hierárquicas e navegação limpa). *(~45 a 60 min)*
+- [ ] **TASK-111:** **Escopar o sistema de níveis de permissão (RBAC)** (definir e documentar via `/grill-me` à catedral de permissões por papel: `superadmin`, `paroco`, `vigario`, `secretaria`, `pascom`, `coordenador_ceb`, módulos e isolamento por comunidade/paróquia). *(~45 a 60 min)*
 
 
 

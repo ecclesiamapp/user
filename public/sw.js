@@ -5,7 +5,12 @@
  * Bloqueia expressamente rotas administrativas, autenticação, Área do Fiel (/meu-espaco) e mutações.
  */
 
-const CACHE_VERSION = 'ecclesiam-public-v7';
+const CACHE_VERSION = 'ecclesiam-public-v8';
+
+function isLocalDevelopmentHost() {
+  const host = self.location && self.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0';
+}
 
 const PRECACHE_ASSETS = [
   '/manifest.webmanifest',
@@ -117,6 +122,10 @@ function isResponseCacheable(response) {
 }
 
 self.addEventListener('install', (event) => {
+  if (isLocalDevelopmentHost()) {
+    event.waitUntil(self.skipWaiting());
+    return;
+  }
   event.waitUntil(
     caches
       .open(CACHE_VERSION)
@@ -133,7 +142,11 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith('ecclesiam-public-') && key !== CACHE_VERSION)
+            .filter((key) =>
+              isLocalDevelopmentHost()
+                ? key.startsWith('ecclesiam-public-')
+                : key.startsWith('ecclesiam-public-') && key !== CACHE_VERSION
+            )
             .map((key) => caches.delete(key))
         )
       )
@@ -216,6 +229,11 @@ async function staleWhileRevalidateAsset(event, request) {
 }
 
 self.addEventListener('fetch', (event) => {
+  // Bypass total de cache em desenvolvimento local (evita chunks stale do Webpack/Next.js)
+  if (isLocalDevelopmentHost()) {
+    return;
+  }
+
   const { request } = event;
   let url;
   try {

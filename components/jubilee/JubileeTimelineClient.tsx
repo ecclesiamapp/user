@@ -1,26 +1,29 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
 import {
   Calendar,
   Clock,
   MapPin,
   Sparkles,
   Filter,
-  ArrowRight,
+  Share2,
   Landmark,
 } from 'lucide-react';
 import type { ParishSpecialEvent } from '@/types';
 import {
   formatJubileeDateLabel,
   formatJubileeMonthGroup,
-  getJubileeScopeBadgeLabel,
   getJubileeScopeCategory,
   getNextUpcomingJubileeEvent,
   type JubileeScopeFilter,
 } from '@/lib/jubilee';
 import { JubileeCornerOrnament } from './JubileeBrandElements';
+import {
+  buildJubileeMapsSearchUrl,
+  buildJubileeWhatsAppShareUrl,
+  JubileeEventCard,
+} from './JubileeEventCard';
 
 interface JubileeTimelineClientProps {
   events: ParishSpecialEvent[];
@@ -135,15 +138,38 @@ export function JubileeTimelineClient({ events }: JubileeTimelineClientProps) {
                   {nextEvent.theme}
                 </p>
               )}
+              {nextEvent.description &&
+                nextEvent.description.trim() !== (nextEvent.theme || '').trim() && (
+                  <p className="text-xs sm:text-sm text-[var(--dash-text-secondary)] leading-relaxed">
+                    {nextEvent.description}
+                  </p>
+                )}
             </div>
 
-            <Link
-              href={`/programacao/${nextEvent.slug}`}
-              className="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#681317] hover:bg-[#8B1E22] text-[#FAF6F0] text-xs sm:text-sm font-bold shadow-md transition-all min-h-[44px] shrink-0"
-            >
-              <span>Detalhes da Celebração</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href={buildJubileeMapsSearchUrl(
+                  nextEvent.location_label ||
+                    nextEvent.community_name ||
+                    'Catedral do Sagrado Coração de Jesus'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[var(--dash-border)] bg-[var(--dash-surface-secondary)] hover:border-[#B47F18]/50 text-[var(--dash-text-primary)] text-xs sm:text-sm font-bold transition-all min-h-[44px]"
+              >
+                <MapPin className="w-4 h-4 text-[#681317] dark:text-[#FBBF24]" />
+                <span>Ver Mapa</span>
+              </a>
+              <a
+                href={buildJubileeWhatsAppShareUrl(nextEvent)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#681317] hover:bg-[#8B1E22] text-[#FAF6F0] text-xs sm:text-sm font-bold shadow-md transition-all min-h-[44px]"
+              >
+                <Share2 className="w-4 h-4" />
+                <span>Compartilhar</span>
+              </a>
+            </div>
           </div>
         </div>
       )}
@@ -227,63 +253,9 @@ export function JubileeTimelineClient({ events }: JubileeTimelineClientProps) {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {group.items.map((ev) => {
-                  const scope = getJubileeScopeCategory(ev.location_label || ev.community_name);
-                  const scopeLabel = getJubileeScopeBadgeLabel(scope);
-                  return (
-                    <article
-                      key={ev.id}
-                      className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-surface)] hover:border-[#B47F18]/50 transition-all p-5 flex flex-col justify-between gap-4 shadow-sm"
-                    >
-                      <div className="space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#681317] dark:text-[#FBBF24]">
-                            <Calendar className="w-3.5 h-3.5" />
-                            <span>{formatJubileeDateLabel(ev.start_date, ev.end_date)}</span>
-                          </span>
-                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--dash-surface-secondary)] text-[var(--dash-text-secondary)] border border-[var(--dash-border)]">
-                            {scopeLabel}
-                          </span>
-                        </div>
-
-                        <h3 className="font-bold text-base sm:text-lg text-[var(--dash-text-primary)] leading-snug">
-                          {ev.title}
-                        </h3>
-
-                        {ev.theme && (
-                          <p className="text-sm text-[var(--dash-text-secondary)] leading-relaxed">
-                            {ev.theme}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="pt-3 border-t border-[var(--dash-border)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--dash-text-muted)]">
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                          {ev.event_time_label && (
-                            <span className="inline-flex items-center gap-1 font-semibold text-[var(--dash-text-primary)]">
-                              <Clock className="w-3.5 h-3.5 text-[#B47F18]" />
-                              {ev.event_time_label}
-                            </span>
-                          )}
-                          {(ev.location_label || ev.community_name) && (
-                            <span className="inline-flex items-center gap-1">
-                              <MapPin className="w-3.5 h-3.5 text-[#681317] dark:text-[#FBBF24] shrink-0" />
-                              <span>{ev.location_label || ev.community_name}</span>
-                            </span>
-                          )}
-                        </div>
-
-                        <Link
-                          href={`/programacao/${ev.slug}`}
-                          className="inline-flex items-center gap-1 font-bold text-[#681317] dark:text-[#FBBF24] hover:underline min-h-[44px]"
-                        >
-                          <span>Ver mais</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    </article>
-                  );
-                })}
+                {group.items.map((ev) => (
+                  <JubileeEventCard key={ev.id} event={ev} />
+                ))}
               </div>
             </section>
           ))}

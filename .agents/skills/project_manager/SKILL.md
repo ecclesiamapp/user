@@ -24,6 +24,8 @@ A skill deve ser acionada nas seguintes situações:
 ## 🧭 Fonte Viva de Verdade (SSOT de Tarefas)
 👉 [`[documentation]/planejamento/PLANO_DE_ACAO_DETALHADO.md`](file:///c:/Users/Start/ecclesiam-app/%5Bdocumentation%5D/planejamento/PLANO_DE_ACAO_DETALHADO.md)
 
+> **📌 Regra do Marco Ativo (Homologação Piloto — Pe. Irineu):** De agora em diante, **todas** as ações, recomendações e Cards Executivos devem levar em consideração que o **site piloto está sob avaliação e homologação do Pe. Irineu**. Priorize estabilidade do portal em avaliação, clareza para demonstração ao pároco, atendimento rápido aos feedbacks da homologação e evite alterações disruptivas até a aprovação final.
+
 ---
 
 ## ⚡ 1. Ativação no Protocolo Start (Etapa 4)

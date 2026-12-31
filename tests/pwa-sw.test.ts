@@ -183,6 +183,6 @@ test('sw.js aplica Network-First em HTML, SWR em mídias/liturgia e ignora no-st
   );
   const noStoreAttempt = sw.dispatchFetch('https://catedraldecolatina.org.br/noticias', 'GET');
   await noStoreAttempt.respondedWith;
-  const cacheEntries = sw.cacheMap.get('ecclesiam-public-v7');
+  const cacheEntries = sw.cacheMap.get('ecclesiam-public-v8');
   assert.equal(cacheEntries?.has('https://catedraldecolatina.org.br/noticias'), false);
 });
